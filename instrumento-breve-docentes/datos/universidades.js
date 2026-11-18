@@ -16,6 +16,8 @@
 // la UAM se organiza en unidades, por eso su segundo desplegable dice «Unidad»). Sin dominios aún.
 // 22-oct-2026: se suma UNITEC con sus 14 campus según unitec.mx/campus (incluye «En línea»). Sin dominios aún.
 // Se muestra como «UNITEC» y no con su nombre completo (Universidad Tecnológica de México): así la conocen.
+// 18-nov-2026: se suma el Tecnológico de Monterrey (clave ITESM) con los 19 campus de tec.mx/es/educacion
+// y «Otro campus o sede» para sedes no listadas. Sin dominios aún.
 // Es JSON después del signo «=».
 IB.datos.universidades = {
  "lista": [
@@ -398,6 +400,116 @@ IB.datos.universidades = {
     [
      "EN-LINEA",
      "En línea",
+     ""
+    ]
+   ],
+   "dominios": [],
+   "dominios_sub": {}
+  },
+  {
+   "clave": "ITESM",
+   "nombre": "Tecnológico de Monterrey",
+   "sub_etiqueta": "Campus",
+   "sub_ayuda": "Elige tu campus",
+   "sub": [
+    [
+     "CHIHUAHUA",
+     "Chihuahua",
+     ""
+    ],
+    [
+     "CDMX",
+     "Ciudad de México",
+     ""
+    ],
+    [
+     "CIUDAD-JUAREZ",
+     "Ciudad Juárez",
+     ""
+    ],
+    [
+     "CIUDAD-OBREGON",
+     "Ciudad Obregón",
+     ""
+    ],
+    [
+     "CUERNAVACA",
+     "Cuernavaca",
+     ""
+    ],
+    [
+     "ESTADO-DE-MEXICO",
+     "Estado de México",
+     ""
+    ],
+    [
+     "GUADALAJARA",
+     "Guadalajara",
+     ""
+    ],
+    [
+     "HIDALGO",
+     "Hidalgo",
+     ""
+    ],
+    [
+     "LAGUNA",
+     "Laguna",
+     ""
+    ],
+    [
+     "LEON",
+     "León",
+     ""
+    ],
+    [
+     "MONTERREY",
+     "Monterrey",
+     ""
+    ],
+    [
+     "PUEBLA",
+     "Puebla",
+     ""
+    ],
+    [
+     "QUERETARO",
+     "Querétaro",
+     ""
+    ],
+    [
+     "SALTILLO",
+     "Saltillo",
+     ""
+    ],
+    [
+     "SAN-LUIS-POTOSI",
+     "San Luis Potosí",
+     ""
+    ],
+    [
+     "SANTA-FE",
+     "Santa Fe",
+     ""
+    ],
+    [
+     "SINALOA",
+     "Sinaloa",
+     ""
+    ],
+    [
+     "SONORA-NORTE",
+     "Sonora Norte",
+     ""
+    ],
+    [
+     "TOLUCA",
+     "Toluca",
+     ""
+    ],
+    [
+     "OTRA",
+     "Otro campus o sede",
      ""
     ]
    ],
