@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marco de Competencias en IA</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --texto:#1a1a2e; --gris:#5f6472; --gris-claro:#8a8f9c; --borde:#e2e3e8; --fondo:#f4f4f7; --blanco:#fff;
+    --marino:#1a1a2e; --ag:#1a1a2e; --panel-w:440px;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Inter',-apple-system,sans-serif;background:var(--fondo);color:var(--texto);line-height:1.6;font-size:15px;-webkit-font-smoothing:antialiased;}
+  button{font-family:inherit;color:inherit;}
+
+  /* ═════════ INTRODUCCIÓN ═════════ */
+  .intro{background:var(--marino);color:#fff;position:relative;overflow:hidden;}
+  .intro::after{content:"";position:absolute;right:-140px;top:-160px;width:460px;height:460px;border-radius:50%;
+    border:2px dashed rgba(255,255,255,.08);box-shadow:0 0 0 44px rgba(255,255,255,.02),0 0 0 88px rgba(255,255,255,.015);}
+  .intro-in{max-width:1180px;margin:0 auto;padding:44px 40px 40px;position:relative;z-index:1;}
+  .kicker{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;opacity:.6;margin-bottom:12px;}
+  .intro h1{font-size:32px;font-weight:800;line-height:1.18;letter-spacing:-.4px;max-width:860px;}
+  .intro .bajada{font-size:16.5px;opacity:.82;margin-top:14px;max-width:780px;line-height:1.65;}
+  .claves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px;}
+  .clave{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:18px 18px 16px;}
+  .clave .num{font-size:30px;font-weight:800;line-height:1;}
+  .clave h3{font-size:15px;font-weight:700;margin:8px 0 6px;}
+  .clave p{font-size:13.5px;opacity:.75;line-height:1.6;}
+  .clave .dots{display:flex;gap:5px;margin-top:12px;flex-wrap:wrap;}
+  .clave .dots span{font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:700;border-radius:10px;padding:1px 8px;color:#fff;}
+  .ir-explorar{display:inline-flex;align-items:center;gap:10px;margin-top:28px;background:#fff;color:var(--marino);border:none;border-radius:24px;
+    padding:11px 20px 11px 22px;font-size:14.5px;font-weight:700;cursor:pointer;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.25);transition:transform .15s;}
+  .ir-explorar:hover{transform:translateY(1px);}
+  .ir-explorar .flecha{font-size:16px;}
+  .agentica{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;margin-top:16px;padding:22px 24px;border-radius:14px;
+    background:linear-gradient(120deg,rgba(255,255,255,.11),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.2);}
+  .ag-kicker{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;opacity:.75;margin-bottom:8px;}
+  .marca-ag.claro{border-color:#fff;background:transparent;}
+  .agentica h2{font-size:21px;font-weight:800;line-height:1.25;letter-spacing:-.2px;margin-bottom:8px;}
+  .agentica p{font-size:14px;opacity:.82;line-height:1.7;max-width:820px;}
+  .agentica p + p{margin-top:8px;}
+  .agentica strong{opacity:1;color:#fff;}
+  .ag-boton{margin-top:0;background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7);box-shadow:none;white-space:nowrap;}
+  .ag-boton:hover{background:rgba(255,255,255,.08);}
+
+  /* ═════════ EXPLORADOR ═════════ */
+  .explorar{height:100vh;height:100dvh;min-height:620px;display:grid;grid-template-columns:minmax(0,1fr) var(--panel-w);grid-template-rows:auto minmax(0,1fr);
+    background:var(--blanco);border-top:1px solid var(--borde);}
+  .barra{grid-column:1;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 20px;border-bottom:1px solid var(--borde);background:#fff;}
+  .barra .tit{font-size:13px;font-weight:700;letter-spacing:.2px;}
+  .barra .miga{font-size:13px;color:var(--gris);display:flex;align-items:center;gap:6px;}
+  .barra .miga button{background:none;border:none;font-size:13px;font-weight:700;color:var(--texto);cursor:pointer;padding:2px 0;}
+  .barra .miga button:hover{text-decoration:underline;}
+  .barra .miga .actual{font-weight:700;}
+  .barra .der{margin-left:auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+  .niveles-ley{display:flex;gap:12px;font-size:12px;color:var(--gris);}
+  .niveles-ley b{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--texto);margin-right:3px;}
+  .interruptor{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:#444;cursor:pointer;
+    border:1px solid var(--borde);background:#fafafc;border-radius:16px;padding:4px 12px 4px 6px;}
+  .interruptor .sw{width:28px;height:16px;border-radius:8px;background:#d5d7de;position:relative;transition:background .2s;}
+  .interruptor .sw::after{content:"";position:absolute;left:2px;top:2px;width:12px;height:12px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 2px rgba(0,0,0,.2);}
+  .interruptor[aria-pressed="true"]{border-color:var(--ag);color:var(--ag);background:#fff;}
+  .interruptor[aria-pressed="true"] .sw{background:var(--ag);}
+  .interruptor[aria-pressed="true"] .sw::after{left:14px;}
+
+  .escenario{grid-column:1;grid-row:2;position:relative;min-height:0;background:radial-gradient(circle at 50% 50%,#fff 0%,#fafafc 70%);}
+  svg#espiral{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;}
+  svg#espiral .cuña{cursor:pointer;transition:fill-opacity .2s;outline:none;}
+  svg#espiral .cuña:hover,svg#espiral .cuña:focus-visible,svg#espiral .cuña.hover{fill-opacity:.36 !important;}
+  svg#espiral .deco{pointer-events:none;}
+  svg#espiral .anillo{transition:opacity .25s,stroke-width .25s;}
+  svg#espiral .anillo.hover,svg#espiral .anillo.sel{opacity:1 !important;stroke-width:5 !important;}
+  svg#espiral .anillo-hit{cursor:pointer;outline:none;}
+  svg#espiral .atenuado{opacity:.13 !important;}
+  svg#espiral .cuña.atenuado{fill-opacity:.04 !important;opacity:1 !important;}
+  svg#espiral .etq-area,svg#espiral .etq-nivel{transition:opacity .25s;}
+  svg#espiral.zoom .etq-area,svg#espiral.zoom .etq-nivel{opacity:0;}
+  svg#espiral.anillo-sel .etq-area{opacity:.3;}
+  svg#espiral .rayo-g{cursor:pointer;outline:none;}
+  svg#espiral .rayo{transition:all .15s;}
+  svg#espiral .rayo-g:hover .rayo,svg#espiral .rayo-g.activo .rayo{stroke-width:3.4;opacity:1;}
+  svg#espiral .rayo-g rect{transition:all .15s;}
+  svg#espiral .rayo-g:hover rect,svg#espiral .rayo-g.activo rect{stroke-width:1.8;}
+  svg#espiral .halo{opacity:0;transition:opacity .25s;}
+  body.agentico svg#espiral .halo{opacity:1;}
+  svg#espiral #capa-ag{opacity:0;pointer-events:none;transition:opacity .3s;}
+  body.agentico svg#espiral:not(.zoom) #capa-ag{opacity:1;pointer-events:auto;}
+  body.agentico svg#espiral:not(.zoom) .etq-area{opacity:.45;}
+  svg#espiral .marca{cursor:pointer;}
+  svg#espiral .marca .aro{transition:all .15s;}
+  svg#espiral .marca:hover .aro{stroke-width:2.6;}
+
+  .globo{position:fixed;z-index:60;pointer-events:none;background:var(--marino);color:#fff;border-radius:9px;padding:8px 12px;font-size:12.5px;line-height:1.4;
+    max-width:280px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none;}
+  .globo b{display:block;font-size:13px;}
+  .globo span{opacity:.65;font-size:11.5px;}
+  .pista{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:rgba(26,26,46,.86);color:#fff;font-size:12.5px;font-weight:500;
+    border-radius:18px;padding:7px 16px;white-space:nowrap;pointer-events:none;transition:opacity .3s;}
+  .pista.oculta{opacity:0;}
+  .navarea{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:8px;transition:opacity .25s;}
+  .navarea.oculta{opacity:0;pointer-events:none;}
+  .navarea button{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--borde);border-radius:18px;padding:6px 14px;font-size:12.5px;font-weight:600;
+    cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.06);white-space:nowrap;}
+  .navarea button:hover{border-color:#bfc1cb;}
+  .navarea .cod{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;}
+  .marca-ag{display:inline-block;width:10px;height:10px;border-radius:50%;border:2px solid var(--ag);background:#fff;flex-shrink:0;}
+  .leyenda-ag{position:absolute;right:16px;top:14px;display:none;align-items:center;gap:7px;font-size:12px;color:#333;background:rgba(255,255,255,.92);
+    border:1px solid var(--borde);border-radius:9px;padding:6px 10px;max-width:250px;line-height:1.35;}
+  body.agentico .leyenda-ag{display:flex;}
+
+  /* panel */
+  .panel{grid-column:2;grid-row:1 / span 2;border-left:1px solid var(--borde);overflow-y:auto;background:#fff;overscroll-behavior:contain;}
+  .p-in{padding:22px 22px 28px;}
+  .panel h2{font-size:20px;font-weight:700;line-height:1.3;}
+  .panel .lead{font-size:14px;color:#444;line-height:1.7;margin-top:6px;}
+  .pestanas{display:flex;gap:4px;background:#f1f1f5;border-radius:10px;padding:3px;margin:16px 0 14px;}
+  .pestanas button{flex:1;border:none;background:none;border-radius:8px;padding:7px 8px;font-size:13px;font-weight:600;color:var(--gris);cursor:pointer;}
+  .pestanas button[aria-selected="true"]{background:#fff;color:var(--texto);box-shadow:0 1px 3px rgba(0,0,0,.08);}
+  .grupo{font-size:11px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:var(--gris-claro);margin:16px 0 8px;}
+  .grupo:first-child{margin-top:0;}
+  .areas{display:flex;flex-direction:column;gap:6px;}
+  .area-fila{display:grid;grid-template-columns:4px 1fr auto;gap:12px;align-items:center;text-align:left;width:100%;
+    background:#fafafc;border:1px solid transparent;border-radius:10px;padding:10px 12px 10px 0;cursor:pointer;transition:all .15s;}
+  .area-fila:hover,.area-fila.hover{background:#fff;border-color:var(--borde);box-shadow:0 2px 8px rgba(0,0,0,.05);}
+  .area-fila .barrita{align-self:stretch;border-radius:0 3px 3px 0;}
+  .area-fila .nom{font-size:14px;font-weight:700;line-height:1.3;display:block;}
+  .area-fila .nom .cod{font-family:'JetBrains Mono',monospace;font-size:11.5px;margin-right:6px;}
+  .area-fila .desc{font-size:12.8px;color:var(--gris);line-height:1.5;margin-top:2px;display:block;}
+  .area-fila .n{font-size:12px;color:var(--gris-claro);white-space:nowrap;}
+  .lista17 .bloque{margin-bottom:12px;}
+  .lista17 .bloque-tit{font-size:12.5px;font-weight:700;padding-left:9px;border-left:3px solid var(--c);margin-bottom:3px;}
+  .lista17 .bloque-tit .cod{font-family:'JetBrains Mono',monospace;color:var(--c);margin-right:5px;}
+  .lista17 button{display:block;width:100%;text-align:left;background:none;border:none;border-radius:7px;padding:5px 9px;font-size:13px;line-height:1.4;color:#333;cursor:pointer;}
+  .lista17 button:hover{background:#f4f4f8;}
+  .lista17 button .cod{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:var(--c);margin-right:6px;}
+
+  .area-cab{padding:18px 22px 16px;border-bottom:1px solid var(--borde);}
+  .volver{background:none;border:none;font-size:12.5px;font-weight:600;color:var(--gris);cursor:pointer;padding:0;margin-bottom:10px;}
+  .volver:hover{color:var(--texto);}
+  .area-cab .cod{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;}
+  .area-cab .tipo{font-size:12px;color:var(--gris-claro);margin-left:6px;}
+  .area-cab h2{margin-top:2px;}
+  .comps{padding:12px 14px 22px;display:flex;flex-direction:column;gap:6px;}
+  .comps-tit{font-size:11px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:var(--gris-claro);padding:4px 4px 2px;}
+  .comp{border:1px solid var(--borde);border-radius:10px;background:#fff;transition:box-shadow .15s,border-color .15s;}
+  .comp.activo{border-color:var(--c);box-shadow:0 0 0 1px var(--c);}
+  .comp-cab{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:none;
+    padding:12px 14px;cursor:pointer;border-radius:10px;}
+  .comp-cab:hover{background:#fafafc;}
+  .comp-cod{font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:700;color:var(--c);}
+  .comp-nom{font-size:14px;font-weight:600;line-height:1.4;}
+  .chev{width:9px;height:9px;border-right:2px solid #9a9eab;border-bottom:2px solid #9a9eab;transform:rotate(45deg);margin:0 4px 4px;transition:transform .2s;}
+  .comp.abierta .chev{transform:rotate(-135deg);margin-bottom:-2px;}
+  .comp-niveles{display:none;list-style:none;padding:2px 16px 14px 14px;flex-direction:column;gap:8px;}
+  .comp.abierta .comp-niveles{display:flex;}
+  .comp-niveles li{display:grid;grid-template-columns:30px 1fr;gap:10px;font-size:13.3px;line-height:1.55;color:#333;border-radius:8px;padding:2px 0;}
+  .niv{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;border-radius:7px;text-align:center;padding:2px 0;height:fit-content;
+    color:var(--c);background:color-mix(in srgb,var(--c) 10%,white);border:1px solid color-mix(in srgb,var(--c) 25%,white);}
+  .etq-ag{display:none;font-size:10px;font-weight:700;color:#fff;background:var(--ag);border-radius:9px;padding:0 7px;margin-left:6px;white-space:nowrap;vertical-align:1px;}
+  body.agentico .etq-ag{display:inline-block;}
+  body.agentico .comp-niveles li.ag{background:#f1f1f6;box-shadow:-6px 0 0 #f1f1f6,6px 0 0 #f1f1f6;}
+  body.agentico .comp-niveles li.ag .niv{background:var(--ag);color:#fff;border-color:var(--ag);}
+  .nota-ag{display:none;margin-top:14px;background:#f1f1f6;border-left:3px solid var(--ag);border-radius:0 9px 9px 0;padding:12px 14px;font-size:13px;color:#333;line-height:1.65;}
+  body.agentico .nota-ag{display:block;}
+  .nota-ag strong{display:block;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:4px;}
+  .nota-ag .codigos{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;}
+  .nota-ag .codigos button{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;border:1px solid #cfd0da;background:#fff;border-radius:12px;padding:1px 9px;cursor:pointer;}
+  .nota-ag .codigos button:hover{border-color:var(--ag);}
+  .pie{font-size:12px;color:var(--gris-claro);line-height:1.65;border-top:1px solid var(--borde);margin-top:18px;padding-top:12px;}
+
+  /* ═════════ TELÉFONO Y TABLETA ═════════ */
+  @media (max-width:900px){
+    .intro-in{padding:30px 18px 28px;}
+    .intro h1{font-size:24px;}
+    .intro .bajada{font-size:15px;}
+    .claves{grid-template-columns:1fr;gap:10px;margin-top:22px;}
+    .agentica{grid-template-columns:1fr;gap:16px;padding:18px 16px;}
+    .agentica h2{font-size:18px;}
+    .ag-boton{justify-self:start;white-space:normal;}
+    .explorar{height:auto;min-height:0;display:block;}
+    .barra{position:sticky;top:0;z-index:20;padding:10px 14px;}
+    .barra{flex-wrap:nowrap;}
+    .barra .miga{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    .niveles-ley,.nom-miga{display:none;}
+    .interruptor{white-space:nowrap;}
+    .escenario{position:sticky;top:var(--barra-h,92px);z-index:10;height:48vh;height:48svh;border-bottom:1px solid var(--borde);}
+    .panel{border-left:none;overflow:visible;}
+    .p-in,.area-cab{padding:18px 16px;}
+    .pista{font-size:11.5px;bottom:10px;}
+    .navarea{bottom:10px;}
+    .navarea .nom{display:none;}
+    .leyenda-ag{left:10px;right:auto;top:10px;font-size:11px;}
+  }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} }
+</style>
+</head>
+<body>
+
+<!-- ═════════ INTRODUCCIÓN ═════════ -->
+<header class="intro">
+  <div class="intro-in">
+    <div class="kicker">Universidad Anáhuac México · UNAM, Facultad de Química</div>
+    <h1>Marco Mexicano de Competencias en Inteligencia Artificial para Educación Superior</h1>
+    <p class="bajada">
+      Describe lo que una persona egresada de educación superior necesita saber, poder hacer y valorar frente a la
+      inteligencia artificial. Es una referencia común para diseñar formación y para que cada persona ubique su nivel,
+      competencia por competencia.
+    </p>
+    <div class="claves">
+      <div class="clave">
+        <div class="num">5</div>
+        <h3>Áreas núcleo, en espiral</h3>
+        <p>Comprender, usar, evaluar, crear y aplicar en la propia disciplina. Se recorren una y otra vez, cada vuelta con
+          más profundidad: no hay que terminar un área para pasar a la siguiente.</p>
+        <div class="dots" id="dots-nucleo"></div>
+      </div>
+      <div class="clave">
+        <div class="num">3</div>
+        <h3>Capas envolventes</h3>
+        <p>Ética, agencia humana e impacto social. Rodean a todo el conjunto, porque importan igual en el primer contacto
+          con la IA que en el ejercicio profesional avanzado.</p>
+        <div class="dots" id="dots-env"></div>
+      </div>
+      <div class="clave">
+        <div class="num">17</div>
+        <h3>Competencias, con tres niveles</h3>
+        <p>Cada competencia va de N1, lo básico, a N3, lo más avanzado. Los niveles se leen por competencia: una misma
+          persona puede estar en N3 en una y en N1 en otra.</p>
+        <div class="dots"><span style="background:#4a4f63">N1</span><span style="background:#4a4f63">N2</span><span style="background:#4a4f63">N3</span></div>
+      </div>
+    </div>
+    <div class="agentica">
+      <div class="ag-texto">
+        <div class="ag-kicker"><span class="marca-ag claro"></span>Competencias para la era agéntica</div>
+        <h2>Cuando la IA deja de solo responder y empieza a actuar</h2>
+        <p>Los sistemas de IA ya no solo contestan: planean, ejecutan tareas encadenadas y actúan en nombre de las
+          personas. Ninguna de las 17 competencias pierde vigencia con ello, pero algunas cobran una importancia
+          particular: las que permiten decidir qué delegarle a la IA, supervisar lo que hace, responder por el
+          resultado y seguir aprendiendo a trabajar con ella. <strong>A más autonomía de la IA, más exigente se vuelve
+          la agencia humana.</strong></p>
+        <p class="como">En el explorador, activa <strong>«Resaltar lo agéntico»</strong>: los niveles donde esto ocurre
+          aparecen marcados con un círculo en la espiral, y puedes hacer clic en cualquiera para ver esa competencia.</p>
+      </div>
+      <button class="ir-explorar ag-boton" id="ir-agentico">Ver lo agéntico en el modelo <span class="flecha">↓</span></button>
+    </div>
+    <a class="ir-explorar" href="#explorar">Explorar el modelo <span class="flecha">↓</span></a>
+  </div>
+</header>
+
+<!-- ═════════ EXPLORADOR ═════════ -->
+<main class="explorar" id="explorar">
+  <div class="barra" id="barra">
+    <div class="miga" id="miga"></div>
+    <div class="der">
+      <div class="niveles-ley"><span><b>N1</b>básico</span><span><b>N2</b>intermedio</span><span><b>N3</b>avanzado</span></div>
+      <button class="interruptor" id="interruptor" aria-pressed="false"><span class="sw"></span>Resaltar lo agéntico</button>
+    </div>
+  </div>
+  <div class="escenario" id="escenario">
+    <svg id="espiral" viewBox="55 60 590 520" role="img" aria-label="Modelo en espiral del marco de competencias"></svg>
+    <div class="leyenda-ag"><span class="marca-ag"></span>Niveles donde se delega, orquesta o supervisa a la IA, o se aprende a hacerlo</div>
+    <div class="pista" id="pista">Haz clic en un área o en un anillo para acercarte</div>
+    <div class="navarea oculta" id="navarea"></div>
+  </div>
+  <aside class="panel" id="panel" aria-live="polite"></aside>
+</main>
+
+<div class="globo" id="globo"></div>
+
+<script>
+// ═════════ DATOS ═════════
+const AREAS = [
+  {codigo:'C1', nombre:'Comprensión de la IA', corto:'Comprensión', color:'#2b6cb0', a0:-90, a1:-18,
+   desc:'Entender qué es la IA, cómo aprende, percibe y actúa, y qué puede y no puede hacer.'},
+  {codigo:'C2', nombre:'Uso efectivo de la IA', corto:'Uso efectivo', color:'#2f855a', a0:-18, a1:54,
+   desc:'Elegir, configurar y usar sistemas de IA para resolver problemas, con conciencia de lo que cuesta usarlos.'},
+  {codigo:'C3', nombre:'Evaluación crítica de la IA', corto:'Evaluación crítica', color:'#319795', a0:54, a1:126,
+   desc:'Juzgar la calidad de lo que produce la IA, reconocer sus sesgos y límites, y decidir cuándo hace falta el juicio humano.'},
+  {codigo:'C4', nombre:'Creación e innovación con IA', corto:'Creación', color:'#b7791f', a0:126, a1:198,
+   desc:'Crear contenido y construir soluciones con IA, de la instrucción bien formulada al prototipo.'},
+  {codigo:'C5', nombre:'Aplicación profesional o disciplinar', corto:'Aplicación profesional', color:'#c05621', a0:198, a1:270,
+   desc:'Llevar la IA a la práctica de la propia disciplina y rediseñar con ella la forma de trabajar.'},
+];
+const ENVOLVENTES = [
+  {codigo:'E1', nombre:'Ética y uso responsable', corto:'Ética', color:'#553c9a', r:196,
+   desc:'Usar la IA de forma ética, segura y normada, cuidando la privacidad, los datos y el bienestar propio y de otros.'},
+  {codigo:'E2', nombre:'Agencia y desarrollo continuo', corto:'Agencia', color:'#8a4712', r:222,
+   desc:'Mantener la agencia humana frente a la IA y seguir desarrollándose con ella a lo largo de la vida profesional.'},
+  {codigo:'E3', nombre:'Impacto social, equidad y ciudadanía', corto:'Impacto social', color:'#a02c5a', r:248,
+   desc:'Analizar el impacto social y ambiental de la IA y promover que su uso sea equitativo e incluyente.'},
+];
+// ag: niveles (1-3) donde se delega, orquesta o supervisa a la IA, o se aprende a hacerlo.
+const COMPETENCIAS = [
+  {codigo:'C1-1', area:'C1', nombre:'Comprensión conceptual de la IA: qué es, cómo piensa y su alcance', niveles:[
+    'Reconoce manifestaciones de la IA en su entorno, distingue tipos y categorías de sistemas de IA, y comprende su naturaleza interdisciplinaria y las distintas formas que puede tomar la "inteligencia" en un sistema.',
+    'Comprende cómo los sistemas de IA razonan y toman decisiones.',
+    'Evalúa las fortalezas, limitaciones y propósito de un sistema de IA, y conecta sus capacidades técnicas con sus impactos sociales y éticos.']},
+  {codigo:'C1-2', area:'C1', nombre:'Comprensión del aprendizaje, percepción y acción de los sistemas de IA', ag:[2], niveles:[
+    'Comprende la programabilidad como fundamento de los sistemas de IA.',
+    'Comprende cómo un sistema de IA aprende a partir de datos (entrenamiento e inferencia), cómo representa y organiza el conocimiento internamente, cómo percibe su entorno, y cómo puede actuar como agente físico con capacidad de acción.',
+    'Anticipa aplicaciones futuras de la IA y sus efectos, a partir de comprender cómo aprende, percibe y actúa.']},
+  {codigo:'C2-1', area:'C2', nombre:'Interacción, selección y configuración de sistemas de IA', ag:[3], niveles:[
+    'Interactúa con sistemas de IA en diferentes contextos —incluida la interacción oral—, opera software, aplicaciones y plataformas de IA, y explora sus aplicaciones para distintas tareas.',
+    'Selecciona, evalúa y aplica herramientas de IA según la necesidad, y decide con fundamento cuándo y cómo usarla según la naturaleza de la tarea.',
+    'Construye y configura el entorno, seleccionando las plataformas de IA adecuadas, para un proceso completo.']},
+  {codigo:'C2-2', area:'C2', nombre:'Uso de tecnologías adaptativas personalizadas de IA', niveles:[
+    'Aprovecha tecnologías adaptativas personalizadas por IA.',
+    'Selecciona y personaliza el nivel de adaptación de una tecnología de IA según sus propias necesidades de aprendizaje o trabajo.',
+    'Configura o construye una tecnología adaptativa propia (por ejemplo, un sistema de recomendación o un tutor personalizado) para una necesidad específica.']},
+  {codigo:'C2-3', area:'C2', nombre:'Resolución de problemas con apoyo de IA', ag:[3], niveles:[
+    'Reconoce situaciones de su trabajo o estudio en las que la IA podría apoyar la resolución de un problema.',
+    'Aplica procesos de resolución de problemas con tecnología de IA.',
+    'Define y descompone problemas para resolverlos con IA, y delega tareas a sistemas de IA para optimizar flujos de trabajo.']},
+  {codigo:'C2-4', area:'C2', nombre:'Conciencia de costos económicos, materiales y ambientales en el uso de la IA', ag:[2,3], niveles:[
+    'Reconoce que usar IA tiene un costo económico, material y ambiental, no solo un beneficio.',
+    'Evalúa el costo económico, material y ambiental al decidir cómo y cuánto usar IA para una tarea.',
+    'Audita o gestiona el costo de uso de IA de su equipo, proceso u organización.']},
+  {codigo:'C3-1', area:'C3', nombre:'Evaluación crítica de la calidad y confiabilidad de outputs de IA', niveles:[
+    'Accede, filtra y evalúa críticamente la calidad y confiabilidad de información y datos procesados por IA.',
+    'Evalúa y verifica la autenticidad de contenido generado por IA, y detecta desinformación o baja credibilidad en sus outputs.',
+    'Evalúa si los outputs de IA están alineados con los objetivos estratégicos del trabajo.']},
+  {codigo:'C3-2', area:'C3', nombre:'Juicio humano y explicación crítica de la IA', niveles:[
+    'Evalúa la completitud, claridad y utilidad de outputs de IA.',
+    'Aplica juicio humano en la interpretación y uso de outputs de IA.',
+    'Explica con precisión el funcionamiento de la IA, sin caer en antropomorfismos.']},
+  {codigo:'C3-3', area:'C3', nombre:'Reconocimiento de sesgos y límites de la IA para decidir cuándo delegar a juicio humano', ag:[1,3], niveles:[
+    'Reconoce que los sistemas de IA tienen límites y que hay situaciones en las que el juicio humano es indispensable, más allá de lo que la IA puede resolver.',
+    'Reconoce que los modelos de IA pueden tener sesgos culturales y lingüísticos que afectan sus resultados.',
+    'Discierne qué delegar a la IA y cuándo escalar la decisión a juicio humano, considerando esos sesgos y otros límites del sistema.']},
+  {codigo:'C4-1', area:'C4', nombre:'Creación de contenido con IA mediante instrucciones e iteración', niveles:[
+    'Genera y sintetiza contenido con IA generativa a partir de instrucciones sencillas, explora perspectivas creativas, e integra o re-elabora contenido digital para construir conocimiento.',
+    'Crea contenido con IA mediante instrucciones e iteración estratégica, usa la IA generativa como fuente de retroalimentación para mejorar el contenido, y formula sus preguntas de forma que sea la IA quien pida más contexto cuando haga falta.',
+    'Diseña y sistematiza estrategias de instrucción (prompting) reutilizables para crear contenido con IA de forma consistente en su propia práctica.']},
+  {codigo:'C4-2', area:'C4', nombre:'Prototipado, innovación y construcción técnica de soluciones con IA', ag:[3], niveles:[
+    'Reconoce oportunidades donde una solución con IA podría resolver un problema propio o de su comunidad, e identifica qué datos o herramientas requeriría.',
+    'Prototipa y combina ideas con distintos tipos de IA, itera prototipos de soluciones, innova y co-diseña soluciones creativas, y diseña soluciones de IA para problemas de una comunidad, incluyendo la gestión y curaduría de los datos que esas soluciones requieren.',
+    'Construye y personaliza herramientas de IA mediante programación, y diseña la arquitectura de un sistema de IA.']},
+  {codigo:'C5-1', area:'C5', nombre:'Aplicación de la IA en la práctica disciplinar propia', niveles:[
+    'Reconoce el tipo de IA apropiado para problemas de su disciplina, y opera tecnologías de IA especializadas para su campo.',
+    'Integra la IA en sus ciclos de trabajo y práctica disciplinar, analizando e interpretando datos generados por IA en su campo, y reconociendo el valor de la colaboración multidisciplinaria frente a problemas complejos de IA.',
+    'Rediseña procesos o enfoques de su propia práctica profesional con apoyo de IA.']},
+  {codigo:'E1-1', area:'E1', nombre:'Principios éticos, normativos y de seguridad en el uso de la IA', ag:[2], niveles:[
+    'Aplica principios éticos fundamentales, cumple políticas y regulaciones sobre el uso de IA, y protege sus dispositivos y sistemas.',
+    'Usa la IA de forma segura, responsable y normada, gestionando riesgos según el contexto y nivel de impacto, los derechos de autor y propiedad intelectual involucrados, y rindiendo cuentas en las decisiones asistidas por IA.',
+    'Formula criterios propios de uso ético ante situaciones nuevas o no reguladas de su práctica, y participa en el co-diseño de normas y políticas de uso ético de la IA.']},
+  {codigo:'E1-2', area:'E1', nombre:'Privacidad, datos e identidad digital', niveles:[
+    'Reconoce los riesgos básicos para la privacidad, los datos personales —propios y de terceros— y la identidad digital al usar IA, y sabe que su tratamiento está protegido por la ley.',
+    'Aplica medidas preventivas para proteger sus datos y los de terceros en el uso de IA —configura la privacidad de las herramientas, evita compartir o anonimiza información sensible y respeta la normativa vigente—, y comparte contenido de forma responsable.',
+    'Evalúa las consecuencias de sus decisiones digitales con IA, muchas veces permanentes, para sí, para terceros y para su institución, y asume la responsabilidad de construir y gestionar su identidad y reputación digital y de cuidar los datos que tiene a su cargo.']},
+  {codigo:'E1-3', area:'E1', nombre:'Salud y bienestar digital en el uso de la IA', niveles:[
+    'Cuida su salud y bienestar digital en el uso de la IA.',
+    'Gestiona activamente su equilibrio digital, reconociendo señales de uso problemático o dependencia de la IA en su vida académica y personal.',
+    'Promueve prácticas de bienestar digital saludables en su equipo, comunidad o institución.']},
+  {codigo:'E2-1', area:'E2', nombre:'Agencia, desarrollo continuo y reflexión crítica frente a la IA', ag:[1,2], niveles:[
+    'Ejerce agencia humana frente a sistemas de IA con una disposición de apertura (humildad, curiosidad y apropiación del problema), evaluando oportunidades y riesgos.',
+    'Se autoevalúa y desarrolla continuamente su competencia en IA, transfiriendo lo aprendido en el uso cotidiano y personal de la IA hacia su trabajo profesional, desarrolla confianza y motivación para su uso crítico, y se involucra activamente con tecnologías digitales y de IA.',
+    'Reflexiona críticamente sobre la transformación identitaria y profesional propia a través de la IA.']},
+  {codigo:'E3-1', area:'E3', nombre:'Análisis, equidad y responsabilidad ante el impacto social y ambiental de la IA', niveles:[
+    'Analiza el impacto social de la IA y ejerce ciudadanía responsable, evaluando también su impacto ambiental.',
+    'Analiza y promueve equidad, inclusión y justicia en el uso de IA, asumiendo responsabilidad social frente a su impacto.',
+    'Anticipa aplicaciones futuras de la IA y sus efectos sociales y ambientales.']},
+];
+
+// ═════════ UTILIDADES ═════════
+const TODAS = AREAS.concat(ENVOLVENTES);
+const areaDe = cod => TODAS.find(a => a.codigo === cod);
+const compsDe = cod => COMPETENCIAS.filter(c => c.area === cod);
+const compDe = cod => COMPETENCIAS.find(c => c.codigo === cod);
+const esNucleo = a => !!a && 'a0' in a;
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esMovil = () => window.matchMedia('(max-width:900px)').matches;
+const ETQ_AG = '<span class="etq-ag">IA agéntica</span>';
+const plural = (n, s, p) => `${n} ${n === 1 ? s : p}`;
+
+function notaAgentica(lista, general) {
+  const cods = lista.filter(c => c.ag);
+  if (!cods.length) return '';
+  const botones = `<div class="codigos">${cods.map(c => `<button data-ir="${c.codigo}">${c.codigo} · ${c.ag.map(n => 'N' + n).join(', ')}</button>`).join('')}</div>`;
+  if (!general) return `<div class="nota-ag"><strong>Lo agéntico en esta área</strong>
+    Niveles donde se delega, orquesta o supervisa a la IA, o se aprende a hacerlo:${botones}</div>`;
+  return `<div class="nota-ag"><strong>Lo agéntico en el marco</strong>
+    Cuando la IA ejecuta tareas por sí misma, la agencia humana se vuelve más exigente: hay que decidir qué delegarle,
+    supervisar lo que hace, responder por el resultado y seguir aprendiendo a trabajar con sistemas que cambian rápido.
+    El eje es C3-3: decidir qué delegar y cuándo escalar a juicio humano.${botones}</div>`;
+}
+
+// ═════════ ESPIRAL ═════════
+const svg = document.getElementById('espiral');
+const NS = 'http://www.w3.org/2000/svg';
+const cx = 350, cy = 320, R = 168;
+const VB_INICIAL = [55, 60, 590, 520];
+let vbActual = VB_INICIAL.slice();
+const rN1 = R * .36, rN2 = R * .66;
+const BANDAS = [rN1 * .6, (rN1 + rN2) / 2, (rN2 + R) / 2];
+const pt = (deg, r) => { const t = deg * Math.PI / 180; return [cx + r * Math.cos(t), cy + r * Math.sin(t)]; };
+function el(tag, attrs, padre) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  (padre || svg).appendChild(e);
+  return e;
+}
+const alActivar = (nodo, fn) => {
+  nodo.addEventListener('click', fn);
+  nodo.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } });
+};
+
+// Globo que sigue al cursor (solo con mouse).
+const globo = document.getElementById('globo');
+function mostrarGlobo(e, a) {
+  if (e.pointerType === 'touch') return;
+  const n = compsDe(a.codigo).length;
+  const accion = seleccion === a.codigo ? 'clic para alejarte' : 'clic para acercarte';
+  globo.innerHTML = `<b>${a.codigo} · ${esc(a.nombre)}</b><span>${plural(n, 'competencia', 'competencias')} · ${accion}</span>`;
+  globo.style.display = 'block';
+  const x = e.clientX + 16 + globo.offsetWidth > window.innerWidth ? e.clientX - globo.offsetWidth - 14 : e.clientX + 16;
+  globo.style.left = x + 'px'; globo.style.top = (e.clientY + 14) + 'px';
+}
+const ocultarGlobo = () => { globo.style.display = 'none'; };
+function hoverArea(cod, on) {
+  document.querySelectorAll(`#panel .area-fila[data-area="${cod}"]`).forEach(n => n.classList.toggle('hover', on));
+  document.querySelectorAll(`#espiral .cuña[data-area="${cod}"]`).forEach(n => n.classList.toggle('hover', on));
+  document.querySelectorAll(`#espiral .anillo[data-area="${cod}"]`).forEach(n => n.classList.toggle('hover', on));
+}
+
+function dibujar() {
+  AREAS.forEach(a => {
+    const p0 = pt(a.a0, R), p1 = pt(a.a1, R);
+    const w = el('path', {d:`M${cx},${cy} L${p0[0].toFixed(1)},${p0[1].toFixed(1)} A${R},${R} 0 0,1 ${p1[0].toFixed(1)},${p1[1].toFixed(1)} Z`,
+      fill:a.color, 'fill-opacity':.17, class:'cuña', 'data-area':a.codigo, tabindex:0, role:'button', 'aria-label':`${a.codigo} ${a.nombre}`});
+    alActivar(w, () => { ocultarGlobo(); seleccionar(a.codigo); });
+    w.addEventListener('pointermove', e => { mostrarGlobo(e, a); hoverArea(a.codigo, true); });
+    w.addEventListener('pointerleave', () => { ocultarGlobo(); hoverArea(a.codigo, false); });
+  });
+  AREAS.forEach(a => { const p = pt(a.a0, R); el('line', {x1:cx, y1:cy, x2:p[0], y2:p[1], stroke:'#fff', 'stroke-width':2, class:'deco'}); });
+  el('circle', {cx, cy, r:R, fill:'none', stroke:'#c4c6cf', 'stroke-width':1.2, class:'deco'});
+  [rN1, rN2].forEach(r => el('circle', {cx, cy, r, fill:'none', stroke:'#8d92a0', 'stroke-width':1, 'stroke-dasharray':'3,4', opacity:.6, class:'deco'}));
+  const thMax = 6 * Math.PI, r0 = 8, b = (R - 16) / thMax;
+  let d = '';
+  for (let k = 0; k <= 300; k++) {
+    const th = thMax * k / 300, r = r0 + b * th, ang = -Math.PI / 2 + th;
+    d += (k ? 'L' : 'M') + (cx + r * Math.cos(ang)).toFixed(1) + ',' + (cy + r * Math.sin(ang)).toFixed(1) + ' ';
+  }
+  el('path', {d, fill:'none', stroke:'#2d3748', 'stroke-width':3.2, 'stroke-linecap':'round', opacity:.88, class:'deco'});
+  const pS = pt(-90, r0);
+  el('circle', {cx:pS[0], cy:pS[1], r:4, fill:'#2d3748', class:'deco'});
+  AREAS.forEach(a => {
+    const p = pt((a.a0 + a.a1) / 2, R * .74);
+    const g = el('g', {class:'etq-area deco'});
+    el('rect', {x:p[0]-60, y:p[1]-19, width:120, height:36, rx:7, fill:'#fff', opacity:.88}, g);
+    el('text', {x:p[0], y:p[1]-2, 'text-anchor':'middle', 'font-size':12.5, 'font-weight':800, fill:a.color}, g).textContent = a.codigo;
+    el('text', {x:p[0], y:p[1]+12, 'text-anchor':'middle', 'font-size':10, 'font-weight':600, fill:a.color}, g).textContent = a.corto;
+  });
+  [[rN1*.5,'N1'], [(rN1+rN2)/2,'N2'], [(rN2+R)/2,'N3']].forEach(([r, t]) => {
+    const p = pt(-90, r);
+    const g = el('g', {class:'etq-nivel deco'});
+    el('rect', {x:p[0]-14, y:p[1]-9, width:28, height:17, rx:4, fill:'#fff', opacity:.95}, g);
+    el('text', {x:p[0], y:p[1]+4, 'text-anchor':'middle', 'font-size':10.5, 'font-weight':700, 'font-style':'italic', fill:'#6b7280'}, g).textContent = t;
+  });
+  ENVOLVENTES.forEach((e, i) => {
+    el('circle', {cx, cy, r:e.r, fill:'none', stroke:e.color, 'stroke-width':2.4, 'stroke-dasharray':'7,6', opacity:.75, class:'anillo deco', 'data-area':e.codigo});
+    const hit = el('circle', {cx, cy, r:e.r, fill:'none', stroke:'transparent', 'stroke-width':22, 'pointer-events':'stroke', class:'anillo-hit',
+      tabindex:0, role:'button', 'aria-label':`${e.codigo} ${e.nombre}`});
+    hit.addEventListener('pointermove', ev => { mostrarGlobo(ev, e); hoverArea(e.codigo, true); });
+    hit.addEventListener('pointerleave', () => { ocultarGlobo(); hoverArea(e.codigo, false); });
+    alActivar(hit, () => { ocultarGlobo(); seleccionar(e.codigo); });
+    const p = pt(180 - i * 11, e.r);
+    const g = el('g', {class:'deco etq-anillo'});
+    el('rect', {x:p[0]-27, y:p[1]-8, width:22, height:15, rx:3, fill:'#fff'}, g);
+    el('text', {x:p[0]-6, y:p[1]+3.5, 'text-anchor':'end', 'font-size':10.5, 'font-weight':800, fill:e.color}, g).textContent = e.codigo;
+  });
+  dibujarCapaAg();
+  el('g', {id:'capa-zoom'});
+}
+
+// Vista completa con «Resaltar lo agéntico»: un círculo por cada nivel agéntico, en la misma
+// posición que tendrá el rayo de esa competencia al acercarse. En los anillos, un círculo por competencia.
+function dibujarCapaAg() {
+  const capa = el('g', {id:'capa-ag'});
+  const marca = (c, x, y, niveles, etiqueta) => {
+    const g = el('g', {class:'marca', tabindex:0, role:'button', 'aria-label':`${c.codigo} ${c.nombre}`}, capa);
+    el('circle', {cx:x, cy:y, r:6.4, fill:'#fff', stroke:'#1a1a2e', 'stroke-width':2, class:'aro'}, g);
+    el('circle', {cx:x, cy:y, r:2.8, fill:areaDe(c.area).color}, g);
+    if (etiqueta) el('rect', {x:x + 8, y:y - 7, width:30, height:13, rx:3, fill:'#fff', opacity:.95}, g);
+    if (etiqueta) el('text', {x:x + 10, y:y + 3.5, 'font-size':9, 'font-weight':700, fill:'#1a1a2e', 'font-family':'JetBrains Mono, monospace'}, g).textContent = c.codigo;
+    g.addEventListener('pointermove', e => {
+      if (e.pointerType === 'touch') return;
+      globo.innerHTML = `<b>${c.codigo} · ${niveles}</b><span>${esc(c.nombre)}<br>clic para verla</span>`;
+      globo.style.display = 'block';
+      const gx = e.clientX + 16 + globo.offsetWidth > window.innerWidth ? e.clientX - globo.offsetWidth - 14 : e.clientX + 16;
+      globo.style.left = gx + 'px'; globo.style.top = (e.clientY + 14) + 'px';
+    });
+    g.addEventListener('pointerleave', ocultarGlobo);
+    alActivar(g, () => { ocultarGlobo(); irA(c.codigo); });
+  };
+  AREAS.forEach(a => {
+    const lista = compsDe(a.codigo);
+    lista.forEach((c, i) => {
+      if (!c.ag) return;
+      const ang = a.a0 + (a.a1 - a.a0) * (i + 1) / (lista.length + 1);
+      c.ag.forEach(n => { const p = pt(ang, BANDAS[n - 1]); marca(c, p[0], p[1], 'N' + n, false); });
+    });
+  });
+  ENVOLVENTES.forEach(e => {
+    compsDe(e.codigo).filter(c => c.ag).forEach((c, i) => {
+      const p = pt(-38 + i * 12, e.r);
+      marca(c, p[0], p[1], c.ag.map(n => 'N' + n).join(', '), true);
+    });
+  });
+}
+
+function cajaDeCuña(a) {
+  const xs = [cx], ys = [cy];
+  const angs = [a.a0, a.a1];
+  for (let k = -360; k <= 360; k += 90) if (k > a.a0 && k < a.a1) angs.push(k);
+  angs.forEach(g => { const p = pt(g, R + 30); xs.push(p[0]); ys.push(p[1]); });
+  let x0 = Math.min(...xs) - 14, x1 = Math.max(...xs) + 14, y0 = Math.min(...ys) - 14, y1 = Math.max(...ys) + 40;
+  let w = x1 - x0, h = y1 - y0;
+  const ratio = VB_INICIAL[2] / VB_INICIAL[3];
+  if (w / h > ratio) { const nh = w / ratio; y0 -= (nh - h) / 2; h = nh; }
+  else { const nw = h * ratio; x0 -= (nw - w) / 2; w = nw; }
+  return [x0, y0, w, h];
+}
+
+let anim = null;
+function animarVB(dest) {
+  cancelAnimationFrame(anim);
+  const desde = vbActual.slice();
+  if (reduceMotion) { vbActual = dest.slice(); svg.setAttribute('viewBox', vbActual.join(' ')); return; }
+  const t0 = performance.now(), dur = 600;
+  const paso = t => {
+    let k = Math.min(1, (t - t0) / dur);
+    k = k < .5 ? 4*k*k*k : 1 - Math.pow(-2*k + 2, 3) / 2;
+    vbActual = desde.map((v, i) => v + (dest[i] - v) * k);
+    svg.setAttribute('viewBox', vbActual.map(v => v.toFixed(2)).join(' '));
+    if (k < 1) anim = requestAnimationFrame(paso);
+  };
+  anim = requestAnimationFrame(paso);
+}
+
+// Dentro de la cuña ampliada, cada competencia es un rayo que cruza N1, N2 y N3.
+function dibujarCapaZoom(a) {
+  const capa = document.getElementById('capa-zoom');
+  capa.innerHTML = '';
+  if (!esNucleo(a)) return;
+  BANDAS.forEach((r, k) => {
+    const p = pt(a.a0 + 5, r);
+    el('text', {x:p[0], y:p[1]+3, 'text-anchor':'middle', 'font-size':7.5, 'font-weight':700, 'font-style':'italic', fill:'#6b7280', class:'deco'}, capa).textContent = 'N' + (k + 1);
+  });
+  const lista = compsDe(a.codigo);
+  lista.forEach((c, i) => {
+    const ang = a.a0 + (a.a1 - a.a0) * (i + 1) / (lista.length + 1);
+    const g = el('g', {class:'rayo-g', 'data-cod':c.codigo, tabindex:0, role:'button', 'aria-label':`${c.codigo} ${c.nombre}`}, capa);
+    const q0 = pt(ang, R * .14), q1 = pt(ang, R);
+    el('line', {x1:q0[0], y1:q0[1], x2:q1[0], y2:q1[1], stroke:a.color, 'stroke-width':1.6, 'stroke-linecap':'round', opacity:.6, class:'rayo'}, g);
+    BANDAS.forEach((r, k) => {
+      const q = pt(ang, r);
+      if (c.ag && c.ag.includes(k + 1)) el('circle', {cx:q[0], cy:q[1], r:5.6, fill:'#fff', stroke:'#1a1a2e', 'stroke-width':1.8, class:'halo'}, g);
+      el('circle', {cx:q[0], cy:q[1], r:2.7, fill:a.color, stroke:'#fff', 'stroke-width':.8}, g);
+    });
+    const p = pt(ang, R + 15);
+    el('rect', {x:p[0]-19, y:p[1]-7.5, width:38, height:15, rx:7.5, fill:'#fff', stroke:a.color, 'stroke-width':1}, g);
+    el('text', {x:p[0], y:p[1]+3, 'text-anchor':'middle', 'font-size':7.6, 'font-weight':700, fill:a.color, 'font-family':'JetBrains Mono, monospace'}, g).textContent = c.codigo;
+    g.addEventListener('pointerenter', () => marcar(c.codigo));
+    g.addEventListener('pointerleave', () => marcar(abierta));
+    alActivar(g, () => abrir(c.codigo, true));
+  });
+}
+
+// ═════════ PANEL ═════════
+let pestana = 'areas';
+function panelGeneral() {
+  const fila = a => `<button class="area-fila" data-area="${a.codigo}">
+      <span class="barrita" style="background:${a.color}"></span>
+      <span><span class="nom"><span class="cod" style="color:${a.color}">${a.codigo}</span>${esc(a.nombre)}</span>
+        <span class="desc">${esc(a.desc)}</span></span>
+      <span class="n">${compsDe(a.codigo).length}</span></button>`;
+  const bloque17 = a => `<div class="bloque" style="--c:${a.color}">
+      <div class="bloque-tit"><span class="cod">${a.codigo}</span>${esc(a.nombre)}</div>
+      ${compsDe(a.codigo).map(c => `<button data-ir="${c.codigo}"><span class="cod">${c.codigo}</span>${esc(c.nombre)}${c.ag ? ETQ_AG : ''}</button>`).join('')}
+    </div>`;
+  const cuerpo = pestana === 'areas'
+    ? `<div class="grupo">Áreas núcleo · la espiral</div><div class="areas">${AREAS.map(fila).join('')}</div>
+       <div class="grupo">Capas envolventes · los anillos</div><div class="areas">${ENVOLVENTES.map(fila).join('')}</div>`
+    : `<div class="lista17">${TODAS.map(bloque17).join('')}</div>`;
+  return `<div class="p-in">
+    <h2>El modelo</h2>
+    <p class="lead">Elige un área para acercarte y ver sus competencias, o busca directamente una de las 17.</p>
+    ${notaAgentica(COMPETENCIAS, true)}
+    <div class="pestanas" role="tablist">
+      <button role="tab" data-pestana="areas" aria-selected="${pestana === 'areas'}">Las 8 áreas</button>
+      <button role="tab" data-pestana="comps" aria-selected="${pestana === 'comps'}">Las 17 competencias</button>
+    </div>
+    ${cuerpo}
+    <div class="pie"><strong>Fuera del marco.</strong> Se asumen como base previa, porque no son específicas de la IA: la colaboración
+      y co-creación con tecnologías digitales, y la aplicación de normas éticas y de convivencia en entornos digitales.</div>
+  </div>`;
+}
+
+function panelArea(cod) {
+  const a = areaDe(cod), lista = compsDe(cod);
+  const item = c => `<div class="comp" id="i-${c.codigo}" style="--c:${a.color}">
+      <button class="comp-cab" aria-expanded="false" data-cod="${c.codigo}">
+        <span class="comp-cod">${c.codigo}</span>
+        <span class="comp-nom">${esc(c.nombre)}${c.ag ? ETQ_AG : ''}</span>
+        <span class="chev"></span></button>
+      <ol class="comp-niveles">${c.niveles.map((t, i) =>
+        `<li class="${c.ag && c.ag.includes(i + 1) ? 'ag' : ''}"><span class="niv">N${i+1}</span><span>${esc(t)}</span></li>`).join('')}</ol>
+    </div>`;
+  return `<div class="area-cab" style="border-top:4px solid ${a.color}">
+      <button class="volver" data-volver>← Todo el modelo</button><br>
+      <span class="cod" style="color:${a.color}">${a.codigo}</span><span class="tipo">${esNucleo(a) ? 'Área núcleo' : 'Capa envolvente'}</span>
+      <h2>${esc(a.nombre)}</h2>
+      <p class="lead">${esc(a.desc)}</p>
+      ${notaAgentica(lista)}
+    </div>
+    <div class="comps">
+      <div class="comps-tit">${plural(lista.length, 'competencia', 'competencias')} · toca una para ver sus niveles</div>
+      ${lista.map(item).join('')}
+    </div>`;
+}
+
+// ═════════ ESTADO ═════════
+let seleccion = null, abierta = null;
+
+function seleccionar(cod) {
+  seleccion = (cod && seleccion !== cod) ? cod : null;
+  abierta = null;
+  const a = seleccion ? areaDe(seleccion) : null;
+  const nucleo = esNucleo(a);
+  document.querySelectorAll('#espiral .cuña').forEach(w => w.classList.toggle('atenuado', !!seleccion && w.dataset.area !== seleccion));
+  document.querySelectorAll('#espiral .anillo').forEach(r => {
+    r.classList.toggle('atenuado', !!seleccion && r.dataset.area !== seleccion);
+    r.classList.toggle('sel', r.dataset.area === seleccion);
+  });
+  document.querySelectorAll('#espiral .etq-anillo').forEach(g => g.classList.toggle('atenuado', nucleo));
+  svg.classList.toggle('zoom', nucleo);
+  svg.classList.toggle('anillo-sel', !!seleccion && !nucleo);
+  animarVB(nucleo ? cajaDeCuña(a) : VB_INICIAL);
+  dibujarCapaZoom(nucleo ? a : null);
+  const panel = document.getElementById('panel');
+  panel.innerHTML = seleccion ? panelArea(seleccion) : panelGeneral();
+  panel.scrollTop = 0;
+  conectarPanel();
+  actualizarMiga();
+  actualizarNav();
+  document.getElementById('pista').classList.toggle('oculta', !!seleccion);
+}
+
+function actualizarMiga() {
+  const m = document.getElementById('miga');
+  if (!seleccion) { m.innerHTML = '<span class="actual">Explora el modelo</span>'; return; }
+  const a = areaDe(seleccion);
+  m.innerHTML = `<button data-volver>Modelo</button><span>›</span><span class="actual" style="color:${a.color}">${a.codigo}<span class="nom-miga"> · ${esc(a.corto)}</span></span>`;
+  m.querySelector('[data-volver]').addEventListener('click', () => seleccionar(null));
+}
+
+function actualizarNav() {
+  const nav = document.getElementById('navarea');
+  if (!seleccion) { nav.classList.add('oculta'); return; }
+  const i = TODAS.findIndex(a => a.codigo === seleccion);
+  const ant = TODAS[(i - 1 + TODAS.length) % TODAS.length], sig = TODAS[(i + 1) % TODAS.length];
+  nav.innerHTML = `<button data-a="${ant.codigo}">‹ <span class="cod" style="color:${ant.color}">${ant.codigo}</span><span class="nom">${esc(ant.corto)}</span></button>
+    <button data-a="${sig.codigo}"><span class="cod" style="color:${sig.color}">${sig.codigo}</span><span class="nom">${esc(sig.corto)}</span> ›</button>`;
+  nav.querySelectorAll('button').forEach(b => b.addEventListener('click', () => seleccionar(b.dataset.a)));
+  nav.classList.remove('oculta');
+}
+
+function abrir(cod, desdeEspiral) {
+  abierta = (abierta === cod) ? null : cod;
+  document.querySelectorAll('#panel .comp').forEach(n => {
+    const on = n.id === 'i-' + abierta;
+    n.classList.toggle('abierta', on);
+    n.querySelector('.comp-cab').setAttribute('aria-expanded', on);
+  });
+  marcar(abierta);
+  if (abierta && desdeEspiral) {
+    const n = document.getElementById('i-' + abierta);
+    if (esMovil()) {
+      const tope = document.getElementById('escenario').getBoundingClientRect().bottom;
+      window.scrollBy({top: n.getBoundingClientRect().top - tope - 8, behavior: reduceMotion ? 'auto' : 'smooth'});
+    } else n.scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth', block:'nearest'});
+  }
+}
+
+function marcar(cod) {
+  document.querySelectorAll('#panel .comp').forEach(n => n.classList.toggle('activo', n.id === 'i-' + cod));
+  document.querySelectorAll('#capa-zoom .rayo-g').forEach(n => n.classList.toggle('activo', n.dataset.cod === cod));
+}
+
+function irA(cod) {
+  const c = compDe(cod);
+  if (seleccion !== c.area) seleccionar(c.area);
+  if (abierta !== cod) abrir(cod, true);
+}
+
+function conectarPanel() {
+  const panel = document.getElementById('panel');
+  panel.querySelectorAll('.area-fila').forEach(b => {
+    b.addEventListener('click', () => seleccionar(b.dataset.area));
+    b.addEventListener('mouseenter', () => hoverArea(b.dataset.area, true));
+    b.addEventListener('mouseleave', () => hoverArea(b.dataset.area, false));
+  });
+  panel.querySelectorAll('.comp-cab').forEach(b => {
+    b.addEventListener('click', () => abrir(b.dataset.cod, false));
+    b.addEventListener('mouseenter', () => marcar(b.dataset.cod));
+    b.addEventListener('mouseleave', () => marcar(abierta));
+  });
+  panel.querySelectorAll('[data-ir]').forEach(b => b.addEventListener('click', () => irA(b.dataset.ir)));
+  panel.querySelectorAll('[data-volver]').forEach(b => b.addEventListener('click', () => seleccionar(null)));
+  panel.querySelectorAll('[data-pestana]').forEach(b => b.addEventListener('click', () => {
+    pestana = b.dataset.pestana;
+    panel.innerHTML = panelGeneral();
+    conectarPanel();
+  }));
+}
+
+// ═════════ ARRANQUE ═════════
+document.getElementById('dots-nucleo').innerHTML = AREAS.map(a => `<span style="background:${a.color}">${a.codigo}</span>`).join('');
+document.getElementById('dots-env').innerHTML = ENVOLVENTES.map(a => `<span style="background:${a.color}">${a.codigo}</span>`).join('');
+const PISTA = esMovil() ? 'Toca un área o un anillo para acercarte' : 'Haz clic en un área o en un anillo para acercarte';
+const PISTA_AG = esMovil() ? 'Toca un círculo para ver esa competencia' : 'Los círculos marcan los niveles agénticos · haz clic en uno para verlo';
+function ponerAgentico(on) {
+  document.body.classList.toggle('agentico', on);
+  document.getElementById('interruptor').setAttribute('aria-pressed', on);
+  document.getElementById('pista').textContent = on ? PISTA_AG : PISTA;
+}
+document.getElementById('interruptor').addEventListener('click', () => ponerAgentico(!document.body.classList.contains('agentico')));
+document.getElementById('ir-agentico').addEventListener('click', () => {
+  ponerAgentico(true);
+  if (seleccion) seleccionar(null);
+  document.getElementById('explorar').scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth', block:'start'});
+});
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea')) return;
+  if (e.key === 'Escape' && seleccion) seleccionar(null);
+  if (seleccion && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+    const i = TODAS.findIndex(a => a.codigo === seleccion);
+    seleccionar(TODAS[(i + (e.key === 'ArrowRight' ? 1 : -1) + TODAS.length) % TODAS.length].codigo);
+  }
+});
+const fijarBarra = () => document.documentElement.style.setProperty('--barra-h', document.getElementById('barra').offsetHeight + 'px');
+window.addEventListener('resize', fijarBarra);
+document.getElementById('pista').textContent = PISTA;
+dibujar();
+seleccionar(null);
+fijarBarra();
+</script>
+</body>
+</html>

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rutas formativas en IA</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme:light;
+    --texto:#1a1a2e; --gris:#5f6472; --gris-claro:#8a8f9c; --borde:#e2e3e8; --fondo:#f4f4f7; --blanco:#fff;
+    --marino:#1a1a2e;
+    --c1:#2b6cb0; --c2:#2f855a; --c3:#319795; --c4:#b7791f; --c5:#c05621;
+    --e1:#553c9a; --e2:#8a4712; --e3:#a02c5a;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Inter',-apple-system,sans-serif;background:var(--fondo);color:var(--texto);line-height:1.6;font-size:15px;-webkit-font-smoothing:antialiased;}
+  a{color:inherit;}
+
+  /* ═════════ PORTADA ═════════ */
+  .intro{background:var(--marino);color:#fff;position:relative;overflow:hidden;}
+  .intro::after{content:"";position:absolute;right:-140px;top:-170px;width:480px;height:480px;border-radius:50%;
+    border:2px dashed rgba(255,255,255,.08);box-shadow:0 0 0 46px rgba(255,255,255,.02),0 0 0 92px rgba(255,255,255,.015);}
+  .in{max-width:1100px;margin:0 auto;padding:0 40px;position:relative;z-index:1;}
+  .intro .in{padding-top:52px;padding-bottom:46px;}
+  .kicker{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;opacity:.6;margin-bottom:13px;}
+  .intro h1{font-size:34px;font-weight:800;line-height:1.16;letter-spacing:-.5px;max-width:800px;}
+  .intro .bajada{font-size:16.5px;opacity:.82;margin-top:15px;max-width:760px;line-height:1.65;}
+  .cifras{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;}
+  .cifra{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:11px 16px;}
+  .cifra b{display:block;font-size:21px;font-weight:800;line-height:1.1;letter-spacing:-.4px;}
+  .cifra span{font-size:12.2px;opacity:.72;}
+
+  /* ═════════ CUERPO ═════════ */
+  main{background:var(--blanco);}
+  section{border-bottom:1px solid var(--borde);}
+  section .in{padding-top:44px;padding-bottom:44px;}
+  .rotulo{font-size:11px;font-weight:700;letter-spacing:1.9px;text-transform:uppercase;color:var(--gris-claro);margin-bottom:10px;}
+  h2{font-size:24px;font-weight:800;letter-spacing:-.3px;line-height:1.25;}
+  .sub{font-size:15.5px;color:var(--gris);margin-top:10px;max-width:720px;line-height:1.65;}
+
+  .vistas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:26px;}
+  .vista{display:flex;flex-direction:column;border:1px solid var(--borde);border-radius:16px;background:#fff;overflow:hidden;
+    text-decoration:none;transition:border-color .15s,box-shadow .15s,transform .15s;}
+  .vista:hover{border-color:#bfc1cb;box-shadow:0 8px 26px rgba(0,0,0,.08);transform:translateY(-2px);}
+  .vista .lienzo{background:linear-gradient(170deg,#fbfbfd,#f2f3f7);border-bottom:1px solid var(--borde);padding:20px 22px 16px;}
+  .vista .lienzo svg{display:block;width:100%;height:auto;}
+  .vista .cuerpo{padding:19px 22px 22px;display:flex;flex-direction:column;flex:1 1 auto;}
+  .vista .num{font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--gris-claro);}
+  .vista h3{font-size:19px;font-weight:800;letter-spacing:-.2px;margin-top:5px;line-height:1.25;}
+  .vista p{font-size:13.8px;color:#333;line-height:1.6;margin-top:9px;}
+  .vista .par{display:grid;grid-template-columns:1fr;gap:7px;margin-top:14px;}
+  .vista .par div{font-size:12.6px;line-height:1.5;padding-left:20px;position:relative;color:#333;}
+  .vista .par div::before{position:absolute;left:0;top:0;font-weight:700;font-size:13px;}
+  .vista .par .si::before{content:"✓";color:#1f7a4d;}
+  .vista .par .no::before{content:"—";color:var(--gris-claro);}
+  .vista .pie{margin-top:auto;padding-top:16px;display:flex;align-items:center;gap:9px;font-size:14px;font-weight:700;color:var(--marino);}
+  .vista .pie .fl{transition:transform .15s;}
+  .vista:hover .pie .fl{transform:translateX(4px);}
+
+
+  .cadena{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px;}
+  .eslabon{border:1px solid var(--borde);border-radius:12px;padding:16px 17px;text-decoration:none;display:block;background:#fff;transition:border-color .15s;}
+  a.eslabon:hover{border-color:#bfc1cb;}
+  .eslabon .et{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--ca);}
+  .eslabon > b{display:block;font-size:14.6px;font-weight:700;margin-top:5px;line-height:1.3;}
+  .eslabon > span{display:block;font-size:12.8px;color:var(--gris);line-height:1.55;margin-top:5px;}
+  .eslabon .ir{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:700;color:var(--marino);}
+  .eslabon.aqui{background:#fafafc;border-style:dashed;}
+
+  footer{background:var(--fondo);}
+  footer .in{padding-top:24px;padding-bottom:40px;font-size:12.6px;color:var(--gris);line-height:1.75;}
+  footer b{color:var(--texto);}
+  footer .equipo{margin-top:12px;padding-top:12px;border-top:1px solid var(--borde);}
+
+  @media (max-width:860px){
+    .in{padding-left:18px;padding-right:18px;}
+    .intro .in{padding-top:34px;padding-bottom:32px;}
+    .intro h1{font-size:25px;}
+    .intro .bajada{font-size:15px;}
+    section .in{padding-top:32px;padding-bottom:32px;}
+    h2{font-size:21px;}
+    .vistas,.cadena{grid-template-columns:1fr;}
+  }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} *{transition:none !important;} }
+</style>
+</head>
+<body>
+
+<header class="intro">
+  <div class="in">
+    <div class="kicker">Marco Mexicano de Competencias en IA · Beca FIMPES–Santander 2026</div>
+    <h1>Rutas formativas: dos formas de leer la misma malla</h1>
+    <p class="bajada">Una propuesta de <strong>once objetos formativos</strong> —diez módulos y un proyecto integrador— que llevan a una persona del nivel 1 al nivel 3 del marco, en el orden que le corresponda según su diagnóstico de entrada. Aquí están las dos vistas interactivas de esa propuesta.</p>
+    <div class="cifras">
+      <div class="cifra"><b>11</b><span>objetos formativos</span></div>
+      <div class="cifra"><b>50 / 51</b><span>celdas del marco cubiertas</span></div>
+      <div class="cifra"><b>17</b><span>competencias, 3 niveles cada una</span></div>
+      <div class="cifra"><b>3</b><span>veredictos por módulo</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section>
+  <div class="in">
+    <div class="rotulo">Las dos vistas</div>
+    <h2>El mismo dato, dos lecturas</h2>
+    <p class="sub">No son dos propuestas distintas ni dos versiones: son la misma malla, los mismos descriptores del marco validado y la misma regla de prerrequisito, dibujadas de dos maneras. Cada una deja ver algo que la otra esconde. Las dos páginas están enlazadas entre sí, así que se puede saltar de una a la otra sin volver aquí.</p>
+
+    <div class="vistas">
+
+      <a class="vista" href="mapa-ruta-formativa.html">
+        <div class="lienzo">
+          <svg viewBox="0 0 300 118" role="img" aria-label="Boceto: tres columnas de módulos conectadas por flechas">
+            <text x="6" y="12" font-family="JetBrains Mono,monospace" font-size="7.5" font-weight="700" fill="#8a8f9c">N1</text>
+            <text x="106" y="12" font-family="JetBrains Mono,monospace" font-size="7.5" font-weight="700" fill="#8a8f9c">N2</text>
+            <text x="206" y="12" font-family="JetBrains Mono,monospace" font-size="7.5" font-weight="700" fill="#8a8f9c">N3</text>
+            <g fill="#fff" stroke="#d9dbe2">
+              <rect x="6" y="20" width="76" height="22" rx="5"/><rect x="6" y="48" width="76" height="22" rx="5"/><rect x="6" y="76" width="76" height="22" rx="5"/>
+              <rect x="106" y="20" width="76" height="22" rx="5"/><rect x="106" y="48" width="76" height="22" rx="5"/><rect x="106" y="76" width="76" height="22" rx="5"/>
+              <rect x="206" y="20" width="76" height="22" rx="5"/><rect x="206" y="48" width="76" height="22" rx="5"/>
+            </g>
+            <rect x="206" y="76" width="76" height="22" rx="5" fill="#fff" stroke="#1a1a2e" stroke-width="1.4"/>
+            <g>
+              <rect x="6" y="20" width="76" height="2.6" rx="1.3" fill="#2b6cb0"/><rect x="6" y="48" width="76" height="2.6" rx="1.3" fill="#2f855a"/>
+              <rect x="6" y="76" width="76" height="2.6" rx="1.3" fill="#553c9a"/><rect x="106" y="20" width="76" height="2.6" rx="1.3" fill="#2b6cb0"/>
+              <rect x="106" y="48" width="76" height="2.6" rx="1.3" fill="#b7791f"/><rect x="106" y="76" width="76" height="2.6" rx="1.3" fill="#a02c5a"/>
+              <rect x="206" y="20" width="76" height="2.6" rx="1.3" fill="#c05621"/><rect x="206" y="48" width="76" height="2.6" rx="1.3" fill="#319795"/>
+              <rect x="206" y="76" width="76" height="2.6" rx="1.3" fill="#1a1a2e"/>
+            </g>
+            <g fill="none" stroke="#b9bdc8" stroke-width="1.2">
+              <path d="M82,31 C94,31 94,31 104,31"/><path d="M82,59 C94,59 94,45 104,33"/>
+              <path d="M82,87 C94,87 94,87 104,87"/><path d="M182,31 C194,31 194,31 204,31"/>
+              <path d="M182,59 C194,59 194,45 204,33"/><path d="M182,87 C194,87 194,87 204,87"/>
+              <path d="M182,59 C194,59 194,75 204,85"/>
+            </g>
+            <g fill="#b9bdc8">
+              <path d="M104,31 L99,28.8 L99,33.2 Z"/><path d="M104,33 L99,30.8 L99,35.2 Z"/><path d="M104,87 L99,84.8 L99,89.2 Z"/>
+              <path d="M204,31 L199,28.8 L199,33.2 Z"/><path d="M204,33 L199,30.8 L199,35.2 Z"/><path d="M204,87 L199,84.8 L199,89.2 Z"/><path d="M204,85 L199,82.8 L199,87.2 Z"/>
+            </g>
+            <g fill="#c6c9d2">
+              <rect x="12" y="28" width="38" height="3" rx="1.5"/><rect x="12" y="56" width="44" height="3" rx="1.5"/><rect x="12" y="84" width="34" height="3" rx="1.5"/>
+              <rect x="112" y="28" width="42" height="3" rx="1.5"/><rect x="112" y="56" width="36" height="3" rx="1.5"/><rect x="112" y="84" width="46" height="3" rx="1.5"/>
+              <rect x="212" y="28" width="40" height="3" rx="1.5"/><rect x="212" y="56" width="34" height="3" rx="1.5"/>
+            </g>
+            <rect x="212" y="84" width="48" height="3" rx="1.5" fill="#1a1a2e"/>
+            <text x="6" y="112" font-family="Inter,sans-serif" font-size="7" fill="#8a8f9c">Las flechas dicen qué se abre después de qué</text>
+          </svg>
+        </div>
+        <div class="cuerpo">
+          <div class="num">Vista 1</div>
+          <h3>El mapa de ruta</h3>
+          <p>Los once objetos en tres columnas de nivel, con las flechas de prerrequisito calculadas desde los datos. El proyecto integrador cierra el nivel 3 y la extensión técnica cuelga como rama opcional punteada.</p>
+          <div class="par">
+            <div class="si">Deja ver el <b>orden</b>: qué se abre después de qué, y por qué.</div>
+            <div class="no">No deja ver dónde quedan huecos de cobertura.</div>
+          </div>
+          <div class="pie">Abrir el mapa <span class="fl">→</span></div>
+        </div>
+      </a>
+
+      <a class="vista" href="matriz-ruta-formativa.html">
+        <div class="lienzo">
+          <svg viewBox="0 0 300 118" role="img" aria-label="Boceto: matriz de competencias por módulos">
+            <text x="6" y="12" font-family="JetBrains Mono,monospace" font-size="7.5" font-weight="700" fill="#8a8f9c">COMPETENCIAS × MÓDULOS</text>
+            <g fill="#c6c9d2">
+              <rect x="16" y="26" width="40" height="3.4" rx="1.7"/><rect x="16" y="39" width="46" height="3.4" rx="1.7"/>
+              <rect x="16" y="52" width="36" height="3.4" rx="1.7"/><rect x="16" y="65" width="44" height="3.4" rx="1.7"/>
+              <rect x="16" y="78" width="38" height="3.4" rx="1.7"/><rect x="16" y="91" width="42" height="3.4" rx="1.7"/>
+            </g>
+            <g>
+              <rect x="6" y="22" width="4" height="25" rx="1.5" fill="#2b6cb0"/><rect x="6" y="48" width="4" height="25" rx="1.5" fill="#2f855a"/>
+              <rect x="6" y="74" width="4" height="25" rx="1.5" fill="#553c9a"/>
+            </g>
+            <g stroke="#eceef2" stroke-width="1">
+              <path d="M70,20 L70,100"/><path d="M146,20 L146,100"/><path d="M222,20 L222,100"/><path d="M276,20 L276,100"/>
+            </g>
+            <g fill="#e4e5ea">
+              <circle cx="88" cy="28" r="1.3"/><circle cx="107" cy="28" r="1.3"/><circle cx="164" cy="28" r="1.3"/><circle cx="183" cy="28" r="1.3"/><circle cx="202" cy="28" r="1.3"/><circle cx="240" cy="28" r="1.3"/><circle cx="259" cy="28" r="1.3"/>
+              <circle cx="88" cy="41" r="1.3"/><circle cx="126" cy="41" r="1.3"/><circle cx="183" cy="41" r="1.3"/><circle cx="202" cy="41" r="1.3"/><circle cx="240" cy="41" r="1.3"/>
+              <circle cx="107" cy="54" r="1.3"/><circle cx="126" cy="54" r="1.3"/><circle cx="164" cy="54" r="1.3"/><circle cx="202" cy="54" r="1.3"/><circle cx="259" cy="54" r="1.3"/>
+              <circle cx="88" cy="67" r="1.3"/><circle cx="126" cy="67" r="1.3"/><circle cx="164" cy="67" r="1.3"/><circle cx="183" cy="67" r="1.3"/><circle cx="240" cy="67" r="1.3"/>
+              <circle cx="107" cy="80" r="1.3"/><circle cx="126" cy="80" r="1.3"/><circle cx="164" cy="80" r="1.3"/><circle cx="202" cy="80" r="1.3"/><circle cx="259" cy="80" r="1.3"/>
+              <circle cx="88" cy="93" r="1.3"/><circle cx="107" cy="93" r="1.3"/><circle cx="183" cy="93" r="1.3"/><circle cx="202" cy="93" r="1.3"/><circle cx="240" cy="93" r="1.3"/>
+            </g>
+            <g>
+              <rect x="119" y="24" width="14" height="8" rx="2.5" fill="#2b6cb0"/><rect x="157" y="24" width="14" height="8" rx="2.5" fill="#2b6cb0"/><rect x="233" y="24" width="14" height="8" rx="2.5" fill="#2b6cb0"/>
+              <rect x="100" y="37" width="14" height="8" rx="2.5" fill="#2b6cb0"/><rect x="157" y="37" width="14" height="8" rx="2.5" fill="#2b6cb0"/><rect x="252" y="37" width="14" height="8" rx="2.5" fill="#2b6cb0"/>
+              <rect x="81" y="50" width="14" height="8" rx="2.5" fill="#2f855a"/><rect x="176" y="50" width="14" height="8" rx="2.5" fill="#2f855a"/><rect x="233" y="50" width="14" height="8" rx="2.5" fill="#2f855a"/>
+              <rect x="100" y="63" width="14" height="8" rx="2.5" fill="#2f855a"/><rect x="195" y="63" width="14" height="8" rx="2.5" fill="#2f855a"/><rect x="252" y="63" width="14" height="8" rx="2.5" fill="#2f855a"/>
+              <rect x="81" y="76" width="14" height="8" rx="2.5" fill="#553c9a"/><rect x="176" y="76" width="14" height="8" rx="2.5" fill="#553c9a"/><rect x="233" y="76" width="14" height="8" rx="2.5" fill="#553c9a"/>
+              <rect x="119" y="89" width="14" height="8" rx="2.5" fill="#553c9a"/><rect x="157" y="89" width="14" height="8" rx="2.5" fill="#553c9a"/><rect x="252" y="89" width="14" height="8" rx="2.5" fill="#553c9a"/>
+            </g>
+            <g fill="#1a1a2e">
+              <rect x="277" y="25" width="5" height="5" rx="1.2"/><rect x="284" y="25" width="5" height="5" rx="1.2"/><rect x="291" y="25" width="5" height="5" rx="1.2"/>
+              <rect x="277" y="38" width="5" height="5" rx="1.2"/><rect x="284" y="38" width="5" height="5" rx="1.2"/><rect x="291" y="38" width="5" height="5" rx="1.2"/>
+              <rect x="277" y="51" width="5" height="5" rx="1.2"/><rect x="284" y="51" width="5" height="5" rx="1.2"/><rect x="291" y="51" width="5" height="5" rx="1.2"/>
+              <rect x="277" y="64" width="5" height="5" rx="1.2"/><rect x="284" y="64" width="5" height="5" rx="1.2"/>
+              <rect x="277" y="77" width="5" height="5" rx="1.2"/><rect x="284" y="77" width="5" height="5" rx="1.2"/><rect x="291" y="77" width="5" height="5" rx="1.2"/>
+              <rect x="277" y="90" width="5" height="5" rx="1.2"/><rect x="284" y="90" width="5" height="5" rx="1.2"/><rect x="291" y="90" width="5" height="5" rx="1.2"/>
+            </g>
+            <rect x="291.6" y="64.6" width="3.8" height="3.8" rx="1" fill="none" stroke="#c9931f" stroke-width="1.1" stroke-dasharray="1.5 1.1"/>
+            <text x="6" y="112" font-family="Inter,sans-serif" font-size="7" fill="#8a8f9c">La última columna dice si la fila queda cubierta en los tres niveles</text>
+          </svg>
+        </div>
+        <div class="cuerpo">
+          <div class="num">Vista 2</div>
+          <h3>La matriz de cobertura</h3>
+          <p>Diecisiete filas —una por competencia, agrupadas por área— contra once columnas de módulo. En cada cruce, el nivel que ese módulo acredita. La columna de la derecha dice si la fila quedó cubierta en N1, N2 y N3.</p>
+          <div class="par">
+            <div class="si">Deja ver la <b>cobertura</b>: qué toca cada módulo y dónde falta algo.</div>
+            <div class="no">No deja ver en qué orden se cursan los módulos.</div>
+          </div>
+          <div class="pie">Abrir la matriz <span class="fl">→</span></div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="in">
+    <div class="rotulo">Cómo se conecta</div>
+    <h2>Dónde encaja esto en el proyecto</h2>
+    <p class="sub">Las rutas formativas no son una pieza suelta: se construyen <em>sobre</em> el marco de competencias y se miden <em>con</em> el instrumento de evaluación. Las tres piezas viven en este mismo sitio.</p>
+
+    <div class="cadena">
+      <a class="eslabon" href="../modelo-marco-validado.html" style="--ca:var(--c1)">
+        <div class="et">1 · El marco</div>
+        <b>Marco Mexicano de Competencias en IA</b>
+        <span>Las 17 competencias en 8 áreas, con sus tres niveles. Es el catálogo que las rutas tienen que cubrir.</span>
+        <span class="ir">Abrir →</span>
+      </a>
+      <a class="eslabon" href="../instrumento-breve-v0-6/" style="--ca:var(--c3)">
+        <div class="et">2 · El diagnóstico</div>
+        <b>Instrumento breve de competencias en IA</b>
+        <span>Ubica a la persona en un nivel por competencia. Ese vector es lo que arma la ruta. <b>No acredita</b>: ubica.</span>
+        <span class="ir">Abrir →</span>
+      </a>
+      <div class="eslabon aqui" style="--ca:var(--c5)">
+        <div class="et">3 · Estás aquí</div>
+        <b>Rutas formativas</b>
+        <span>La oferta que lleva a una persona de donde el diagnóstico la encontró hasta el nivel 3, módulo por módulo.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="in">
+    Malla: <b>Propuesta_Malla_v0.5</b> · Descriptores: <b>marco validado por el panel Delphi</b>, noviembre de 2026.
+    <div class="equipo">
+      <b>Marco Mexicano de Competencias en IA para la Educación Superior</b> — proyecto ganador de la Beca FIMPES–Santander Universidades 2026.<br>
+      Universidad Anáhuac México (institución líder) y UNAM, Facultad de Química.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

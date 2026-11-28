@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ruta formativa en IA · matriz</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme:light;
+    --texto:#1a1a2e; --gris:#5f6472; --gris-claro:#8a8f9c; --borde:#e2e3e8; --fondo:#f4f4f7; --blanco:#fff;
+    --marino:#1a1a2e; --panel-w:430px;
+    --cert:#1f7a4d; --cursar:#1a1a2e; --todavia:#8a8f9c;
+    --w-band:26px; --w-lab:216px; --h-gr:26px; --h-cab:152px;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Inter',-apple-system,sans-serif;background:var(--fondo);color:var(--texto);line-height:1.6;font-size:15px;-webkit-font-smoothing:antialiased;}
+  button{font-family:inherit;color:inherit;}
+  a{color:inherit;}
+
+  /* ═════════ INTRODUCCIÓN ═════════ */
+  .intro{background:var(--marino);color:#fff;position:relative;overflow:hidden;}
+  .intro::after{content:"";position:absolute;right:-140px;top:-160px;width:460px;height:460px;border-radius:50%;
+    border:2px dashed rgba(255,255,255,.08);box-shadow:0 0 0 44px rgba(255,255,255,.02),0 0 0 88px rgba(255,255,255,.015);}
+  .intro-in{max-width:1180px;margin:0 auto;padding:44px 40px 40px;position:relative;z-index:1;}
+  .kicker{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;opacity:.6;margin-bottom:12px;}
+  .intro h1{font-size:32px;font-weight:800;line-height:1.18;letter-spacing:-.4px;max-width:880px;}
+  .intro .bajada{font-size:16.5px;opacity:.82;margin-top:14px;max-width:820px;line-height:1.65;}
+  .claves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px;}
+  .clave{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:18px 18px 16px;}
+  .clave .num{font-size:30px;font-weight:800;line-height:1;letter-spacing:-1px;}
+  .clave h3{font-size:15px;font-weight:700;margin:8px 0 6px;}
+  .clave p{font-size:13.5px;opacity:.75;line-height:1.6;}
+  .clave .dots{display:flex;gap:5px;margin-top:12px;flex-wrap:wrap;}
+  .clave .dots span{font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:700;border-radius:10px;padding:1px 8px;
+    color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);}
+  .destacado{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;margin-top:22px;padding:22px 24px;border-radius:14px;
+    background:linear-gradient(120deg,rgba(255,255,255,.11),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.2);}
+  .destacado .ag-kicker{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;opacity:.75;margin-bottom:8px;}
+  .destacado h2{font-size:21px;font-weight:800;line-height:1.25;letter-spacing:-.2px;margin-bottom:8px;}
+  .destacado p{font-size:14px;opacity:.82;line-height:1.7;max-width:820px;}
+  .boton{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--marino);border:none;border-radius:24px;
+    padding:11px 20px 11px 22px;font-size:14.5px;font-weight:700;cursor:pointer;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.25);transition:transform .15s;}
+  .boton:hover{transform:translateY(1px);}
+  .boton.linea{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7);box-shadow:none;white-space:nowrap;}
+  .boton.linea:hover{background:rgba(255,255,255,.08);}
+
+  /* ═════════ EXPLORADOR ═════════ */
+  .explorar{height:100vh;height:100dvh;min-height:640px;display:grid;grid-template-columns:minmax(0,1fr) var(--panel-w);
+    grid-template-rows:auto minmax(0,1fr);background:var(--blanco);border-top:1px solid var(--borde);}
+  .barra{grid-column:1;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:11px 20px;border-bottom:1px solid var(--borde);background:#fff;}
+  .pestanas{display:flex;gap:4px;background:#f1f1f5;border-radius:10px;padding:3px;}
+  .pestanas button{border:none;background:none;border-radius:8px;padding:7px 14px;font-size:13px;font-weight:600;color:var(--gris);cursor:pointer;}
+  .pestanas button[aria-selected="true"]{background:#fff;color:var(--texto);box-shadow:0 1px 3px rgba(0,0,0,.08);}
+  .barra .der{margin-left:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+  .interruptor{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:#444;cursor:pointer;
+    border:1px solid var(--borde);background:#fafafc;border-radius:16px;padding:4px 12px 4px 6px;}
+  .interruptor .sw{width:28px;height:16px;border-radius:8px;background:#d5d7de;position:relative;transition:background .2s;flex-shrink:0;}
+  .interruptor .sw::after{content:"";position:absolute;left:2px;top:2px;width:12px;height:12px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 2px rgba(0,0,0,.2);}
+  .interruptor[aria-pressed="true"]{border-color:var(--marino);color:var(--marino);background:#fff;}
+  .interruptor[aria-pressed="true"] .sw{background:var(--marino);}
+  .interruptor[aria-pressed="true"] .sw::after{left:14px;}
+  .vinculo{font-size:12.5px;font-weight:600;color:var(--gris);text-decoration:none;border-bottom:1px solid var(--borde);padding-bottom:1px;white-space:nowrap;}
+  .vinculo:hover{color:var(--texto);border-bottom-color:var(--texto);}
+
+  /* ═════════ MATRIZ ═════════ */
+  .escenario{grid-column:1;grid-row:2;min-height:0;overflow:auto;background:#fff;}
+  .rejilla{display:grid;align-items:stretch;min-width:720px;font-size:12px;padding-right:18px;}
+  .rejilla > *{min-width:0;}
+
+  .esq{position:sticky;top:0;left:0;z-index:7;background:#fff;border-bottom:2px solid var(--marino);border-right:1px solid var(--borde);}
+  .gr{position:sticky;top:0;z-index:5;height:var(--h-gr);background:#fff;border-bottom:1px solid var(--borde);
+    display:flex;align-items:center;justify-content:center;gap:6px;font-size:11px;font-weight:700;color:var(--gris);
+    letter-spacing:.6px;text-transform:uppercase;border-left:2px solid var(--marino);}
+  .gr b{font-family:'JetBrains Mono',monospace;color:var(--texto);}
+  .gr.gx{border-left:2px dashed #b9bdc8;color:var(--gris-claro);}
+  .gr.gcov{position:sticky;top:0;z-index:5;border-left:2px solid var(--marino);writing-mode:vertical-rl;transform:rotate(180deg);
+    height:auto;justify-content:flex-start;padding:8px 0;border-bottom:none;font-size:10px;letter-spacing:1.3px;}
+
+  .hcol{position:sticky;top:var(--h-gr);z-index:4;height:var(--h-cab);background:#fff;border-bottom:2px solid var(--marino);
+    display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;padding:7px 2px 5px;cursor:pointer;
+    border-left:1px solid #f0f0f4;text-align:center;}
+  .hcol.ini{border-left:2px solid var(--marino);}
+  .hcol.inix{border-left:2px dashed #b9bdc8;}
+  .hcol .vt{writing-mode:vertical-rl;transform:rotate(180deg);font-size:12.2px;font-weight:700;line-height:1.25;
+    letter-spacing:-.1px;flex:1 1 auto;max-height:118px;overflow:hidden;}
+  .hcol.pi .vt{color:var(--marino);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;}
+  .hcol.extc .vt{color:var(--gris);font-weight:600;}
+  .hcol .np{font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:700;color:#fff;background:var(--marino);
+    border-radius:5px;padding:0 4px;line-height:14px;}
+  .hcol .pt{width:9px;height:9px;border-radius:50%;background:currentColor;}
+  .hcol:hover{background:#fafafc;}
+  .hcol.act{background:#f2f3f7;}
+  .hcol.sel{background:#eef0f6;box-shadow:inset 0 -4px 0 var(--marino);}
+
+  .band{position:sticky;left:0;z-index:3;width:var(--w-band);background:var(--ca);color:#fff;
+    display:flex;align-items:center;justify-content:center;border-bottom:1px solid rgba(255,255,255,.35);}
+  .band span{writing-mode:vertical-rl;transform:rotate(180deg);font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;letter-spacing:1.5px;}
+  .lab{position:sticky;left:var(--w-band);z-index:3;background:#fff;border-bottom:1px solid #f2f2f6;border-right:1px solid var(--borde);
+    display:flex;align-items:center;gap:6px;padding:0 9px 0 10px;cursor:pointer;text-align:left;min-height:32px;}
+  .lab:hover{background:#fafafc;}
+  .lab.act{background:#f2f3f7;}
+  .lab.sel{background:#eef0f6;box-shadow:inset 3px 0 0 var(--marino);}
+  .lab .c{font-family:'JetBrains Mono',monospace;font-size:10.2px;font-weight:700;color:var(--ca);flex-shrink:0;}
+  .lab .nm{font-size:11.4px;line-height:1.12;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+  .lab .tu{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:700;border-radius:5px;
+    padding:0 4px;line-height:14px;background:#eef0f4;color:var(--gris);flex-shrink:0;}
+  .lab .tu.n3{background:var(--marino);color:#fff;}
+
+  .cl{border-bottom:1px solid #f2f2f6;border-left:1px solid #f4f4f8;display:flex;align-items:center;justify-content:center;gap:2px;
+    min-height:32px;cursor:pointer;}
+  .cl.ini{border-left:2px solid var(--borde);}
+  .cl.inix{border-left:2px dashed #e3e5ea;}
+  .cl.act{background:#f6f7fa;}
+  .cl .pill{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;border-radius:6px;padding:1px 6px;
+    color:#fff;background:var(--ca);white-space:nowrap;}
+  .cl .pill.hueco{background:transparent;color:var(--ca);border:1.4px dashed var(--ca);}
+  .cl .pill.ya{background:transparent;color:var(--cert);border:1.4px solid #bfe0cd;}
+  .cl .pill.bloq{background:transparent;color:#b06a16;border:1.4px dashed #d8a765;}
+  .cl.vac::after{content:"";width:3px;height:3px;border-radius:50%;background:#e0e1e7;}
+  .cl.vcert{background:rgba(31,122,77,.055);}
+  .cl.vcursar{background:rgba(26,26,46,.045);}
+  .cl.vtodavia{background:#fcfcfd;}
+  .cl.vcert.act{background:rgba(31,122,77,.12);}
+  .cl.vcursar.act{background:rgba(26,26,46,.1);}
+
+  .cov{border-bottom:1px solid #f2f2f6;border-left:2px solid var(--borde);display:flex;align-items:center;justify-content:center;gap:3px;}
+  .cov i{width:9px;height:9px;border-radius:2px;background:#e4e5ea;}
+  .cov i.on{background:var(--marino);}
+  .cov i.off{background:transparent;border:1.3px dashed #c9931f;}
+
+  .pista-movil{display:none;width:100%;font-size:12.3px;color:var(--gris);}
+  .leyenda{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:11.8px;color:var(--gris);padding:13px 20px 16px;border-top:1px solid #f2f2f6;}
+  .leyenda i{display:inline-block;width:11px;height:11px;border-radius:3px;vertical-align:-1px;margin-right:5px;background:var(--gris-claro);}
+  .leyenda .pl{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:700;border-radius:5px;padding:0 5px;
+    margin-right:5px;vertical-align:1px;}
+
+  /* panel */
+  .panel{grid-column:2;grid-row:1 / span 2;border-left:1px solid var(--borde);overflow-y:auto;background:#fff;overscroll-behavior:contain;}
+  .p-in{padding:20px 22px 30px;}
+  .panel h2{font-size:19px;font-weight:700;line-height:1.3;letter-spacing:-.2px;}
+  .panel h3{font-size:11px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:var(--gris-claro);margin:20px 0 8px;}
+  .panel p{font-size:13.8px;line-height:1.65;color:#333;margin-top:8px;}
+  .kick,.panel p.kick{font-size:12px;color:var(--gris-claro);font-weight:600;line-height:1.5;}
+  .volver{background:none;border:none;font-size:12.5px;font-weight:600;color:var(--gris);cursor:pointer;padding:0;margin-bottom:10px;
+    text-align:left;line-height:1.35;}
+  .volver:hover{color:var(--texto);text-decoration:underline;}
+  .celdas{list-style:none;}
+  .celdas li{border-left:3px solid var(--ca);padding:3px 0 3px 10px;margin:9px 0;font-size:13.2px;line-height:1.55;color:#333;}
+  .celdas .cab{font-weight:700;display:block;font-size:13px;}
+  .celdas .cab .c{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--ca);margin-right:5px;}
+  .caja{background:#fafafc;border:1px solid var(--borde);border-radius:10px;padding:11px 13px;font-size:13.2px;line-height:1.6;color:#333;margin-top:8px;}
+  .caja.aviso{background:#fdf6ee;border-color:#eddcc5;}
+  .caja b{font-weight:700;}
+  .enlaces{display:flex;flex-direction:column;gap:5px;margin-top:8px;}
+  .enlaces button{text-align:left;background:none;border:none;font-size:13.2px;color:#333;cursor:pointer;padding:4px 8px;border-radius:7px;line-height:1.45;}
+  .enlaces button:hover{background:#f4f4f8;}
+  .enlaces button .fl{color:var(--gris-claro);margin-right:6px;}
+  .cod{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;border-radius:6px;padding:1px 5px;
+    color:var(--ca);background:color-mix(in srgb,var(--ca) 9%,white);border:1px solid color-mix(in srgb,var(--ca) 26%,white);white-space:nowrap;}
+  .estado{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;border-radius:20px;padding:1px 9px 1px 7px;
+    border:1.3px solid currentColor;white-space:nowrap;}
+  .estado::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;}
+  .e-cert{color:var(--cert);} .e-cursar{color:var(--cursar);} .e-todavia{color:var(--todavia);}
+  .etapa-chip{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;color:#fff;background:var(--marino);border-radius:6px;padding:1px 6px;}
+  table.r{width:100%;border-collapse:collapse;margin-top:8px;font-size:12.6px;}
+  table.r th{text-align:left;font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--gris-claro);padding:4px 6px 4px 0;border-bottom:1px solid var(--borde);font-weight:700;}
+  table.r td{padding:7px 6px 7px 0;border-bottom:1px solid #f0f0f4;vertical-align:top;line-height:1.5;}
+  table.r td:first-child{white-space:nowrap;}
+  .pie{font-size:11.8px;color:var(--gris-claro);line-height:1.6;border-top:1px solid var(--borde);margin-top:20px;padding-top:12px;}
+
+  /* perfiles y simulador */
+  .casos{display:flex;flex-direction:column;gap:7px;margin-top:10px;}
+  .casos button{text-align:left;font:inherit;font-size:13.4px;line-height:1.4;padding:10px 12px;border:1.3px solid var(--borde);border-radius:10px;
+    background:#fff;cursor:pointer;}
+  .casos button:hover{border-color:#bfc1cb;}
+  .casos button[aria-pressed="true"]{border-color:var(--marino);box-shadow:inset 3px 0 0 var(--marino);}
+  .casos button b{display:block;font-weight:700;}
+  .casos button span{font-size:12.3px;color:var(--gris);}
+  .res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px;}
+  .res div{background:#fafafc;border:1px solid var(--borde);border-radius:10px;padding:9px 11px;}
+  .res b{display:block;font-size:22px;font-weight:800;line-height:1.1;letter-spacing:-.5px;}
+  .res span{font-size:11.6px;color:var(--gris);line-height:1.35;display:block;margin-top:2px;}
+  .insignia{display:flex;align-items:center;gap:10px;background:var(--marino);color:#fff;border-radius:11px;padding:11px 14px;margin-top:10px;}
+  .insignia .nom{font-size:16px;font-weight:800;line-height:1.1;}
+  .insignia .txt{font-size:11.8px;opacity:.75;line-height:1.4;}
+  .etapas{counter-reset:et;list-style:none;margin-top:8px;}
+  .etapas > li{position:relative;padding:0 0 12px 26px;border-left:2px solid var(--borde);margin-left:7px;}
+  .etapas > li:last-child{border-left-color:transparent;padding-bottom:0;}
+  .etapas > li::before{counter-increment:et;content:counter(et);position:absolute;left:-9px;top:0;width:17px;height:17px;border-radius:50%;
+    background:var(--marino);color:#fff;font-size:10.5px;font-weight:700;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;}
+  .etapas .tit{font-size:12px;font-weight:700;letter-spacing:.3px;color:var(--gris);}
+  .etapas ul{list-style:none;margin-top:4px;}
+  .etapas ul li{border:none;padding:2px 0;margin:0;font-size:13.2px;line-height:1.45;}
+  .sim-area{margin-top:14px;}
+  .sim-area .ta{font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--ca);padding-left:8px;border-left:3px solid var(--ca);}
+  .sim-fila{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:4px 0 4px 11px;}
+  .sim-fila .nm{font-size:12.6px;line-height:1.3;}
+  .sim-fila .nm .c{font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:700;color:var(--ca);margin-right:4px;}
+  .seg{display:flex;gap:2px;background:#f1f1f5;border-radius:7px;padding:2px;}
+  .seg button{border:none;background:none;border-radius:5px;width:26px;height:22px;font-size:11.5px;font-weight:700;color:var(--gris);cursor:pointer;
+    font-family:'JetBrains Mono',monospace;}
+  .seg button[aria-pressed="true"]{background:#fff;color:var(--texto);box-shadow:0 1px 2px rgba(0,0,0,.12);}
+  .acciones{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;}
+  .acciones button{font-size:12.5px;font-weight:600;border:1px solid var(--borde);background:#fff;border-radius:16px;padding:6px 14px;cursor:pointer;}
+  .acciones button:hover{border-color:#bfc1cb;}
+  .globo{position:fixed;z-index:60;pointer-events:none;background:var(--marino);color:#fff;border-radius:9px;padding:8px 12px;font-size:12.5px;
+    line-height:1.4;max-width:300px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none;}
+  .globo b{display:block;font-size:13px;}
+  .globo span{opacity:.68;font-size:11.5px;display:block;margin-top:3px;}
+
+  footer{background:var(--fondo);border-top:1px solid var(--borde);}
+  footer .in{max-width:1180px;margin:0 auto;padding:20px 40px 34px;font-size:12.5px;color:var(--gris);line-height:1.7;}
+  footer b{color:var(--texto);}
+
+  :focus-visible{outline:2.5px solid #2b6cb0;outline-offset:-2px;}
+
+  /* ═════════ TELÉFONO Y TABLETA ═════════ */
+  @media (max-width:980px){
+    .intro-in{padding:30px 18px 28px;}
+    .intro h1{font-size:24px;}
+    .intro .bajada{font-size:15px;}
+    .claves{grid-template-columns:1fr;gap:10px;margin-top:22px;}
+    .destacado{grid-template-columns:1fr;gap:16px;padding:18px 16px;}
+    .destacado h2{font-size:18px;}
+    .boton.linea{justify-self:start;white-space:normal;}
+    .explorar{height:auto;min-height:0;display:block;}
+    .barra{position:sticky;top:0;z-index:20;padding:10px 14px;}
+    .pista-movil{display:block;}
+    .escenario{overflow-x:auto;max-height:76vh;}
+    .panel{border-left:none;overflow:visible;border-top:1px solid var(--borde);}
+    .p-in{padding:18px 16px 28px;}
+    footer .in{padding:18px 16px 30px;}
+  }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} *{transition:none !important;} }
+  @media print{ .explorar{height:auto;display:block;} .panel{border-left:none;} .escenario{overflow:visible;max-height:none;} }
+</style>
+</head>
+<body>
+
+<header class="intro">
+  <div class="intro-in">
+    <div class="kicker">Marco Mexicano de Competencias en IA · Rutas formativas</div>
+    <h1>Qué competencia toca cada módulo, y en qué nivel</h1>
+    <p class="bajada">La misma malla de once objetos, leída como una matriz: <strong>una fila por cada competencia del marco, una columna por cada módulo</strong>. Donde se cruzan, el módulo acredita esa competencia en el nivel que marca la etiqueta. Es la vista que deja ver de un golpe la cobertura completa — y también los huecos.</p>
+
+    <div class="claves">
+      <div class="clave">
+        <div class="num">17 × 11</div>
+        <h3>Filas por columnas</h3>
+        <p>Diecisiete competencias contra once objetos de la malla: diez módulos más el proyecto integrador. Cada marca es una celda del marco acreditada.</p>
+        <div class="dots"><span>3 · Fundamentos</span><span>4 · Práctica</span><span>4 · Dominio</span></div>
+      </div>
+      <div class="clave">
+        <div class="num">50 / 51</div>
+        <h3>Celdas que cubre la ruta general</h3>
+        <p>Cada fila debería quedar marcada en los tres niveles. La columna de la derecha dice si es así. <strong>Una sola fila falla</strong> — y es a propósito.</p>
+        <div class="dots"><span>C4-2 N3 exige programar</span><span>→ extensión opcional</span></div>
+      </div>
+      <div class="clave">
+        <div class="num">3</div>
+        <h3>Veredictos del diagnóstico</h3>
+        <p>Con un perfil cargado, cada columna se tiñe según lo que le toca a esa persona, y cada marca dice si ya la tiene o se la falta.</p>
+        <div class="dots"><span>a certificar directo</span><span>a cursar</span><span>todavía no</span></div>
+      </div>
+    </div>
+
+    <div class="destacado">
+      <div>
+        <div class="ag-kicker">El criterio que ordena todo lo demás</div>
+        <h2>El módulo es el mismo para todos. Lo que se personaliza es la ruta.</h2>
+        <p>Un módulo tiene su contenido, sus tareas y su evidencia de cierre, fijos y publicados. Nadie recibe una versión distinta del módulo según cómo salió en el diagnóstico. Lo que cambia de persona a persona es <strong>qué módulos le tocan, en qué orden los puede tomar y cuáles puede acreditar presentando la evidencia sin cursarlos</strong>.</p>
+      </div>
+      <a class="boton linea" href="#explorar" id="ir-ejemplo">Ver un ejemplo concreto →</a>
+    </div>
+  </div>
+</header>
+
+<main class="explorar" id="explorar">
+  <div class="barra">
+    <div class="pestanas" role="tablist" aria-label="Modo de lectura">
+      <button role="tab" data-modo="malla" aria-selected="true">La matriz</button>
+      <button role="tab" data-modo="perfiles" aria-selected="false">Perfiles de ejemplo</button>
+      <button role="tab" data-modo="diagnostico" aria-selected="false">Diagnóstico</button>
+    </div>
+    <div class="der">
+      <a class="vinculo" href="indice-rutas-formativas.html">↑ Índice</a>
+      <a class="vinculo" href="mapa-ruta-formativa.html">↔ La misma malla, como mapa de ruta</a>
+      <button class="interruptor" id="sw-ext" aria-pressed="false">
+        <span class="sw"></span>Ver la extensión técnica
+      </button>
+    </div>
+    <p class="pista-movil">Desliza la matriz hacia los lados para ver las once columnas. El plan de ruta queda debajo.</p>
+  </div>
+  <div class="escenario" id="escenario">
+    <div class="rejilla" id="rejilla"></div>
+    <div class="leyenda" id="leyenda"></div>
+  </div>
+  <aside class="panel" id="panel" aria-live="polite"></aside>
+</main>
+
+<footer>
+  <div class="in">
+    Malla: <b>Propuesta_Malla_v0.5</b> · Descriptores: <b>marco validado por el panel Delphi</b>, noviembre de 2026.<br>
+    Los <b>perfiles de ejemplo son ilustrativos</b>: están construidos para mostrar cómo se comporta la regla de prerrequisito, no son resultados de aplicaciones reales del instrumento.
+  </div>
+</footer>
+
+<div class="globo" id="globo"></div>
+
+<script>
+// ══════════════════════════════════════════════════════════════════
+// DATOS — idénticos a los de mapa-ruta-formativa.html
+// ══════════════════════════════════════════════════════════════════
+
+const MARCO = {
+ "areas": [
+  {
+   "codigo": "C1",
+   "nombre": "Comprensión de la IA",
+   "corto": "Comprensión",
+   "color": "#2b6cb0",
+   "desc": "Entender qué es la IA, cómo aprende, percibe y actúa, y qué puede y no puede hacer.",
+   "nucleo": true
+  },
+  {
+   "codigo": "C2",
+   "nombre": "Uso efectivo de la IA",
+   "corto": "Uso efectivo",
+   "color": "#2f855a",
+   "desc": "Elegir, configurar y usar sistemas de IA para resolver problemas, con conciencia de lo que cuesta usarlos.",
+   "nucleo": true
+  },
+  {
+   "codigo": "C3",
+   "nombre": "Evaluación crítica de la IA",
+   "corto": "Evaluación crítica",
+   "color": "#319795",
+   "desc": "Juzgar la calidad de lo que produce la IA, reconocer sus sesgos y límites, y decidir cuándo hace falta el juicio humano.",
+   "nucleo": true
+  },
+  {
+   "codigo": "C4",
+   "nombre": "Creación e innovación con IA",
+   "corto": "Creación",
+   "color": "#b7791f",
+   "desc": "Crear contenido y construir soluciones con IA, de la instrucción bien formulada al prototipo.",
+   "nucleo": true
+  },
+  {
+   "codigo": "C5",
+   "nombre": "Aplicación profesional o disciplinar",
+   "corto": "Aplicación profesional",
+   "color": "#c05621",
+   "desc": "Llevar la IA a la práctica de la propia disciplina y rediseñar con ella la forma de trabajar.",
+   "nucleo": true
+  },
+  {
+   "codigo": "E1",
+   "nombre": "Ética y uso responsable",
+   "corto": "Ética",
+   "color": "#553c9a",
+   "desc": "Usar la IA de forma ética, segura y normada, cuidando la privacidad, los datos y el bienestar propio y de otros.",
+   "nucleo": false
+  },
+  {
+   "codigo": "E2",
+   "nombre": "Agencia y desarrollo continuo",
+   "corto": "Agencia",
+   "color": "#8a4712",
+   "desc": "Mantener la agencia humana frente a la IA y seguir desarrollándose con ella a lo largo de la vida profesional.",
+   "nucleo": false
+  },
+  {
+   "codigo": "E3",
+   "nombre": "Impacto social, equidad y ciudadanía",
+   "corto": "Impacto social",
+   "color": "#a02c5a",
+   "desc": "Analizar el impacto social y ambiental de la IA y promover que su uso sea equitativo e incluyente.",
+   "nucleo": false
+  }
+ ],
+ "comps": {
+  "C1-1": {
+   "area": "C1",
+   "nombre": "Comprensión conceptual de la IA: qué es, cómo piensa y su alcance",
+   "n": [
+    "Reconoce manifestaciones de la IA en su entorno, distingue tipos y categorías de sistemas de IA, y comprende su naturaleza interdisciplinaria y las distintas formas que puede tomar la \"inteligencia\" en un sistema.",
+    "Comprende cómo los sistemas de IA razonan y toman decisiones.",
+    "Evalúa las fortalezas, limitaciones y propósito de un sistema de IA, y conecta sus capacidades técnicas con sus impactos sociales y éticos."
+   ]
+  },
+  "C1-2": {
+   "area": "C1",
+   "nombre": "Comprensión del aprendizaje, percepción y acción de los sistemas de IA",
+   "n": [
+    "Comprende la programabilidad como fundamento de los sistemas de IA.",
+    "Comprende cómo un sistema de IA aprende a partir de datos (entrenamiento e inferencia), cómo representa y organiza el conocimiento internamente, cómo percibe su entorno, y cómo puede actuar como agente físico con capacidad de acción.",
+    "Anticipa aplicaciones futuras de la IA y sus efectos, a partir de comprender cómo aprende, percibe y actúa."
+   ]
+  },
+  "C2-1": {
+   "area": "C2",
+   "nombre": "Interacción, selección y configuración de sistemas de IA",
+   "n": [
+    "Interactúa con sistemas de IA en diferentes contextos —incluida la interacción oral—, opera software, aplicaciones y plataformas de IA, y explora sus aplicaciones para distintas tareas.",
+    "Selecciona, evalúa y aplica herramientas de IA según la necesidad, y decide con fundamento cuándo y cómo usarla según la naturaleza de la tarea.",
+    "Construye y configura el entorno, seleccionando las plataformas de IA adecuadas, para un proceso completo."
+   ]
+  },
+  "C2-2": {
+   "area": "C2",
+   "nombre": "Uso de tecnologías adaptativas personalizadas de IA",
+   "n": [
+    "Aprovecha tecnologías adaptativas personalizadas por IA.",
+    "Selecciona y personaliza el nivel de adaptación de una tecnología de IA según sus propias necesidades de aprendizaje o trabajo.",
+    "Configura o construye una tecnología adaptativa propia (por ejemplo, un sistema de recomendación o un tutor personalizado) para una necesidad específica."
+   ]
+  },
+  "C2-3": {
+   "area": "C2",
+   "nombre": "Resolución de problemas con apoyo de IA",
+   "n": [
+    "Reconoce situaciones de su trabajo o estudio en las que la IA podría apoyar la resolución de un problema.",
+    "Aplica procesos de resolución de problemas con tecnología de IA.",
+    "Define y descompone problemas para resolverlos con IA, y delega tareas a sistemas de IA para optimizar flujos de trabajo."
+   ]
+  },
+  "C2-4": {
+   "area": "C2",
+   "nombre": "Conciencia de costos económicos, materiales y ambientales en el uso de la IA",
+   "n": [
+    "Reconoce que usar IA tiene un costo económico, material y ambiental, no solo un beneficio.",
+    "Evalúa el costo económico, material y ambiental al decidir cómo y cuánto usar IA para una tarea.",
+    "Audita o gestiona el costo de uso de IA de su equipo, proceso u organización."
+   ]
+  },
+  "C3-1": {
+   "area": "C3",
+   "nombre": "Evaluación crítica de la calidad y confiabilidad de outputs de IA",
+   "n": [
+    "Accede, filtra y evalúa críticamente la calidad y confiabilidad de información y datos procesados por IA.",
+    "Evalúa y verifica la autenticidad de contenido generado por IA, y detecta desinformación o baja credibilidad en sus outputs.",
+    "Evalúa si los outputs de IA están alineados con los objetivos estratégicos del trabajo."
+   ]
+  },
+  "C3-2": {
+   "area": "C3",
+   "nombre": "Juicio humano y explicación crítica de la IA",
+   "n": [
+    "Evalúa la completitud, claridad y utilidad de outputs de IA.",
+    "Aplica juicio humano en la interpretación y uso de outputs de IA.",
+    "Explica con precisión el funcionamiento de la IA, sin caer en antropomorfismos."
+   ]
+  },
+  "C3-3": {
+   "area": "C3",
+   "nombre": "Reconocimiento de sesgos y límites de la IA para decidir cuándo delegar a juicio humano",
+   "n": [
+    "Reconoce que los sistemas de IA tienen límites y que hay situaciones en las que el juicio humano es indispensable, más allá de lo que la IA puede resolver.",
+    "Reconoce que los modelos de IA pueden tener sesgos culturales y lingüísticos que afectan sus resultados.",
+    "Discierne qué delegar a la IA y cuándo escalar la decisión a juicio humano, considerando esos sesgos y otros límites del sistema."
+   ]
+  },
+  "C4-1": {
+   "area": "C4",
+   "nombre": "Creación de contenido con IA mediante instrucciones e iteración",
+   "n": [
+    "Genera y sintetiza contenido con IA generativa a partir de instrucciones sencillas, explora perspectivas creativas, e integra o re-elabora contenido digital para construir conocimiento.",
+    "Crea contenido con IA mediante instrucciones e iteración estratégica, usa la IA generativa como fuente de retroalimentación para mejorar el contenido, y formula sus preguntas de forma que sea la IA quien pida más contexto cuando haga falta.",
+    "Diseña y sistematiza estrategias de instrucción (prompting) reutilizables para crear contenido con IA de forma consistente en su propia práctica."
+   ]
+  },
+  "C4-2": {
+   "area": "C4",
+   "nombre": "Prototipado, innovación y construcción técnica de soluciones con IA",
+   "n": [
+    "Reconoce oportunidades donde una solución con IA podría resolver un problema propio o de su comunidad, e identifica qué datos o herramientas requeriría.",
+    "Prototipa y combina ideas con distintos tipos de IA, itera prototipos de soluciones, innova y co-diseña soluciones creativas, y diseña soluciones de IA para problemas de una comunidad, incluyendo la gestión y curaduría de los datos que esas soluciones requieren.",
+    "Construye y personaliza herramientas de IA mediante programación, y diseña la arquitectura de un sistema de IA."
+   ]
+  },
+  "C5-1": {
+   "area": "C5",
+   "nombre": "Aplicación de la IA en la práctica disciplinar propia",
+   "n": [
+    "Reconoce el tipo de IA apropiado para problemas de su disciplina, y opera tecnologías de IA especializadas para su campo.",
+    "Integra la IA en sus ciclos de trabajo y práctica disciplinar, analizando e interpretando datos generados por IA en su campo, y reconociendo el valor de la colaboración multidisciplinaria frente a problemas complejos de IA.",
+    "Rediseña procesos o enfoques de su propia práctica profesional con apoyo de IA."
+   ]
+  },
+  "E1-1": {
+   "area": "E1",
+   "nombre": "Principios éticos, normativos y de seguridad en el uso de la IA",
+   "n": [
+    "Aplica principios éticos fundamentales, cumple políticas y regulaciones sobre el uso de IA, y protege sus dispositivos y sistemas.",
+    "Usa la IA de forma segura, responsable y normada, gestionando riesgos según el contexto y nivel de impacto, los derechos de autor y propiedad intelectual involucrados, y rindiendo cuentas en las decisiones asistidas por IA.",
+    "Formula criterios propios de uso ético ante situaciones nuevas o no reguladas de su práctica, y participa en el co-diseño de normas y políticas de uso ético de la IA."
+   ]
+  },
+  "E1-2": {
+   "area": "E1",
+   "nombre": "Privacidad, datos e identidad digital",
+   "n": [
+    "Reconoce los riesgos básicos para la privacidad, los datos personales —propios y de terceros— y la identidad digital al usar IA, y sabe que su tratamiento está protegido por la ley.",
+    "Aplica medidas preventivas para proteger sus datos y los de terceros en el uso de IA —configura la privacidad de las herramientas, evita compartir o anonimiza información sensible y respeta la normativa vigente—, y comparte contenido de forma responsable.",
+    "Evalúa las consecuencias de sus decisiones digitales con IA, muchas veces permanentes, para sí, para terceros y para su institución, y asume la responsabilidad de construir y gestionar su identidad y reputación digital y de cuidar los datos que tiene a su cargo."
+   ]
+  },
+  "E1-3": {
+   "area": "E1",
+   "nombre": "Salud y bienestar digital en el uso de la IA",
+   "n": [
+    "Cuida su salud y bienestar digital en el uso de la IA.",
+    "Gestiona activamente su equilibrio digital, reconociendo señales de uso problemático o dependencia de la IA en su vida académica y personal.",
+    "Promueve prácticas de bienestar digital saludables en su equipo, comunidad o institución."
+   ]
+  },
+  "E2-1": {
+   "area": "E2",
+   "nombre": "Agencia, desarrollo continuo y reflexión crítica frente a la IA",
+   "n": [
+    "Ejerce agencia humana frente a sistemas de IA con una disposición de apertura (humildad, curiosidad y apropiación del problema), evaluando oportunidades y riesgos.",
+    "Se autoevalúa y desarrolla continuamente su competencia en IA, transfiriendo lo aprendido en el uso cotidiano y personal de la IA hacia su trabajo profesional, desarrolla confianza y motivación para su uso crítico, y se involucra activamente con tecnologías digitales y de IA.",
+    "Reflexiona críticamente sobre la transformación identitaria y profesional propia a través de la IA."
+   ]
+  },
+  "E3-1": {
+   "area": "E3",
+   "nombre": "Análisis, equidad y responsabilidad ante el impacto social y ambiental de la IA",
+   "n": [
+    "Analiza el impacto social de la IA y ejerce ciudadanía responsable, evaluando también su impacto ambiental.",
+    "Analiza y promueve equidad, inclusión y justicia en el uso de IA, asumiendo responsabilidad social frente a su impacto.",
+    "Anticipa aplicaciones futuras de la IA y sus efectos sociales y ambientales."
+   ]
+  }
+ }
+};
+
+const COLOR = Object.fromEntries(MARCO.areas.map(a => [a.codigo, a.color]));
+const ORDEN = ['C1-1','C1-2','C2-1','C2-2','C2-3','C2-4','C3-1','C3-2','C3-3','C4-1','C4-2','C5-1','E1-1','E1-2','E1-3','E2-1','E3-1'];
+
+// Nombres cortos, los mismos de la matriz de cobertura de la v0.5.
+const CORTO = {
+  'C1-1':'Comprensión conceptual','C1-2':'Aprendizaje, percepción y acción','C2-1':'Interacción, selección, configuración',
+  'C2-2':'Tecnologías adaptativas','C2-3':'Resolución de problemas','C2-4':'Costos de uso de IA',
+  'C3-1':'Calidad y confiabilidad','C3-2':'Juicio humano y explicación','C3-3':'Sesgos y delegación',
+  'C4-1':'Creación por instrucciones','C4-2':'Prototipado y construcción','C5-1':'Aplicación disciplinar',
+  'E1-1':'Ética, normas y seguridad','E1-2':'Privacidad, datos e identidad','E1-3':'Salud y bienestar digital',
+  'E2-1':'Agencia y desarrollo continuo','E3-1':'Impacto social y equidad'
+};
+
+// La definición de nivel por complejidad de la tarea, de la v0.5:
+// N1 ejecuta · N2 decide y justifica · N3 rediseña o norma para otros.
+const NIVEL = [null,
+  {k:'F', nom:'Fundamentos', sub:'ejecuta una tarea acotada que le dan'},
+  {k:'P', nom:'Práctica',    sub:'decide y justifica en su propia práctica'},
+  {k:'D', nom:'Dominio',     sub:'rediseña, o norma para otros'}
+];
+
+// Los once objetos de la malla. `comps` son las competencias que el módulo
+// acredita en su propio nivel; el prerrequisito es esas mismas en el nivel previo.
+const MODS = [
+  {id:'m1', niv:1, nom:'Fundamentos de IA',
+   comps:['C1-1','C1-2','C4-2','C5-1'],
+   aprende:'Qué es la IA y qué no es, qué tipos de sistemas existen y en qué se diferencian, cómo reconocerla en el entorno cotidiano y profesional, y por qué puede fallar.',
+   insumos:'Elements of AI (gratis, español nativo) · IBM SkillsBuild · AI for Everyone'},
+
+  {id:'m2', niv:1, nom:'Uso crítico de IA',
+   comps:['C2-1','C2-2','C2-3','C3-1','C3-2','C4-1'],
+   aprende:'Interactuar con herramientas de IA para tareas reales —preguntar, instruir, iterar— y no quedarse con la primera respuesta: revisar si lo que produjo es correcto, completo y útil antes de usarlo.',
+   insumos:'Google AI Essentials · AI Fluency (Anthropic)'},
+
+  {id:'m3', niv:1, nom:'Uso responsable de IA',
+   comps:['E1-1','E1-2','E1-3','E2-1','E3-1','C2-4','C3-3'],
+   aprende:'Qué cuidar al usar IA: datos personales y privacidad, derechos de autor, sesgos, el costo ambiental y económico, el efecto en el propio bienestar — y cuándo conviene no usarla.',
+   insumos:'Ethics of AI (solo inglés)',
+   aviso:'Sin opción verificada en español. Es uno de los huecos que debe cerrar la búsqueda profunda.'},
+
+  {id:'m4', niv:2, nom:'Datos y decisiones con IA',
+   comps:['C1-1','C1-2','C3-1','C3-2','C5-1','C3-3'],
+   aprende:'Cómo aprende un sistema de IA a partir de datos, y por qué eso explica sus errores y sesgos. Y cómo usar la IA para responder una pregunta real del propio campo, verificando antes de decidir.',
+   insumos:'IBM SkillsBuild – AI Fundamentals (gratis, español nativo)'},
+
+  {id:'m5', niv:2, nom:'Automatización y asistentes con IA',
+   comps:['C2-2','C2-3','C4-1','C4-2'],
+   aprende:'Pasar de pedirle cosas sueltas a la IA a encargarle trabajo: descomponer una tarea, darle contexto, construir un asistente o un flujo, y mejorarlo con el uso. Sin escribir código.',
+   insumos:'OpenAI Academy · Build Anything with AI (Vanderbilt)'},
+
+  {id:'m6', niv:2, nom:'Selección de herramientas de IA',
+   comps:['C2-1','C2-4'],
+   aprende:'Elegir entre varias herramientas para una necesidad concreta, comparando ajuste a la tarea y costo —dinero, tiempo y recursos— y justificar la elección ante alguien más.',
+   insumos:'Rutas de Microsoft Learn (gratis, español)'},
+
+  {id:'m7', niv:2, nom:'Criterio ante riesgos y efectos de la IA',
+   comps:['E1-1','E1-2','E1-3','E2-1','E3-1'],
+   aprende:'Trabajar con IA cuidando lo que está en juego: gestionar riesgos según el impacto, respetar derechos de autor, responder por las decisiones asistidas, cuidar la privacidad propia y ajena, reconocer señales de dependencia, y detectar cuándo una herramienta trata distinto a unos que a otros.',
+   insumos:null,
+   aviso:'Por buscar: ningún curso verificado cubre esta combinación.'},
+
+  {id:'m8', niv:3, nom:'IA aplicada a la disciplina',
+   comps:['C1-1','C1-2','C4-1','C5-1'],
+   aprende:'Rediseñar una parte real de la práctica profesional propia con apoyo de IA, con criterio sobre qué conviene delegar y qué no. La insignia es la misma para todas las carreras: lo que cambia es el caso de la evidencia, no el nombre.',
+   insumos:null,
+   aviso:'La mayoría de las disciplinas, sin opción verificada. Fuera de salud y negocios hay poco.'},
+
+  {id:'m9', niv:3, nom:'Gestión de proyectos con IA',
+   comps:['C2-1','C2-2','C2-3','C3-1','C3-2','C2-4','C3-3'],
+   aprende:'Llevar un proyecto de principio a fin con apoyo de IA: definir y descomponer el problema, elegir y configurar el entorno de herramientas —incluido un asistente o tutor adaptado a la necesidad—, fijar criterios de cuándo escalar a juicio humano, y evaluar si los resultados sirven a los objetivos.',
+   insumos:'AI Product Management (Duke)'},
+
+  {id:'m10', niv:3, nom:'Gobernanza y responsabilidad en IA',
+   comps:['E1-1','E1-2','E1-3','E2-1','E3-1'],
+   aprende:'Formular criterios propios de uso ético ante situaciones que ninguna norma cubre todavía, participar en el diseño de las políticas de uso de su organización, gestionar la propia identidad profesional en entornos con IA, promover prácticas sanas en su equipo, y anticipar los efectos sociales y ambientales de lo que se construye.',
+   insumos:null,
+   aviso:'El hueco más probable de todos: casi con seguridad requiere desarrollo propio.'},
+
+  {id:'pi', niv:3, tipo:'pi', nom:'Proyecto de IA con impacto',
+   comps:['C2-3','C3-1','C5-1','E1-1','E1-2','E1-3','E2-1','E3-1','C3-3'],
+   aprende:'Resolver un problema real de una organización externa, en equipo interdisciplinario de 3 a 5 personas, durante 8 a 12 semanas. Es además la evidencia integradora del nivel 3: al emitirse, completa la colección de insignias.',
+   insumos:'Ninguno — diseño, asesoría y evaluación propios'}
+];
+
+// Extensión técnica: fuera de la ruta general y de la certificación. Las cuatro exigen Python.
+const EXT = {
+  id:'ext', nom:'Extensión técnica', celda:'C4-2 N3',
+  nota:'No forma parte de la ruta general ni de la certificación. Está aquí porque cubre la única celda del marco que exige programar, <b>C4-2 N3</b>: «construye y personaliza herramientas de IA mediante programación, y diseña la arquitectura de un sistema de IA». Quien la necesite la toma aparte; a nadie se le pide programar para certificarse.',
+  modulos:[
+    ['Datos y modelado para IA','Preparar y curar datos, entrenar un primer modelo y revisar si los datos excluyen a algún grupo.','C2-3 N2 · C4-2 N2 · E3-1 N2','Python'],
+    ['Cómo aprende la IA · versión técnica','Entrenar modelos, analizar sus errores y juzgar cuándo no confiar en ellos.','C1-2 N2–N3 · C3-1 N2 · C3-2 N2','Python básico'],
+    ['Aprendizaje profundo','Construir y desplegar un modelo de visión o texto, y explicarlo sin antropomorfismos.','C1-2 N3 · C3-2 N3 · C4-2 N3','Python intermedio'],
+    ['Modelos de lenguaje y agentes','Construir un agente o una aplicación con recuperación, documentar su arquitectura y medir lo que delega.','C2-1 N3 · C2-2 N3 · C2-3 N3 · C4-1 N3 · C4-2 N3','Python']
+  ]
+};
+
+const TAREA = {
+  m2:'Tomar una tarea real del catálogo de casos de la carrera, resolverla con apoyo de IA y entregar el resultado junto con el registro de cómo se verificó que servía.'
+};
+
+// Insignias del reporte del diagnóstico (instrumento breve v0.6): mediana de los
+// niveles de las 17 competencias del marco. Resume el perfil; no acredita nada.
+const INSIGNIAS = [
+  ['Explorador','Está comenzando su camino con la IA y ya se detuvo a pensar cómo la usa.'],
+  ['Practicante','Ya usa la IA en su día a día y conoce lo básico de cómo funciona.'],
+  ['Estratega','Usa la IA con criterio y sabe cuándo y cómo apoyarse en ella.'],
+  ['Guía','Dominio amplio y mirada crítica: está en posición de acompañar a otras personas.']
+];
+
+// Perfiles ilustrativos. Construidos a mano para mostrar el mecanismo.
+function perfilBase(){ return Object.fromEntries(ORDEN.map(c => [c, 0])); }
+function hacerPerfil(spec){
+  const p = perfilBase();
+  for (const [niv, lista] of Object.entries(spec)) for (const c of lista) p[c] = Number(niv);
+  return p;
+}
+const PERFILES = [
+  {id:'p0', nom:'Primer semestre, sin nada acreditado',
+   desc:'El diagnóstico no encuentra nivel alcanzado en ninguna competencia. Es el caso más simple: la ruta completa, de principio a fin.',
+   perfil: perfilBase()},
+
+  {id:'pq', nom:'Química, sólida en el núcleo técnico',
+   desc:'N1 alcanzado en todo el núcleo y en C2-4. N2 ya alcanzado en C2-1, C2-2 y C4-1. Sin nivel en ninguna de las cinco envolventes ni en C3-3. Es el ejemplo trabajado en la Propuesta_Malla_v0.5.',
+   perfil: hacerPerfil({1:['C1-1','C1-2','C2-3','C3-1','C3-2','C4-2','C5-1','C2-4'], 2:['C2-1','C2-2','C4-1']})},
+
+  {id:'pc', nom:'Comunicación: usa IA todos los días, sin base conceptual',
+   desc:'Opera con soltura y ya cuida el uso, pero no sabe cómo aprende un sistema de IA. Una sola competencia en cero le bloquea toda una rama.',
+   perfil: hacerPerfil({1:['C1-1','C3-1','C3-2','C4-2','C5-1','E1-1','E1-2','E1-3','E2-1','E3-1','C2-4','C3-3'], 2:['C2-1','C2-2','C2-3','C4-1']})},
+
+  {id:'pe', nom:'Egresada que ya trabaja con IA en su área',
+   desc:'N2 en todo el núcleo, pero las envolventes se quedaron en N1. Certifica directo seis módulos y solo tiene que cursar cinco.',
+   perfil: hacerPerfil({1:['E1-1','E1-2','E1-3','E3-1'], 2:['C1-1','C1-2','C2-1','C2-2','C2-3','C2-4','C3-1','C3-2','C3-3','C4-1','C4-2','C5-1','E2-1']})}
+];
+
+// ══════════════════════════════════════════════════════════════════
+// LÓGICA DE LA MALLA
+// ══════════════════════════════════════════════════════════════════
+
+// ══════════════════════════════════════════════════════════════════
+// LÓGICA DE LA MALLA — idéntica a la del mapa de ruta
+// ══════════════════════════════════════════════════════════════════
+
+const S = {modo:'malla', sel:null, selComp:null, ext:false,
+           perfilId:'pq', sim:null};
+
+const MAP = Object.fromEntries(MODS.map(m => [m.id, m]));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const area = c => c.slice(0, 2);
+const activas = () => ORDEN.slice();
+const compsDe = m => m.comps.slice();
+const marca = c => c;
+
+// Quién cubre cada celda (competencia + nivel) dentro de la ruta general.
+function cobertura(){
+  const t = {};
+  for (const m of MODS) for (const c of compsDe(m)) (t[c + '|' + m.niv] = t[c + '|' + m.niv] || []).push(m.id);
+  return t;
+}
+// Para un módulo de nivel L, qué módulos de L-1 le entregan el prerrequisito.
+function proveedores(m){
+  const cob = cobertura(), out = {};
+  if (m.niv === 1) return out;
+  for (const c of compsDe(m)) for (const p of (cob[c + '|' + (m.niv - 1)] || [])) (out[p] = out[p] || []).push(c);
+  return out;
+}
+function aristas(){
+  const e = [];
+  for (const m of MODS) for (const p of Object.keys(proveedores(m))) e.push([p, m.id]);
+  return e;
+}
+function desbloquea(id){
+  return MODS.filter(m => Object.keys(proveedores(m)).includes(id)).map(m => m.id);
+}
+
+// Veredicto de un módulo dado un perfil.
+function veredicto(perfil, m){
+  const cs = compsDe(m);
+  if (cs.some(c => perfil[c] < m.niv - 1)) return 'todavia';
+  return cs.every(c => perfil[c] >= m.niv) ? 'cert' : 'cursar';
+}
+function faltantes(perfil, m, v){
+  const cs = compsDe(m), n = v === 'todavia' ? m.niv - 1 : m.niv;
+  return cs.filter(c => perfil[c] < n).map(c => ({c, n}));
+}
+
+// Recorrido completo: olas sucesivas de módulos que se van abriendo.
+function recorrido(perfil){
+  const p = {...perfil}, pend = new Set(MODS.map(m => m.id)), etapas = [];
+  let guarda = 0;
+  while (pend.size && guarda++ < 20){
+    const abiertos = MODS.filter(m => pend.has(m.id) && veredicto(p, m) !== 'todavia');
+    if (!abiertos.length) break;
+    etapas.push(abiertos.map(m => ({id:m.id, v:veredicto(p, m)})));
+    for (const m of abiertos){
+      for (const c of compsDe(m)) p[c] = Math.max(p[c], m.niv);
+      pend.delete(m.id);
+    }
+  }
+  return {etapas, final:p, bloqueados:[...pend]};
+}
+function etapaDe(rec, id){
+  for (let i = 0; i < rec.etapas.length; i++) if (rec.etapas[i].some(x => x.id === id)) return i + 1;
+  return null;
+}
+// Insignia del reporte: mediana de las 17 competencias del marco.
+function insignia(perfil){
+  const n = ORDEN.map(c => perfil[c]).sort((a, b) => a - b);
+  return n[Math.floor(n.length / 2)];
+}
+// Dónde reforzar: las tres competencias más bajas que no estén ya en N3.
+function reforzar(perfil){
+  return activas().filter(c => perfil[c] < 3)
+    .sort((a, b) => perfil[a] - perfil[b] || ORDEN.indexOf(a) - ORDEN.indexOf(b))
+    .slice(0, 3);
+}
+function perfilActual(){
+  if (S.modo === 'diagnostico') return S.sim;
+  return PERFILES.find(p => p.id === S.perfilId).perfil;
+}
+const conPerfil = () => S.modo === 'perfiles' || S.modo === 'diagnostico';
+
+// ══════════════════════════════════════════════════════════════════
+// MATRIZ
+// ══════════════════════════════════════════════════════════════════
+
+const rejilla = document.getElementById('rejilla');
+const panel = document.getElementById('panel'), globo = document.getElementById('globo');
+
+// Las celdas de cada módulo de la extensión técnica, leídas de su propia ficha
+// («C1-2 N2–N3 · C3-1 N2 · …») para no duplicar el dato a mano.
+function celdasExt(txt){
+  const out = {}, re = /([CE]\d-\d)\s*N(\d)(?:\s*[–-]\s*N?(\d))?/g;
+  let m;
+  while ((m = re.exec(txt))){
+    const c = m[1], a = Number(m[2]), b = m[3] ? Number(m[3]) : Number(m[2]);
+    for (let n = a; n <= b; n++) (out[c] = out[c] || []).push(n);
+  }
+  return out;
+}
+const EXTCOLS = EXT.modulos.map((x, i) => ({id:'x' + i, nom:x[0], ext:true, que:x[1], celdas:celdasExt(x[2]), req:x[3]}));
+const columnas = () => S.ext ? MODS.concat(EXTCOLS) : MODS.slice();
+const nomCol = id => id.startsWith('x') ? (EXTCOLS.find(c => c.id === id) || {}).nom : MAP[id].nom;
+
+function nivelesEn(col, c){
+  if (col.ext) return (col.celdas[c] || []);
+  return compsDe(col).includes(c) ? [col.niv] : [];
+}
+
+function pintaMatriz(){
+  const cols = columnas(), comps = activas(), cob = cobertura();
+  const perfil = conPerfil() ? perfilActual() : null;
+  const rec = perfil ? recorrido(perfil) : null;
+  const ver = {};
+  if (perfil) for (const m of MODS) ver[m.id] = veredicto(perfil, m);
+
+  rejilla.style.gridTemplateColumns =
+    `var(--w-band) minmax(148px,var(--w-lab)) repeat(${cols.length},minmax(52px,1fr)) 64px`;
+
+  // Qué columna abre cada grupo (los tres niveles, y la extensión).
+  const abreGrupo = new Set();
+  let prev = null;
+  for (const col of cols){
+    const k = col.ext ? 'x' : 'n' + col.niv;
+    if (k !== prev) abreGrupo.add(col.id);
+    prev = k;
+  }
+  const marcoCol = col => abreGrupo.has(col.id) ? (col.ext ? ' inix' : ' ini') : '';
+
+  // ── fila 1: los grupos de nivel ──
+  let h = `<i class="esq" style="grid-column:span 2;grid-row:span 2"></i>`;
+  for (const L of [1, 2, 3]){
+    const n = MODS.filter(m => m.niv === L).length;
+    h += `<div class="gr" style="grid-column:span ${n}"><b>N${L}</b>${esc(NIVEL[L].nom)}</div>`;
+  }
+  if (S.ext) h += `<div class="gr gx" style="grid-column:span ${EXTCOLS.length}">Extensión · opcional</div>`;
+  h += `<div class="gr gcov" style="grid-row:span 2">Cobertura N1·N2·N3</div>`;
+
+  // ── fila 2: las columnas, un módulo cada una ──
+  for (const col of cols){
+    const v = perfil && !col.ext ? ver[col.id] : null;
+    const et = rec && !col.ext ? etapaDe(rec, col.id) : null;
+    const clases = ['hcol', col.ext ? 'extc' : '', col.tipo === 'pi' ? 'pi' : '',
+                    S.sel === col.id || (col.ext && S.sel === 'ext') ? 'sel' : ''].join(' ') + marcoCol(col);
+    const pie = v ? `<span class="pt" style="background:var(--${v === 'todavia' ? 'todavia' : v})"></span>` +
+                    (et ? `<span class="np">${et}</span>` : '') : '';
+    h += `<div class="${clases}" data-col="${col.id}" role="button" tabindex="0" aria-label="${esc(col.nom)}">
+      <span class="vt">${esc(col.nom)}</span>${pie}</div>`;
+  }
+
+  // ── una fila por competencia, agrupadas por área ──
+  for (const a of MARCO.areas){
+    const cs = comps.filter(c => area(c) === a.codigo);
+    if (!cs.length) continue;
+    cs.forEach((c, i) => {
+      if (i === 0) h += `<div class="band" style="--ca:${a.color};grid-row:span ${cs.length}"><span>${a.codigo}</span></div>`;
+      const tu = perfil ? `<span class="tu${perfil[c] >= 3 ? ' n3' : ''}">${perfil[c] === 0 ? '–' : 'N' + perfil[c]}</span>` : '';
+      h += `<div class="lab${S.selComp === c ? ' sel' : ''}" style="--ca:${a.color}" data-c="${c}" role="button" tabindex="0"
+        aria-label="${marca(c)} ${esc(CORTO[c])}"><span class="c">${marca(c)}</span><span class="nm">${esc(CORTO[c])}</span>${tu}</div>`;
+
+      for (const col of cols){
+        const ns = nivelesEn(col, c);
+        const clases = ['cl', ns.length ? '' : 'vac', perfil && !col.ext ? 'v' + ver[col.id] : ''].join(' ') + marcoCol(col);
+        let dentro = '';
+        for (const n of ns){
+          let p = 'pill', txt = 'N' + n;
+          if (col.ext) p += ' hueco';
+          else if (perfil){
+            if (perfil[c] >= n){ p += ' ya'; txt = '✓'; }
+            else if (perfil[c] < n - 1) p += ' bloq';
+          }
+          dentro += `<span class="${p}" style="--ca:${a.color}">${txt}</span>`;
+        }
+        h += `<div class="${clases}" data-col="${col.id}" data-c="${c}">${dentro}</div>`;
+      }
+
+      const on = [1, 2, 3].map(L => (cob[c + '|' + L] || []).length > 0);
+      const faltan = [1, 2, 3].filter(L => !on[L - 1]);
+      h += `<div class="cov" data-c="${c}" title="${faltan.length
+        ? 'La ruta general no cubre ' + marca(c) + ' en N' + faltan.join(', N')
+        : marca(c) + ' queda cubierta en los tres niveles'}">${on.map(o => `<i class="${o ? 'on' : 'off'}"></i>`).join('')}</div>`;
+    });
+  }
+
+  rejilla.innerHTML = h;
+  document.getElementById('leyenda').innerHTML = leyenda();
+}
+
+function leyenda(){
+  let h = `<span><span class="pl" style="background:${COLOR.C2};color:#fff">N2</span>el módulo acredita esa competencia en ese nivel</span>
+    <span><i style="background:var(--marino)"></i>la fila queda cubierta en ese nivel
+      <i style="background:transparent;border:1.3px dashed #c9931f;margin-left:8px"></i>no la cubre la ruta general</span>`;
+  if (!conPerfil()) return h + `<span>Clic en una columna para abrir la ficha del módulo · clic en una fila para abrir la competencia</span>`;
+  return h + `<span style="color:var(--cert);font-weight:600">columna verde · a certificar directo</span>
+    <span style="color:var(--cursar);font-weight:600">columna gris · a cursar</span>
+    <span style="color:var(--todavia);font-weight:600">columna en blanco · todavía no</span>
+    <span><span class="pl" style="border:1.4px solid #bfe0cd;color:var(--cert)">✓</span>ya la tiene
+      <span class="pl" style="border:1.4px dashed #d8a765;color:#b06a16;margin-left:8px">N3</span>le falta el nivel previo: ahí está el bloqueo</span>`;
+}
+
+// ══════════════════════════════════════════════════════════════════
+// PANEL
+// ══════════════════════════════════════════════════════════════════
+
+function listaCeldas(m){
+  return `<ul class="celdas">${compsDe(m).map(c => `<li style="--ca:${COLOR[area(c)]}">
+    <span class="cab"><span class="c">${marca(c)} N${m.niv}</span>${esc(CORTO[c])}</span>
+    ${esc(MARCO.comps[c].n[m.niv - 1])}</li>`).join('')}</ul>`;
+}
+function fichaModulo(id){
+  const m = MAP[id], prov = proveedores(m), abre = desbloquea(id);
+  let h = `<button class="volver" data-volver="1">← Cómo leer la matriz</button>
+    <p class="kick">${m.tipo === 'pi' ? 'Credencial final' : 'Módulo'} · Nivel ${m.niv} · ${NIVEL[m.niv].nom}</p>
+    <h2>${esc(m.nom)}</h2><p>${esc(m.aprende)}</p>`;
+
+  h += `<h3>Competencias que acredita</h3>${listaCeldas(m)}`;
+
+  h += `<h3>Se abre cuando</h3>`;
+  if (m.niv === 1){
+    h += `<div class="caja">Es un módulo de <b>Fundamentos</b>: no tiene prerrequisito. Cualquiera puede entrar.</div>`;
+  } else {
+    h += `<div class="caja">Cuando las <b>${compsDe(m).length} competencias que declara</b> estén acreditadas en <b>N${m.niv - 1}</b>. No se exige haber cursado un módulo concreto: el prerrequisito se calcula competencia por competencia.</div>
+      <div class="enlaces">${Object.entries(prov).map(([p, cs]) =>
+        `<button data-ir="${p}"><span class="fl">←</span><b>${esc(MAP[p].nom)}</b> entrega ${cs.map(c => marca(c)).join(', ')} en N${m.niv - 1}</button>`).join('')}</div>`;
+  }
+
+  if (abre.length){
+    h += `<h3>Desbloquea</h3><div class="enlaces">${abre.map(a =>
+      `<button data-ir="${a}"><span class="fl">→</span>${esc(MAP[a].nom)}</button>`).join('')}</div>`;
+  }
+
+  h += `<h3>Evidencia de cierre</h3>`;
+  if (TAREA[id]) h += `<div class="caja"><b>Tarea completa.</b> ${esc(TAREA[id])}</div>`;
+  h += `<div class="caja">Un entregable nombrado <b>por cada competencia declarada</b> — ${compsDe(m).length} en este módulo —, calificado contra el descriptor del marco en tres grados: no alcanzado · alcanzado · destacado. Se evalúa igual a quien cursó el módulo y a quien llega por certificación directa.</div>`;
+
+  h += `<h3>Insumos externos</h3>`;
+  if (m.insumos) h += `<div class="caja">${esc(m.insumos)}</div>`;
+  if (m.aviso) h += `<div class="caja aviso"><b>⚠ Hueco de oferta.</b> ${esc(m.aviso)}</div>`;
+  h += `<p class="kick" style="margin-top:8px">Los insumos son ejemplos intercambiables y no son la credencial: lo que acredita es la evidencia. Verificados en noviembre de 2026.</p>`;
+
+  if (m.tipo === 'pi'){
+    h += `<div class="caja" style="margin-top:16px"><b>Sobre su lugar en la secuencia.</b> Por la regla de prerrequisito el proyecto se abre en cuanto sus competencias llegan a N2, al mismo tiempo que los módulos de N3. Pero además de acreditar sus propias competencias es la evidencia integradora del nivel, y eso lo coloca al final: cierra el nivel, no lo abre.</div>`;
+  }
+  return h;
+}
+function fichaExt(){
+  return `<button class="volver" data-volver="1">← Cómo leer la matriz</button>
+    <p class="kick">Rama opcional · fuera de la ruta general</p><h2>Extensión técnica</h2>
+    <div class="caja">${EXT.nota}</div>
+    <h3>Los cuatro módulos</h3>
+    <table class="r"><thead><tr><th>Módulo</th><th>Celdas</th></tr></thead><tbody>
+    ${EXT.modulos.map(x => `<tr><td style="white-space:normal"><b>${esc(x[0])}</b><br><span style="color:var(--gris)">${esc(x[1])}</span></td>
+      <td>${esc(x[2])}<br><span style="color:var(--gris)">Requiere ${esc(x[3])}</span></td></tr>`).join('')}
+    </tbody></table>
+    <h3>Por qué está fuera</h3>
+    <p>El primer criterio de la propuesta: <b>los cursos que exigen programar quedan fuera de la ruta general</b>. La palabra «programación» aparece una sola vez en todo el marco —en C4-2 N3, una celda de 51— y C4-2 fue, con 73 %, la competencia que menos consenso obtuvo en el panel Delphi. Usar la IA, construir soluciones con ella y programar son tres cosas distintas.</p>
+    <p>Con la extensión, el marco queda cubierto <b>51 de 51</b> sin meter programación en la ruta de todos. En la ruta general, C4-2 llega a N2 — nadie se queda en cero.</p>`;
+}
+function fichaCompetencia(c){
+  const d = MARCO.comps[c], a = MARCO.areas.find(x => x.codigo === d.area), cob = cobertura();
+  const perfil = conPerfil() ? perfilActual() : null;
+  let h = `<button class="volver" data-volver="1">← Cómo leer la matriz</button>
+    <p class="kick">${esc(a.nombre)} · competencia del marco</p>
+    <h2><span style="font-family:'JetBrains Mono',monospace;color:${a.color}">${marca(c)}</span> ${esc(CORTO[c])}</h2>
+    <p>${esc(d.nombre)}</p>`;
+
+  if (perfil) h += `<div class="caja">En este perfil el nivel alcanzado es <b>${perfil[c] === 0 ? 'ninguno todavía' : 'N' + perfil[c]}</b>.</div>`;
+
+  h += `<h3>Los tres niveles, y quién los acredita</h3><ul class="celdas">`;
+  for (const L of [1, 2, 3]){
+    const quien = cob[c + '|' + L] || [];
+    h += `<li style="--ca:${a.color}"><span class="cab"><span class="c">N${L}</span>${esc(NIVEL[L].nom)} · ${esc(NIVEL[L].sub)}</span>
+      ${esc(d.n[L - 1])}
+      <div class="enlaces">${quien.length
+        ? quien.map(id => `<button data-ir="${id}"><span class="fl">▸</span>${esc(MAP[id].nom)}</button>`).join('')
+        : `<button data-iext="1"><span class="fl">▸</span>Nadie en la ruta general — vive en la <b>extensión técnica</b></button>`}</div></li>`;
+  }
+  h += `</ul>`;
+
+  const total = MODS.filter(m => compsDe(m).includes(c)).length;
+  h += `<h3>Dónde aparece</h3>
+    <div class="caja">Esta competencia la declara <b>${total} de los ${MODS.length} objetos</b> de la malla. Aparece en más de uno porque <b>cambia de módulo al cambiar de nivel</b>: el N1 lo entrega un módulo y el N2 otro. Por eso el prerrequisito se calcula competencia por competencia y nunca «haber cursado el módulo X».</div>`;
+
+  return h;
+}
+
+function panelInicio(){
+  const V = [
+    ['e-cert','A certificar directo','Ya tiene <b>todas</b> las competencias del módulo en el nivel que el módulo acredita. Puede presentar la evidencia de cierre sin cursarlo. Si la evidencia no alcanza, lo cursa.'],
+    ['e-cursar','A cursar','Cumple el prerrequisito pero no tiene todas las competencias en el nivel que el módulo acredita. Lo cursa completo, como todos. <b>No hay exención parcial</b>: la evidencia de cierre es integradora.'],
+    ['e-todavia','Todavía no','Le falta alguna competencia del módulo en el <b>nivel previo</b>. El sistema le dice cuál y qué módulo se la entrega. Nunca es un callejón sin salida.']
+  ];
+  return `<p class="kick">Cómo leer esta matriz</p><h2>Diecisiete filas, once columnas, una marca en cada cruce</h2>
+    <p>Cada <b>fila</b> es una competencia del marco, agrupada por su área. Cada <b>columna</b> es uno de los once objetos de la malla, agrupados por nivel. Donde se cruzan, la etiqueta dice en qué nivel ese módulo acredita esa competencia.</p>
+    <p><b>Haz clic en una columna</b> para abrir la ficha del módulo; <b>en una fila</b>, para ver los tres descriptores de la competencia y quién la acredita en cada nivel.</p>
+
+    <h3>La columna de la derecha</h3>
+    <div class="caja">Los tres cuadros dicen si la fila queda cubierta en N1, N2 y N3 dentro de la ruta general. <b>Dieciséis filas quedan completas.</b> La única marca abierta es <b>C4-2 en N3</b> —«construye y personaliza herramientas de IA mediante programación»—, y está abierta a propósito: esa celda exige programar y vive en la extensión técnica opcional. Enciende el interruptor <b>Ver la extensión técnica</b> para ver quién la cubre.</div>
+
+    <h3>Qué muestra esta vista y qué no</h3>
+    <p>La matriz muestra la <b>cobertura</b>: qué toca cada módulo y dónde quedan huecos. No muestra el <b>orden</b> — qué se abre después de qué. Ese es el otro lado de la misma malla, y está en el <a href="mapa-ruta-formativa.html" style="font-weight:600">mapa de ruta</a>. Son dos lecturas del mismo dato, no dos propuestas.</p>
+
+    <h3>La regla de prerrequisito</h3>
+    <div class="caja">Una persona entra a un módulo cuando <b>todas las competencias que ese módulo declara</b> están acreditadas en el nivel previo. Nunca se exige haber cursado un módulo concreto, porque las competencias migran entre módulos al cambiar de nivel: basta seguir una fila de izquierda a derecha para verlo.</div>
+
+    <h3>Los tres veredictos</h3>
+    <p>Con un perfil cargado, cada columna se tiñe con el veredicto que le corresponde a esa persona:</p>
+    ${V.map(v => `<p><span class="estado ${v[0]}">${v[1]}</span><br>${v[2]}</p>`).join('')}
+
+    <h3>Qué no hace el diagnóstico</h3>
+    <p>No acredita nunca, ni al inicio ni al cierre. Mide juicio situacional —qué sabe la persona que hay que hacer—, no desempeño. Lo que acredita es la evidencia evaluada contra la rúbrica, venga de nuestro módulo, de un curso externo o del trabajo.</p>
+
+    <div class="pie">Malla: Propuesta_Malla_v0.5 · Descriptores: marco validado por el panel Delphi, noviembre de 2026.</div>`;
+}
+
+// ── Resultado de un perfil ────────────────────────────────────────
+function bloqueResultado(perfil){
+  const rec = recorrido(perfil);
+  const ver = Object.fromEntries(MODS.map(m => [m.id, veredicto(perfil, m)]));
+  const n = v => MODS.filter(m => ver[m.id] === v).length;
+  const ins = insignia(perfil);
+  const cerradas = activas().filter(c => rec.final[c] >= 3).length;
+
+  let h = `<div class="insignia"><div><div class="nom">${INSIGNIAS[ins][0]}</div>
+      <div class="txt">${INSIGNIAS[ins][1]}</div></div></div>
+    <p class="kick" style="margin-top:6px">Insignia del reporte del diagnóstico: la mediana de las 17 competencias del marco. <b>Resume el perfil; no acredita nada.</b> Lo que arma la ruta es el vector completo de ${activas().length} niveles, no este promedio.</p>`;
+
+  h += `<div class="res">
+    <div><b>${n('cert')}</b><span>credenciales que puede certificar directo, hoy</span></div>
+    <div><b>${n('cursar')}</b><span>módulos abiertos, a cursar</span></div>
+    <div><b>${n('todavia')}</b><span>todavía no — les falta algo del nivel previo</span></div>
+    <div><b>${rec.etapas.length}</b><span>etapas hasta cerrar la ruta</span></div></div>`;
+
+  const ref = reforzar(perfil);
+  if (ref.length) h += `<h3>Dónde reforzar</h3><div class="caja">Donde salió más abajo: ${ref.map(c =>
+    `<b>${marca(c)}</b> ${esc(CORTO[c])}`).join(' · ')}.<br><span style="color:var(--gris)">Es orientación para saber dónde poner el esfuerzo dentro de los módulos que le tocan — no un trato distinto dentro del módulo.</span></div>`;
+
+  h += `<h3>Los ${MODS.length} objetos reciben veredicto</h3>
+    <table class="r"><thead><tr><th>Módulo</th><th>Qué le falta — y de dónde sale</th></tr></thead><tbody>`;
+  const cob = cobertura();
+  for (const m of MODS){
+    const v = ver[m.id], f = faltantes(perfil, m, v);
+    const ETQ = {cert:['e-cert','certificar directo'], cursar:['e-cursar','a cursar'], todavia:['e-todavia','todavía no']};
+    let det;
+    if (v === 'cert') det = `nada: ya tiene las ${compsDe(m).length} en N${m.niv}`;
+    else if (v === 'cursar') det = `${f.map(x => marca(x.c) + ' N' + x.n).join(', ')} — <b>las da este mismo módulo</b>`;
+    else {
+      const por = {};
+      for (const x of f) for (const p of (cob[x.c + '|' + x.n] || [])) (por[p] = por[p] || []).push(x.c);
+      det = `${f.map(x => marca(x.c) + ' N' + x.n).join(', ')} → ${Object.keys(por).map(p => `<i>${esc(MAP[p].nom)}</i>`).join(' + ')}`;
+    }
+    h += `<tr><td style="white-space:normal"><button class="volver" style="margin:0;font-size:13px;color:var(--texto)" data-ir="${m.id}">${esc(m.nom)}</button>
+      <br><span class="estado ${ETQ[v][0]}">${ETQ[v][1]}</span></td><td>${det}</td></tr>`;
+  }
+  h += `</tbody></table>`;
+
+  h += `<h3>El camino que se deduce</h3><ol class="etapas">`;
+  rec.etapas.forEach((et, i) => {
+    const tit = i === 0 ? 'Lo que tiene abierto hoy' : `Se abre al terminar la etapa ${i}`;
+    h += `<li><div class="tit">${tit}</div><ul>${et.map(x =>
+      `<li><span class="estado ${x.v === 'cert' ? 'e-cert' : 'e-cursar'}">${x.v === 'cert' ? 'certifica' : 'cursa'}</span>
+       <button class="volver" style="margin:0;font-size:13.2px;color:var(--texto)" data-ir="${x.id}">${esc(MAP[x.id].nom)}</button></li>`).join('')}</ul></li>`;
+  });
+  h += `</ol>`;
+  if (rec.bloqueados.length) h += `<div class="caja aviso">Con este perfil quedan objetos sin abrir: ${rec.bloqueados.map(b => esc(MAP[b].nom)).join(', ')}.</div>`;
+
+  h += `<div class="caja" style="margin-top:12px">Al final del recorrido alcanza <b>N3 en ${cerradas} de las ${activas().length}</b> competencias. ${
+    rec.final['C4-2'] < 3 ? 'La que se queda en N2 es <b>C4-2</b>: su N3 exige programar y vive en la extensión técnica opcional.' : ''}</div>`;
+  return h;
+}
+function panelPerfiles(){
+  const p = PERFILES.find(x => x.id === S.perfilId);
+  return `<p class="kick">Perfiles de ejemplo</p><h2>Cómo se comporta la ruta</h2>
+    <p>Cuatro perfiles de diagnóstico, construidos a mano para mostrar el mecanismo. Al elegir uno, la matriz se recolorea con sus veredictos y aquí abajo aparece su plan de ruta completo.</p>
+    <div class="casos">${PERFILES.map(x => `<button data-perfil="${x.id}" aria-pressed="${x.id === S.perfilId}">
+      <b>${esc(x.nom)}</b><span>${esc(x.desc)}</span></button>`).join('')}</div>
+    <div class="acciones"><button data-asim="1">Abrir este perfil en el diagnóstico →</button></div>
+    ${bloqueResultado(p.perfil)}
+    <div class="pie">Los perfiles son <b>ilustrativos</b>: muestran cómo se comporta la regla de prerrequisito. No son resultados de aplicaciones reales del instrumento.</div>`;
+}
+function panelDiagnostico(){
+  let h = `<p class="kick">Diagnóstico</p><h2>Arma un perfil y mira qué ruta sale</h2>
+    <p>Fija el nivel alcanzado en cada competencia, como lo haría el reporte del instrumento breve. El plan de ruta se recalcula solo, y la matriz con él.</p>
+    <div class="acciones">${PERFILES.map(p => `<button data-cargar="${p.id}">${esc(p.nom.split(',')[0].split(':')[0])}</button>`).join('')}
+      <button data-cargar="cero">En blanco</button></div>`;
+
+  for (const a of MARCO.areas){
+    const cs = activas().filter(c => area(c) === a.codigo);
+    if (!cs.length) continue;
+    h += `<div class="sim-area" style="--ca:${a.color}"><div class="ta">${esc(a.corto)}</div>`;
+    h += cs.map(c => `<div class="sim-fila" style="--ca:${a.color}">
+      <div class="nm"><span class="c">${marca(c)}</span>${esc(CORTO[c])}</div>
+      <div class="seg">${[0,1,2,3].map(v => `<button data-c="${c}" data-v="${v}" aria-pressed="${S.sim[c] === v}"
+        title="${v === 0 ? 'sin nivel alcanzado' : 'nivel ' + v}">${v === 0 ? '–' : v}</button>`).join('')}</div></div>`).join('');
+    h += `</div>`;
+  }
+  h += bloqueResultado(S.sim);
+  h += `<div class="pie">El instrumento breve v0.6 entrega exactamente este vector: un nivel por competencia. <b>No acredita</b>: ubica, arma el plan de ruta y señala dónde reforzar.</div>`;
+  return h;
+}
+function pintaPanel(){
+  let h;
+  if (S.modo === 'malla'){
+    if (S.selComp) h = fichaCompetencia(S.selComp);
+    else if (S.sel === 'ext') h = fichaExt();
+    else if (S.sel) h = fichaModulo(S.sel);
+    else h = panelInicio();
+  }
+  else if (S.modo === 'perfiles') h = panelPerfiles();
+  else h = panelDiagnostico();
+  panel.innerHTML = `<div class="p-in">${h}</div>`;
+}
+
+// ══════════════════════════════════════════════════════════════════
+// EVENTOS
+// ══════════════════════════════════════════════════════════════════
+
+function render(){
+  document.querySelectorAll('.pestanas button').forEach(b => b.setAttribute('aria-selected', b.dataset.modo === S.modo));
+  pintaMatriz();
+  pintaPanel();
+}
+
+// Cruz de lectura: resalta la fila y la columna bajo el cursor.
+let ultC = null, ultCol = null;
+function resalta(c, col){
+  if (c === ultC && col === ultCol) return;
+  rejilla.querySelectorAll('.act').forEach(e => e.classList.remove('act'));
+  if (c) rejilla.querySelectorAll(`[data-c="${c}"]`).forEach(e => e.classList.add('act'));
+  if (col) rejilla.querySelectorAll(`[data-col="${col}"]`).forEach(e => e.classList.add('act'));
+  ultC = c; ultCol = col;
+}
+
+function abreColumna(id){
+  S.modo = 'malla'; S.selComp = null;
+  const esExt = id.startsWith('x');
+  const destino = esExt ? 'ext' : id;
+  S.sel = S.sel === destino ? null : destino;
+  render(); panel.scrollTop = 0;
+}
+function abreFila(c){
+  S.modo = 'malla'; S.sel = null;
+  S.selComp = S.selComp === c ? null : c;
+  render(); panel.scrollTop = 0;
+}
+
+rejilla.addEventListener('click', e => {
+  const t = e.target.closest('[data-col],[data-c]');
+  if (!t) return;
+  if (t.dataset.col) abreColumna(t.dataset.col);
+  else abreFila(t.dataset.c);
+});
+rejilla.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  const t = e.target.closest('[data-col],[data-c]');
+  if (!t) return;
+  e.preventDefault();
+  if (t.dataset.col) abreColumna(t.dataset.col); else abreFila(t.dataset.c);
+});
+
+rejilla.addEventListener('pointerover', e => {
+  const t = e.target.closest('[data-col],[data-c]');
+  if (!t){ resalta(null, null); globo.style.display = 'none'; return; }
+  resalta(t.dataset.c || null, t.dataset.col || null);
+  if (e.pointerType === 'touch') return;
+
+  const c = t.dataset.c, colId = t.dataset.col;
+  let txt = '';
+  if (colId && c){
+    const col = columnas().find(x => x.id === colId), ns = nivelesEn(col, c);
+    txt = ns.length
+      ? `<b>${esc(col.nom)}</b><span>${marca(c)} ${esc(CORTO[c])} · nivel ${ns.join(' y ')}</span><span>${esc(MARCO.comps[c].n[ns[0] - 1])}</span>`
+      : `<b>${esc(col.nom)}</b><span>No acredita ${marca(c)} ${esc(CORTO[c])}</span>`;
+  } else if (colId){
+    const col = columnas().find(x => x.id === colId);
+    txt = col.ext
+      ? `<b>${esc(col.nom)}</b><span>Extensión técnica · requiere ${esc(col.req)} · clic para su ficha</span>`
+      : `<b>${esc(col.nom)}</b><span>${compsDe(col).length} competencias en N${col.niv} · clic para su ficha</span>`;
+  } else if (c && t.classList.contains('cov')){
+    txt = `<b>${marca(c)} ${esc(CORTO[c])}</b><span>${esc(t.getAttribute('title'))}</span>`;
+  } else if (c){
+    txt = `<b>${marca(c)} ${esc(CORTO[c])}</b><span>${esc(MARCO.comps[c].nombre)}</span>`;
+  }
+  globo.innerHTML = txt;
+  globo.style.display = 'block';
+  const x = e.clientX + 16 + globo.offsetWidth > window.innerWidth ? e.clientX - globo.offsetWidth - 14 : e.clientX + 16;
+  const y = e.clientY + 16 + globo.offsetHeight > window.innerHeight ? e.clientY - globo.offsetHeight - 12 : e.clientY + 16;
+  globo.style.left = x + 'px'; globo.style.top = y + 'px';
+});
+rejilla.addEventListener('pointerleave', () => { resalta(null, null); globo.style.display = 'none'; });
+
+document.querySelector('.pestanas').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  S.modo = b.dataset.modo;
+  if (S.modo !== 'malla'){ S.sel = null; S.selComp = null; }
+  render(); panel.scrollTop = 0;
+});
+document.getElementById('sw-ext').addEventListener('click', e => {
+  S.ext = !S.ext; e.currentTarget.setAttribute('aria-pressed', S.ext); render();
+});
+
+panel.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.volver){ S.sel = null; S.selComp = null; render(); panel.scrollTop = 0; return; }
+  if (t.dataset.ir){ S.modo = 'malla'; S.selComp = null; S.sel = t.dataset.ir; render(); panel.scrollTop = 0; return; }
+  if (t.dataset.ic){ S.modo = 'malla'; S.sel = null; S.selComp = t.dataset.ic; render(); panel.scrollTop = 0; return; }
+  if (t.dataset.iext){ S.modo = 'malla'; S.selComp = null; S.sel = 'ext'; S.ext = true;
+    document.getElementById('sw-ext').setAttribute('aria-pressed', true); render(); panel.scrollTop = 0; return; }
+  if (t.dataset.perfil){ S.perfilId = t.dataset.perfil; render(); return; }
+  if (t.dataset.asim){ S.sim = {...PERFILES.find(x => x.id === S.perfilId).perfil}; S.modo = 'diagnostico'; render(); panel.scrollTop = 0; return; }
+  if (t.dataset.cargar){
+    S.sim = t.dataset.cargar === 'cero' ? perfilBase() : {...PERFILES.find(x => x.id === t.dataset.cargar).perfil};
+    render(); return;
+  }
+  if (t.dataset.c){
+    S.sim[t.dataset.c] = Number(t.dataset.v);
+    const foco = `[data-c="${t.dataset.c}"][data-v="${t.dataset.v}"]`;
+    render();
+    const otra = panel.querySelector(foco); if (otra) otra.focus();
+    return;
+  }
+});
+document.getElementById('ir-ejemplo').addEventListener('click', () => {
+  S.modo = 'perfiles'; S.perfilId = 'pq'; S.sel = null; S.selComp = null; render();
+});
+
+S.sim = {...PERFILES.find(p => p.id === 'pq').perfil};
+render();
+</script>
+</body>
+</html>
