@@ -202,20 +202,20 @@
 <header class="intro">
   <div class="intro-in">
     <div class="kicker">Marco Mexicano de Competencias en IA · Rutas formativas</div>
-    <h1>Diez módulos, un proyecto y un camino distinto para cada quien</h1>
-    <p class="bajada">Cada módulo acredita un escalón de un grupo de competencias del marco. El diagnóstico no cambia los módulos por dentro: decide <strong>cuáles te tocan, en qué orden y cuáles puedes certificar sin cursarlos</strong>. Aquí se puede recorrer la malla módulo por módulo y ver cómo se arma un plan de ruta a partir de un perfil concreto.</p>
+    <h1>Diez módulos, un proyecto integrador y una ruta distinta para cada persona</h1>
+    <p class="bajada">Cada módulo acredita un escalón de un grupo de competencias del marco. El diagnóstico no modifica el contenido de los módulos: determina <strong>cuáles corresponden a cada persona, en qué orden y cuáles puede certificar sin cursarlos</strong>. Esta vista permite recorrer la malla módulo por módulo y ver cómo se construye un plan de ruta a partir de un perfil concreto.</p>
 
     <div class="claves">
       <div class="clave">
         <div class="num">11</div>
         <h3>Objetos en la malla</h3>
-        <p>Diez módulos más el proyecto integrador. Cada uno declara qué competencias acredita y en qué nivel — no de qué proveedor viene.</p>
+        <p>Diez módulos más el proyecto integrador. Cada uno declara qué competencias acredita y en qué nivel, con independencia del proveedor del contenido.</p>
         <div class="dots"><span>3 · Fundamentos</span><span>4 · Práctica</span><span>4 · Dominio</span></div>
       </div>
       <div class="clave">
         <div class="num">51 / 51</div>
         <h3>Celdas del marco cubiertas</h3>
-        <p>La ruta general cubre 50. La única celda que exige programar vive en la <strong>extensión técnica</strong>, enteramente opcional.</p>
+        <p>La ruta general cubre 50 celdas. La restante, que exige programación, se acredita en la <strong>extensión técnica</strong>, de carácter opcional.</p>
         <div class="dots"><span>17 competencias</span><span>× 3 niveles</span></div>
       </div>
       <div class="clave">
@@ -230,7 +230,7 @@
       <div>
         <div class="ag-kicker">El criterio que ordena todo lo demás</div>
         <h2>El módulo es el mismo para todos. Lo que se personaliza es la ruta.</h2>
-        <p>Un módulo tiene su contenido, sus tareas y su evidencia de cierre, fijos y publicados. Nadie recibe una versión distinta del módulo según cómo salió en el diagnóstico. Lo que cambia de persona a persona es <strong>qué módulos le tocan, en qué orden los puede tomar y cuáles puede acreditar presentando la evidencia sin cursarlos</strong>.</p>
+        <p>Un módulo tiene su contenido, sus tareas y su evidencia de cierre, fijos y publicados. Nadie recibe una versión distinta del módulo en función de su resultado en el diagnóstico. Lo que cambia de una persona a otra es <strong>qué módulos le corresponden, en qué orden puede tomarlos y cuáles puede acreditar presentando la evidencia sin cursarlos</strong>.</p>
       </div>
       <a class="boton linea" href="#explorar" id="ir-ejemplo">Ver un ejemplo concreto →</a>
     </div>
@@ -251,7 +251,7 @@
         <span class="sw"></span>Ver todas las dependencias
       </button>
     </div>
-    <p class="pista-movil">Desliza el mapa hacia los lados para ver los tres niveles. El plan de ruta queda debajo.</p>
+    <p class="pista-movil">El mapa se desplaza lateralmente para ver los tres niveles. El plan de ruta aparece debajo.</p>
   </div>
   <div class="escenario" id="escenario">
     <div class="mapa" id="mapa">
@@ -796,9 +796,9 @@ function pintaFlechas(){
                    <path d="${cab}" fill="${tono}"/>`;
 }
 function leyenda(){
-  const base = `<span><i style="background:linear-gradient(90deg,${COLOR.C1},${COLOR.C3},${COLOR.E1})"></i>La franja de color dice qué áreas del marco toca el módulo</span>
+  const base = `<span><i style="background:linear-gradient(90deg,${COLOR.C1},${COLOR.C3},${COLOR.E1})"></i>La franja de color indica qué áreas del marco toca el módulo</span>
     <span><i style="background:#c3c6cf"></i>La flecha señala de dónde vienen las competencias que el módulo exige</span>`;
-  if (!conPerfil()) return base + `<span>Pasa el cursor por un módulo para ver sus dependencias; haz clic para abrir su ficha</span>`;
+  if (!conPerfil()) return base + `<span>Al pasar el cursor sobre un módulo se muestran sus dependencias; al hacer clic se abre su ficha</span>`;
   return base + `<span style="color:var(--cert);font-weight:600">● a certificar directo</span>
     <span style="color:var(--cursar);font-weight:600">● a cursar</span>
     <span style="color:var(--todavia);font-weight:600">● todavía no — le falta algo del nivel previo</span>`;
@@ -845,7 +845,7 @@ function fichaModulo(id){
   h += `<p class="kick" style="margin-top:8px">Los insumos son ejemplos intercambiables y no son la credencial: lo que acredita es la evidencia. Verificados en noviembre de 2026.</p>`;
 
   if (m.tipo === 'pi'){
-    h += `<div class="caja" style="margin-top:16px"><b>Sobre su lugar en la secuencia.</b> Por la regla de prerrequisito el proyecto se abre en cuanto sus competencias llegan a N2, al mismo tiempo que los módulos de N3. Pero además de acreditar sus propias competencias es la evidencia integradora del nivel, y eso lo coloca al final: cierra el nivel, no lo abre.</div>`;
+    h += `<div class="caja" style="margin-top:16px"><b>Sobre su lugar en la secuencia.</b> Por la regla de prerrequisito el proyecto se abre en cuanto sus competencias llegan a N2, al mismo tiempo que los módulos de N3. Además de acreditar sus propias competencias, constituye la evidencia integradora del nivel, lo que lo sitúa al final de la secuencia.</div>`;
   }
   return h;
 }
@@ -859,29 +859,29 @@ function fichaExt(){
       <td>${esc(x[2])}<br><span style="color:var(--gris)">Requiere ${esc(x[3])}</span></td></tr>`).join('')}
     </tbody></table>
     <h3>Por qué está fuera</h3>
-    <p>El primer criterio de la propuesta: <b>los cursos que exigen programar quedan fuera de la ruta general</b>. La palabra «programación» aparece una sola vez en todo el marco —en C4-2 N3, una celda de 51— y C4-2 fue, con 73 %, la competencia que menos consenso obtuvo en el panel Delphi. Usar la IA, construir soluciones con ella y programar son tres cosas distintas.</p>
-    <p>Con la extensión, el marco queda cubierto <b>51 de 51</b> sin meter programación en la ruta de todos. En la ruta general, C4-2 llega a N2 — nadie se queda en cero.</p>`;
+    <p>El primer criterio de la propuesta: <b>los cursos que exigen programar quedan fuera de la ruta general</b>. La palabra «programación» aparece una sola vez en todo el marco —en C4-2 N3, una celda de 51— y C4-2 fue, con 73 %, la competencia que menos consenso obtuvo en el panel Delphi. Usar la IA, construir soluciones con ella y programar son actividades distintas, y este marco mide principalmente las dos primeras.</p>
+    <p>Con la extensión, el marco queda cubierto <b>51 de 51</b> sin incorporar programación a la ruta general. Quien no curse la extensión alcanza el N2 en C4-2, que es el nivel más alto que esa competencia admite sin programar.</p>`;
 }
 function panelInicio(){
   const V = [
-    ['e-cert','A certificar directo','Ya tiene <b>todas</b> las competencias del módulo en el nivel que el módulo acredita. Puede presentar la evidencia de cierre sin cursarlo. Si la evidencia no alcanza, lo cursa.'],
-    ['e-cursar','A cursar','Cumple el prerrequisito pero no tiene todas las competencias en el nivel que el módulo acredita. Lo cursa completo, como todos. <b>No hay exención parcial</b>: la evidencia de cierre es integradora.'],
-    ['e-todavia','Todavía no','Le falta alguna competencia del módulo en el <b>nivel previo</b>. El sistema le dice cuál y qué módulo se la entrega. Nunca es un callejón sin salida.']
+    ['e-cert','A certificar directo','Ya tiene <b>todas</b> las competencias del módulo en el nivel que este acredita. Puede presentar la evidencia de cierre sin cursarlo; si la evidencia resulta insuficiente, lo cursa.'],
+    ['e-cursar','A cursar','Cumple el prerrequisito pero no tiene todas las competencias en el nivel que el módulo acredita. Lo cursa completo. No se contempla exención parcial, porque la evidencia de cierre es integradora.'],
+    ['e-todavia','Todavía no','Le falta alguna competencia del módulo en el <b>nivel previo</b>. El sistema indica cuál es y qué módulo la entrega, de modo que siempre existe una ruta de avance.']
   ];
   return `<p class="kick">Cómo leer este mapa</p><h2>Once objetos, tres niveles, una regla</h2>
-    <p>Cada columna es un nivel y cada tarjeta un módulo. La franja de color dice qué áreas del marco toca; las etiquetas, qué celdas acredita. <b>Haz clic en cualquier módulo</b> para ver sus competencias, de dónde vienen sus prerrequisitos y qué desbloquea.</p>
+    <p>Cada columna corresponde a un nivel y cada tarjeta a un módulo. La franja de color indica qué áreas del marco toca y las etiquetas, qué celdas acredita. <b>Al hacer clic en cualquier módulo</b> se muestran sus competencias, el origen de sus prerrequisitos y lo que desbloquea.</p>
 
     <h3>La regla de prerrequisito</h3>
-    <div class="caja">Una persona entra a un módulo cuando <b>todas las competencias que ese módulo declara</b> están acreditadas en el nivel previo. Nunca se exige haber cursado un módulo concreto, porque las competencias migran entre módulos al cambiar de nivel: un módulo de N2 no cubre necesariamente las mismas competencias que el de N1 que lo antecede.</div>
+    <div class="caja">Una persona entra a un módulo cuando <b>todas las competencias que ese módulo declara</b> están acreditadas en el nivel previo. No se exige haber cursado un módulo determinado, porque las competencias cambian de módulo al cambiar de nivel: un módulo de N2 no cubre necesariamente las mismas competencias que el de N1 que lo antecede.</div>
 
     <h3>Los tres veredictos</h3>
     ${V.map(v => `<p><span class="estado ${v[0]}">${v[1]}</span><br>${v[2]}</p>`).join('')}
 
     <h3>Qué pasa con el proyecto</h3>
-    <p>El <b>Proyecto de IA con impacto</b> es una insignia más, no un diploma aparte: al emitirse completa la colección. Es además la evidencia integradora del nivel 3 — la que demuestra que las competencias se sostienen <b>coordinadas</b> en una sola tarea, y no una por una.</p>
+    <p>El <b>Proyecto de IA con impacto</b> emite una insignia equivalente a la de los demás objetos, y con ella se completa la colección. Funciona además como evidencia integradora del nivel 3: demuestra que las competencias se sostienen de forma <b>coordinada</b> en una misma tarea.</p>
 
     <h3>Qué no hace el diagnóstico</h3>
-    <p>No acredita nunca, ni al inicio ni al cierre. Mide juicio situacional —qué sabe la persona que hay que hacer—, no desempeño. Lo que acredita es la evidencia evaluada contra la rúbrica, venga de nuestro módulo, de un curso externo o del trabajo.</p>
+    <p>El diagnóstico no acredita en ningún momento, ni al inicio ni al cierre. Mide juicio situacional, es decir, qué sabe la persona que debe hacerse, y no su desempeño. La acreditación procede siempre de la evidencia evaluada contra la rúbrica, con independencia de si la preparación se obtuvo en un módulo propio, en un curso externo o en el ejercicio profesional.</p>
 
     <div class="pie">Malla: Propuesta_Malla_v0.5 · Descriptores: marco validado por el panel Delphi, noviembre de 2026.</div>`;
 }
@@ -896,27 +896,27 @@ function bloqueResultado(perfil){
 
   let h = `<div class="insignia"><div><div class="nom">${INSIGNIAS[ins][0]}</div>
       <div class="txt">${INSIGNIAS[ins][1]}</div></div></div>
-    <p class="kick" style="margin-top:6px">Insignia del reporte del diagnóstico: la mediana de las 17 competencias del marco. <b>Resume el perfil; no acredita nada.</b> Lo que arma la ruta es el vector completo de ${activas().length} niveles, no este promedio.</p>`;
+    <p class="kick" style="margin-top:6px">Insignia del reporte del diagnóstico: la mediana de las 17 competencias del marco. <b>Resume el perfil y no acredita ninguna competencia.</b> La ruta se construye a partir del vector completo de ${activas().length} niveles, no de esta mediana.</p>`;
 
   h += `<div class="res">
-    <div><b>${n('cert')}</b><span>credenciales que puede certificar directo, hoy</span></div>
+    <div><b>${n('cert')}</b><span>credenciales que puede certificar de inmediato</span></div>
     <div><b>${n('cursar')}</b><span>módulos abiertos, a cursar</span></div>
-    <div><b>${n('todavia')}</b><span>todavía no — les falta algo del nivel previo</span></div>
-    <div><b>${rec.etapas.length}</b><span>etapas hasta cerrar la ruta</span></div></div>`;
+    <div><b>${n('todavia')}</b><span>todavía no: les falta alguna competencia del nivel previo</span></div>
+    <div><b>${rec.etapas.length}</b><span>etapas hasta completar la ruta</span></div></div>`;
 
   const ref = reforzar(perfil);
-  if (ref.length) h += `<h3>Dónde reforzar</h3><div class="caja">Donde salió más abajo: ${ref.map(c =>
-    `<b>${marca(c)}</b> ${esc(CORTO[c])}`).join(' · ')}.<br><span style="color:var(--gris)">Es orientación para saber dónde poner el esfuerzo dentro de los módulos que le tocan — no un trato distinto dentro del módulo.</span></div>`;
+  if (ref.length) h += `<h3>Dónde reforzar</h3><div class="caja">Las tres competencias con el nivel más bajo: ${ref.map(c =>
+    `<b>${marca(c)}</b> ${esc(CORTO[c])}`).join(' · ')}.<br><span style="color:var(--gris)">Es orientación sobre dónde concentrar el esfuerzo dentro de los módulos que le corresponden, sin que implique un trato distinto dentro del módulo.</span></div>`;
 
   h += `<h3>Los ${MODS.length} objetos reciben veredicto</h3>
-    <table class="r"><thead><tr><th>Módulo</th><th>Qué le falta — y de dónde sale</th></tr></thead><tbody>`;
+    <table class="r"><thead><tr><th>Módulo</th><th>Qué le falta y qué módulo lo entrega</th></tr></thead><tbody>`;
   const cob = cobertura();
   for (const m of MODS){
     const v = ver[m.id], f = faltantes(perfil, m, v);
     const ETQ = {cert:['e-cert','certificar directo'], cursar:['e-cursar','a cursar'], todavia:['e-todavia','todavía no']};
     let det;
-    if (v === 'cert') det = `nada: ya tiene las ${compsDe(m).length} en N${m.niv}`;
-    else if (v === 'cursar') det = `${f.map(x => marca(x.c) + ' N' + x.n).join(', ')} — <b>las da este mismo módulo</b>`;
+    if (v === 'cert') det = `ninguna: ya tiene las ${compsDe(m).length} en N${m.niv}`;
+    else if (v === 'cursar') det = `${f.map(x => marca(x.c) + ' N' + x.n).join(', ')} : <b>las entrega este mismo módulo</b>`;
     else {
       const por = {};
       for (const x of f) for (const p of (cob[x.c + '|' + x.n] || [])) (por[p] = por[p] || []).push(x.c);
@@ -927,9 +927,9 @@ function bloqueResultado(perfil){
   }
   h += `</tbody></table>`;
 
-  h += `<h3>El camino que se deduce</h3><ol class="etapas">`;
+  h += `<h3>La secuencia que resulta</h3><ol class="etapas">`;
   rec.etapas.forEach((et, i) => {
-    const tit = i === 0 ? 'Lo que tiene abierto hoy' : `Se abre al terminar la etapa ${i}`;
+    const tit = i === 0 ? 'Disponible desde el inicio' : `Se abre al terminar la etapa ${i}`;
     h += `<li><div class="tit">${tit}</div><ul>${et.map(x =>
       `<li><span class="estado ${x.v === 'cert' ? 'e-cert' : 'e-cursar'}">${x.v === 'cert' ? 'certifica' : 'cursa'}</span>
        <button class="volver" style="margin:0;font-size:13.2px;color:var(--texto)" data-ir="${x.id}">${esc(MAP[x.id].nom)}</button></li>`).join('')}</ul></li>`;
@@ -938,22 +938,22 @@ function bloqueResultado(perfil){
   if (rec.bloqueados.length) h += `<div class="caja aviso">Con este perfil quedan objetos sin abrir: ${rec.bloqueados.map(b => esc(MAP[b].nom)).join(', ')}.</div>`;
 
   h += `<div class="caja" style="margin-top:12px">Al final del recorrido alcanza <b>N3 en ${cerradas} de las ${activas().length}</b> competencias. ${
-    rec.final['C4-2'] < 3 ? 'La que se queda en N2 es <b>C4-2</b>: su N3 exige programar y vive en la extensión técnica opcional.' : ''}</div>`;
+    rec.final['C4-2'] < 3 ? 'La competencia que queda en N2 es <b>C4-2</b>: su N3 exige programación y se acredita en la extensión técnica.' : ''}</div>`;
   return h;
 }
 function panelPerfiles(){
   const p = PERFILES.find(x => x.id === S.perfilId);
   return `<p class="kick">Perfiles de ejemplo</p><h2>Cómo se comporta la ruta</h2>
-    <p>Cuatro perfiles de diagnóstico, construidos a mano para mostrar el mecanismo. Al elegir uno, el mapa se recolorea con sus veredictos y aquí abajo aparece su plan de ruta completo.</p>
+    <p>Cuatro perfiles de diagnóstico, construidos para ilustrar el mecanismo. Al seleccionar uno, el mapa se recolorea con sus veredictos y debajo aparece su plan de ruta completo.</p>
     <div class="casos">${PERFILES.map(x => `<button data-perfil="${x.id}" aria-pressed="${x.id === S.perfilId}">
       <b>${esc(x.nom)}</b><span>${esc(x.desc)}</span></button>`).join('')}</div>
     <div class="acciones"><button data-asim="1">Abrir este perfil en el diagnóstico →</button></div>
     ${bloqueResultado(p.perfil)}
-    <div class="pie">Los perfiles son <b>ilustrativos</b>: muestran cómo se comporta la regla de prerrequisito. No son resultados de aplicaciones reales del instrumento.</div>`;
+    <div class="pie">Los perfiles son <b>ilustrativos</b>: se construyeron para mostrar el comportamiento de la regla de prerrequisito y no corresponden a aplicaciones reales del instrumento.</div>`;
 }
 function panelDiagnostico(){
-  let h = `<p class="kick">Diagnóstico</p><h2>Arma un perfil y mira qué ruta sale</h2>
-    <p>Fija el nivel alcanzado en cada competencia, como lo haría el reporte del instrumento breve. El plan de ruta se recalcula solo, y el mapa con él.</p>
+  let h = `<p class="kick">Diagnóstico</p><h2>Construcción de un perfil y su ruta</h2>
+    <p>Se fija el nivel alcanzado en cada competencia, como lo haría el reporte del instrumento breve. El plan de ruta y el mapa se recalculan automáticamente.</p>
     <div class="acciones">${PERFILES.map(p => `<button data-cargar="${p.id}">${esc(p.nom.split(',')[0].split(':')[0])}</button>`).join('')}
       <button data-cargar="cero">En blanco</button></div>`;
 
