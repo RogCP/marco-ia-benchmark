@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catálogo de oferta formativa</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme:light;
+    --texto:#1a1a2e; --gris:#5f6472; --gris-claro:#8a8f9c; --borde:#e2e3e8; --fondo:#f4f4f7; --blanco:#fff;
+    --marino:#1a1a2e;
+    --c1:#2b6cb0; --c2:#2f855a; --c3:#319795; --c4:#b7791f; --c5:#c05621;
+    --e1:#553c9a; --e2:#8a4712; --e3:#a02c5a;
+    --aviso:#8a4712; --aviso-fondo:#fdf6ee; --aviso-borde:#eadbc6;
+    --ok:#1f7a4d;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Inter',-apple-system,sans-serif;background:var(--fondo);color:var(--texto);line-height:1.6;font-size:15px;-webkit-font-smoothing:antialiased;}
+  a{color:inherit;}
+
+  /* ═════════ PORTADA ═════════ */
+  .intro{background:var(--marino);color:#fff;position:relative;overflow:hidden;}
+  .intro::after{content:"";position:absolute;right:-140px;top:-170px;width:480px;height:480px;border-radius:50%;
+    border:2px dashed rgba(255,255,255,.08);box-shadow:0 0 0 46px rgba(255,255,255,.02),0 0 0 92px rgba(255,255,255,.015);}
+  .in{max-width:1100px;margin:0 auto;padding:0 40px;position:relative;z-index:1;}
+  .intro .in{padding-top:52px;padding-bottom:46px;}
+  .kicker{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;opacity:.6;margin-bottom:13px;}
+  .intro h1{font-size:34px;font-weight:800;line-height:1.16;letter-spacing:-.5px;max-width:800px;}
+  .intro .bajada{font-size:16.5px;opacity:.82;margin-top:15px;max-width:780px;line-height:1.65;}
+  .cifras{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;}
+  .cifra{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:11px 16px;}
+  .cifra b{display:block;font-size:21px;font-weight:800;line-height:1.1;letter-spacing:-.4px;}
+  .cifra span{font-size:12.2px;opacity:.72;}
+  .volver{display:inline-block;margin-top:24px;font-size:13px;font-weight:700;opacity:.75;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:2px;}
+  .volver:hover{opacity:1;}
+
+  /* ═════════ CUERPO ═════════ */
+  main{background:var(--blanco);}
+  section{border-bottom:1px solid var(--borde);}
+  section .in{padding-top:40px;padding-bottom:40px;}
+  .rotulo{font-size:11px;font-weight:700;letter-spacing:1.9px;text-transform:uppercase;color:var(--gris-claro);margin-bottom:10px;}
+  h2{font-size:24px;font-weight:800;letter-spacing:-.3px;line-height:1.25;}
+  .sub{font-size:15.5px;color:var(--gris);margin-top:10px;max-width:760px;line-height:1.65;}
+  p.cuerpo{font-size:14.6px;color:#333;line-height:1.72;margin-top:12px;max-width:760px;}
+  p.cuerpo + p.cuerpo{margin-top:10px;}
+
+  /* aviso */
+  .aviso{background:var(--aviso-fondo);border:1px solid var(--aviso-borde);border-left:4px solid var(--aviso);border-radius:12px;padding:20px 22px;margin-top:22px;}
+  .aviso b{color:var(--aviso);}
+  .aviso p{font-size:14.4px;line-height:1.7;color:#4a3a28;}
+  .aviso p + p{margin-top:10px;}
+
+  /* lectura */
+  .claves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px;}
+  .clave{border:1px solid var(--borde);border-radius:12px;padding:16px 17px;background:#fcfcfd;}
+  .clave b{display:block;font-size:14.4px;font-weight:700;line-height:1.3;}
+  .clave span{display:block;font-size:13px;color:var(--gris);line-height:1.6;margin-top:6px;}
+
+  /* controles */
+  .barra{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--borde);}
+  .barra .in{padding-top:14px;padding-bottom:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;}
+  .buscador{flex:1 1 230px;min-width:0;}
+  .buscador input{width:100%;font-family:inherit;font-size:14px;padding:9px 13px;border:1px solid var(--borde);border-radius:9px;background:#fff;color:var(--texto);}
+  .buscador input:focus{outline:2px solid #c9cbd6;outline-offset:1px;border-color:#c9cbd6;}
+  .grupo{display:flex;gap:5px;align-items:center;}
+  .grupo .et{font-size:11px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;color:var(--gris-claro);margin-right:3px;}
+  .pill{font-family:inherit;font-size:12.6px;font-weight:600;padding:7px 12px;border:1px solid var(--borde);border-radius:999px;background:#fff;color:var(--gris);cursor:pointer;transition:.13s;}
+  .pill:hover{border-color:#bfc1cb;color:var(--texto);}
+  .pill[aria-pressed="true"]{background:var(--marino);border-color:var(--marino);color:#fff;}
+  .conteo{font-size:12.6px;color:var(--gris-claro);margin-left:auto;font-family:'JetBrains Mono',monospace;}
+
+  /* microcredenciales */
+  .bloque-nivel{margin-top:30px;}
+  .bloque-nivel:first-of-type{margin-top:26px;}
+  .nivel-tit{display:flex;align-items:baseline;gap:10px;padding-bottom:9px;border-bottom:2px solid var(--na);}
+  .nivel-tit h3{font-size:17px;font-weight:800;letter-spacing:-.2px;color:var(--na);}
+  .nivel-tit span{font-size:12.8px;color:var(--gris);}
+
+  .mc{border:1px solid var(--borde);border-radius:14px;background:#fff;margin-top:14px;overflow:hidden;}
+  .mc > header{padding:16px 20px 14px;border-bottom:1px solid var(--borde);background:#fbfbfd;}
+  .mc h4{font-size:16.5px;font-weight:800;letter-spacing:-.2px;line-height:1.3;}
+  .mc .comps{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px;}
+  .cod{font-family:'JetBrains Mono',monospace;font-size:10.6px;font-weight:700;letter-spacing:.3px;padding:3px 7px;border-radius:5px;background:#eef0f5;color:#4a5061;}
+  .mc .cuenta{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gris-claro);float:right;font-weight:700;}
+
+  .cursos{padding:4px 20px 10px;}
+  .curso{padding:15px 0;border-bottom:1px solid #f0f1f4;}
+  .curso:last-child{border-bottom:none;}
+  .curso .tit{font-size:14.8px;font-weight:700;line-height:1.35;text-decoration:none;display:inline;border-bottom:1px solid #c9cbd6;}
+  .curso .tit:hover{border-bottom-color:var(--marino);}
+  .curso .tit .fl{font-size:11px;color:var(--gris-claro);margin-left:3px;border:none;}
+  .curso .prov{font-size:13.2px;color:var(--gris);margin-top:4px;}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;}
+  .tag{font-size:11.4px;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid var(--borde);color:var(--gris);background:#fcfcfd;}
+  .tag.es{border-color:#cfe3d6;color:#276749;background:#f4faf6;}
+  .tag.en{border-color:#d8dce6;color:#49536b;background:#f7f8fb;}
+  .tag.libre{border-color:#cfe3d6;color:#276749;background:#f4faf6;}
+  .tag.pago{border-color:#eadbc6;color:#8a4712;background:#fdf8f2;}
+  .tag.verif{border-color:#cfe3d6;color:#276749;background:#f4faf6;}
+  .tag.ref{border-color:#d8dce6;color:#5f6472;background:#fafbfc;}
+  .tag.alerta{border-color:#eadbc6;color:#8a4712;background:#fdf6ee;}
+  .nota{font-size:12.9px;color:var(--gris);line-height:1.6;margin-top:9px;padding-left:12px;border-left:2px solid var(--borde);max-width:720px;}
+  .vacio{padding:26px 20px;text-align:center;font-size:13.5px;color:var(--gris-claro);}
+  .sin-oferta{padding:18px 20px;font-size:13.6px;color:var(--gris);line-height:1.65;background:#fdf6ee;border-top:1px solid var(--aviso-borde);}
+  .sin-oferta b{color:var(--aviso);}
+
+  /* huecos */
+  .huecos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px;}
+  .hueco{border:1px solid var(--borde);border-radius:12px;padding:15px 17px;background:#fff;}
+  .hueco b{display:block;font-size:14px;font-weight:700;line-height:1.3;}
+  .hueco span{display:block;font-size:12.9px;color:var(--gris);line-height:1.6;margin-top:5px;}
+
+  footer{background:var(--fondo);}
+  footer .in{padding-top:24px;padding-bottom:40px;font-size:12.6px;color:var(--gris);line-height:1.75;}
+  footer b{color:var(--texto);}
+  footer .equipo{margin-top:12px;padding-top:12px;border-top:1px solid var(--borde);}
+
+  @media (max-width:860px){
+    .in{padding-left:18px;padding-right:18px;}
+    .intro .in{padding-top:34px;padding-bottom:32px;}
+    .intro h1{font-size:25px;}
+    .intro .bajada{font-size:15px;}
+    section .in{padding-top:30px;padding-bottom:30px;}
+    h2{font-size:21px;}
+    .claves,.huecos{grid-template-columns:1fr;}
+    .barra .in{gap:8px;}
+    .conteo{margin-left:0;width:100%;}
+    .cursos{padding-left:16px;padding-right:16px;}
+    .mc > header{padding-left:16px;padding-right:16px;}
+  }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} *{transition:none !important;} }
+</style>
+</head>
+<body>
+
+<header class="intro">
+  <div class="in">
+    <div class="kicker">Marco Mexicano de Competencias en IA · Beca FIMPES–Santander 2026</div>
+    <h1>Catálogo de oferta formativa</h1>
+    <p class="bajada">Cursos abiertos que pueden servir de preparación para cada microcredencial de la ruta formativa. Cada ficha indica quién lo imparte, en qué idioma está, cuánto dura y si tiene costo.</p>
+    <div class="cifras">
+      <div class="cifra"><b>41</b><span>cursos</span></div>
+      <div class="cifra"><b>19</b><span>en español</span></div>
+      <div class="cifra"><b>13</b><span>sin costo</span></div>
+      <div class="cifra"><b>11</b><span>microcredenciales, más la extensión técnica</span></div>
+    </div>
+    <a class="volver" href="indice-rutas-formativas.html">↑ Índice de rutas formativas</a>
+    <a class="volver" href="mapa-ruta-formativa.html" style="margin-left:20px;">→ Mapa de la ruta</a>
+    <a class="volver" href="matriz-ruta-formativa.html" style="margin-left:20px;">→ Matriz de cobertura</a>
+  </div>
+</header>
+
+<main>
+
+<section>
+  <div class="in">
+    <div class="rotulo">Antes de empezar</div>
+    <h2>Qué es y qué no es esta lista</h2>
+    <div class="aviso">
+      <p><b>Es un ejemplo, no una lista exhaustiva.</b> Reúne los cursos que el proyecto ha localizado hasta hoy, para mostrar que la ruta se puede recorrer con oferta que ya existe. Hay mucha más oferta de la que aparece aquí, y ninguna de estas entradas es una recomendación oficial ni el resultado de un convenio con el proveedor. Solo entran cursos, entendidos como materiales con estructura propia, lecciones y, en varios casos, constancia al terminar: las páginas sueltas, las guías para docentes y los catálogos de plataforma quedaron fuera.</p>
+      <p><b>No garantizamos que los cursos sigan disponibles ni que conserven el precio, la duración o el idioma que aquí se indican.</b> Los datos se consultaron en noviembre de 2026 y las plataformas los cambian con frecuencia: cursos que se retiran, precios que dejan de ser gratuitos, direcciones que se mueven. Antes de inscribirse conviene abrir la página del proveedor y confirmar las condiciones vigentes.</p>
+      <p><b>Ninguno de estos cursos entrega la microcredencial.</b> La credencial la emite la institución cuando la persona presenta una evidencia y esta se evalúa con la rúbrica del módulo. El curso sirve para prepararse.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="in">
+    <div class="rotulo">Cómo está organizado</div>
+    <h2>Por microcredencial, de lo básico a lo avanzado</h2>
+    <div class="claves">
+      <div class="clave">
+        <b>Cada curso aparece bajo la microcredencial para la que prepara</b>
+        <span>Un mismo curso puede aparecer en varias, porque trabaja competencias de más de un módulo. La correspondencia se hizo competencia por competencia, no por el parecido de los títulos.</span>
+      </div>
+      <div class="clave">
+        <b>Las fichas señalan idioma, duración y costo</b>
+        <span>Cuando el español es doblaje automático y no una versión nativa, la ficha lo dice. Las duraciones son las que declara cada proveedor y no siempre coinciden entre sus propias páginas.</span>
+      </div>
+      <div class="clave">
+        <b>Los cursos que exigen programar van aparte</b>
+        <span>La ruta general no requiere programación. Los cursos que la piden están al final, en la extensión técnica, que es opcional.</span>
+      </div>
+    </div>
+    <p class="cuerpo">El punto de partida de esta lista es la investigación de oferta formativa del <b>Dr. Carlos Andrés Valenzuela Palominos</b>, de noviembre de 2026, que recorrió la oferta abierta disponible para cada tramo de la ruta. A sus referencias se suman las de una verificación hecha contra las páginas oficiales de los proveedores, de donde salen los datos de costo, idioma y requisitos.</p>
+    <p class="cuerpo">Las ligas se revisaron el 30 de noviembre de 2026. Todas respondieron, salvo una que se señala en su propia ficha.</p>
+  </div>
+</section>
+
+<div class="barra">
+  <div class="in">
+    <div class="buscador"><input id="q" type="search" placeholder="Buscar por curso, proveedor o competencia…" aria-label="Buscar en el catálogo"></div>
+    <div class="grupo" role="group" aria-label="Filtrar por idioma">
+      <span class="et">Idioma</span>
+      <button class="pill" data-f="idioma" data-v="es" aria-pressed="false">Español</button>
+      <button class="pill" data-f="idioma" data-v="en" aria-pressed="false">Inglés</button>
+    </div>
+    <div class="grupo" role="group" aria-label="Filtrar por acceso">
+      <span class="et">Acceso</span>
+      <button class="pill" data-f="acceso" data-v="libre" aria-pressed="false">Sin costo</button>
+    </div>
+    <div class="conteo" id="conteo"></div>
+  </div>
+</div>
+
+<section>
+  <div class="in">
+    <div id="malla"></div>
+  </div>
+</section>
+
+<section>
+  <div class="in">
+    <div class="rotulo">Lo que falta</div>
+    <h2>Tramos de la ruta sin curso disponible</h2>
+    <p class="sub">Hay partes de la ruta para las que no se encontró oferta abierta que corresponda. Esos contenidos los desarrolla la propia institución, y conviene saber desde ahora cuáles son.</p>
+    <div class="huecos">
+      <div class="hueco"><b>Criterio ante riesgos y efectos de la IA (nivel 2)</b><span>Ningún curso cubre la combinación completa del módulo: riesgo según el impacto, derechos de autor, rendición de cuentas, privacidad, dependencia y trato desigual.</span></div>
+      <div class="hueco"><b>Gobernanza y responsabilidad en IA (nivel 3)</b><span>Lo que existe son piezas sueltas sobre políticas de uso. El módulo completo no está cubierto por ningún curso localizado.</span></div>
+      <div class="hueco"><b>Uso responsable de IA (nivel 1), completo y en español</b><span>El curso de la Universidad de Guanajuato cubre la parte de ética, equidad e impacto ambiental. Para privacidad y datos personales, bienestar digital y sesgos del modelo no se encontró oferta en español; lo más cercano es <i>Ethics of AI</i>, de la Universidad de Helsinki, que existe en inglés, finés y sueco.</span></div>
+      <div class="hueco"><b>Bienestar digital en el uso de la IA</b><span>Lo poco que hay está en inglés y dirigido a educación básica y media. Haría falta trabajarlo con los servicios de bienestar universitario.</span></div>
+      <div class="hueco"><b>Sesgos culturales y lingüísticos en español de México</b><span>Lo disponible es un curso en inglés para docentes de lenguas. Haría falta un ejercicio que compare las respuestas de varios modelos en español mexicano.</span></div>
+      <div class="hueco"><b>Costos del uso cotidiano de la IA</b><span>La oferta trata el costo del entrenamiento y de la infraestructura. Lo que el módulo necesita es el costo de usarla todos los días.</span></div>
+      <div class="hueco"><b>Comparar y elegir herramientas considerando su costo</b><span>La única oferta localizada que lo trabaja con práctica es comercial. Haría falta un ejercicio propio con tarea, rúbrica y costo por tarea.</span></div>
+      <div class="hueco"><b>IA aplicada a disciplinas fuera de los diez campos listados</b><span>La oferta sectorial cubre salud, derecho, educación, negocios, comunicación, diseño, ingeniería, contaduría, ciencias sociales y química. Psicología, entre otras, no tiene oferta localizada.</span></div>
+      <div class="hueco"><b>Revisión de lo que produce un sistema de IA</b><span>Lo que existe es formación en verificación de información en general, sin foco en revisar las respuestas de un sistema de IA.</span></div>
+      <div class="hueco"><b>Casos de uso por disciplina</b><span>No se encontraron en ninguna plataforma. Cada carrera tendría que construir los suyos con ejemplos de su propio campo.</span></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="in">
+    <b>De dónde salen estos datos.</b> De la investigación de oferta formativa del Dr. Carlos Andrés Valenzuela Palominos, de noviembre de 2026; de una verificación de cursos hecha contra las páginas oficiales de los proveedores, a partir de la propuesta de malla de la Dra. Verónica Itzel López Castro, también de noviembre de 2026; y de la propuesta de malla de microcredenciales del proyecto, de donde salen las microcredenciales y las competencias que acredita cada una.
+    <div class="equipo">Ligas revisadas el 30 de noviembre de 2026. Los datos de costo, idioma y duración son los que declaraban los proveedores en noviembre de 2026 y pueden haber cambiado desde entonces.<br>Marco Mexicano de Competencias en IA para la Educación Superior · Universidad Anáhuac México y UNAM, Facultad de Química · Beca FIMPES–Santander Universidades 2026.</div>
+  </div>
+</footer>
+
+<script>
+const NIVELES = [
+  {id:'n1', nom:'Nivel 1 · Fundamentos', desc:'ejecuta una tarea acotada que le dan', color:'var(--c1)'},
+  {id:'n2', nom:'Nivel 2 · Práctica', desc:'decide y justifica en su propia práctica', color:'var(--c3)'},
+  {id:'n3', nom:'Nivel 3 · Dominio', desc:'rediseña, o norma para otros', color:'var(--c5)'},
+  {id:'fin', nom:'Credencial final', desc:'evidencia integradora del nivel 3', color:'var(--e1)'},
+  {id:'ext', nom:'Extensión técnica · opcional', desc:'fuera de la ruta general; exige programar', color:'var(--gris)'}
+];
+
+const MC = [
+  {id:'fund',   nivel:'n1', nom:'Fundamentos de IA', comps:['C1-1 N1','C1-2 N1','C4-2 N1','C5-1 N1']},
+  {id:'critico',nivel:'n1', nom:'Uso crítico de IA', comps:['C2-1 N1','C2-2 N1','C2-3 N1','C3-1 N1','C3-2 N1','C4-1 N1']},
+  {id:'respons',nivel:'n1', nom:'Uso responsable de IA', comps:['C2-4 N1','C3-3 N1','E1-1 N1','E1-2 N1','E1-3 N1','E2-1 N1','E3-1 N1']},
+  {id:'datos',  nivel:'n2', nom:'Datos y decisiones con IA', comps:['C1-1 N2','C1-2 N2','C3-1 N2','C3-2 N2','C3-3 N2','C5-1 N2']},
+  {id:'auto',   nivel:'n2', nom:'Automatización y asistentes con IA', comps:['C2-2 N2','C2-3 N2','C4-1 N2','C4-2 N2']},
+  {id:'selec',  nivel:'n2', nom:'Selección de herramientas de IA', comps:['C2-1 N2','C2-4 N2']},
+  {id:'criterio',nivel:'n2',nom:'Criterio ante riesgos y efectos de la IA', comps:['E1-1 N2','E1-2 N2','E1-3 N2','E2-1 N2','E3-1 N2']},
+  {id:'discip', nivel:'n3', nom:'IA aplicada a la disciplina', comps:['C1-1 N3','C1-2 N3','C4-1 N3','C5-1 N3']},
+  {id:'gob',    nivel:'n3', nom:'Gobernanza y responsabilidad en IA', comps:['E1-1 N3','E1-2 N3','E1-3 N3','E2-1 N3','E3-1 N3']},
+  {id:'proy',   nivel:'n3', nom:'Gestión de proyectos con IA', comps:['C2-1 N3','C2-2 N3','C2-3 N3','C2-4 N3','C3-1 N3','C3-2 N3','C3-3 N3']},
+  {id:'integra',nivel:'fin',nom:'Proyecto de IA con impacto', comps:['C2-3 N3','C3-1 N3','C3-3 N3','C5-1 N3','E1-1 N3','E1-2 N3','E1-3 N3','E2-1 N3','E3-1 N3']},
+  {id:'tecnica',nivel:'ext',nom:'Extensión técnica', comps:['C4-2 N3']}
+];
+
+// aviso propio de algunas microcredenciales
+const SIN_OFERTA = {
+  criterio:'No se localizó ningún curso que cubra el módulo completo. Los que aparecen abajo cubren partes.',
+  gob:'Lo que existe son piezas sueltas sobre políticas de uso y sobre pensamiento de futuros. El módulo completo no está cubierto.',
+  discip:'La oferta sectorial localizada cubre diez campos. Fuera de ellos no se encontraron cursos; psicología es uno de los casos sin oferta.',
+  integra:'El proyecto final no se apoya en cursos externos: se diseña, se acompaña y se evalúa dentro de la institución. Los cursos de método que pueden ayudar están en <i>Gestión de proyectos con IA</i>.'
+};
+
+const C = [
+ {t:'IA para pensar, crear y transformar', u:'https://www.coursera.org/learn/ia-para-pensar-crear-y-transformar',
+  p:'Universidades Anáhuac · Coursera', i:'es', d:'~12 h', a:'pago', ac:'Coursera',
+  o:'ref', mc:['fund'],
+  n:'Curso de origen mexicano alojado en Coursera. Quien lo curse desde una universidad con convenio debe confirmar si está incluido en su catálogo.'},
+
+ {t:'IA Para Todos', u:'https://www.coursera.org/learn/ai-for-everyone-es',
+  p:'DeepLearning.AI · Coursera', i:'es', d:'7 h', a:'pago', ac:'Coursera',
+  o:'ambos', mc:['fund'],
+  n:'El español es doblaje automático y no una versión nativa. Dura unas 7 h. Además de los conceptos básicos, trabaja en reconocer dónde la IA puede apoyar una tarea y qué datos haría falta reunir.'},
+
+ {t:'Elements of AI', u:'https://www.elementsofai.com/es',
+  p:'Universidad de Helsinki y MinnaLearn', i:'es', d:'la FAQ habla de 4 a 8 h por parte', a:'libre', ac:'Gratis, certificado gratis',
+  o:'verif', mc:['fund','datos'],
+  n:'Español nativo: el curso es de texto y está traducido completo. Sin matemáticas ni programación. Sus 2 créditos ECTS son únicamente para Finlandia —exigen autenticación Suomi.fi o eIDAS— y no aplican cursando en español.'},
+
+ {t:'AI Fundamentals', u:'https://skillsbuild.org/learning-catalog',
+  p:'IBM SkillsBuild', i:'es', d:'~10 h', a:'libre', ac:'Gratis, insignia Credly',
+  o:'verif', mc:['fund','datos'],
+  n:'Cubre aprendizaje automático, aprendizaje profundo y redes neuronales de forma conceptual y sin programar, gratis y en español nativo. IBM reorganizó su sitio en noviembre de 2026 y la ficha dejó de tener dirección propia: la liga lleva al catálogo general y el curso se busca ahí por su título.'},
+
+
+ {t:'AI Fluency for Students', u:'https://www.coursera.org/learn/ai-fluency-for-students',
+  p:'Anthropic · Coursera', i:'en', d:'~3 h', a:'pago', ac:'Coursera',
+  o:'ref', mc:['critico','gob'],
+  n:'Sirve en dos momentos de la ruta: como primera aproximación al uso de la IA y, más adelante, como punto de partida para redactar una política personal de uso.'},
+
+ {t:'Google AI Essentials', u:'https://www.coursera.org/specializations/ai-essentials-google',
+  p:'Google · Coursera', i:'es', d:'~4 h', a:'pago', ac:'49 USD al mes tras 7 días de prueba',
+  o:'ambos', mc:['critico'],
+  n:'El español es doblaje automático. Google declara tres duraciones distintas en sus propias páginas: 4 h en la ficha del curso, «menos de 10 h» en la promoción y «menos de 5 h» en grow.google. Su contenido está centrado en el uso de las herramientas y no cubre cómo aprende un sistema de IA.'},
+
+ {t:'Búsqueda avanzada y verificación de información', u:'https://www.coursera.org/learn/busqueda-avanzada-y-verificacion-de-informacion',
+  p:'RTVE · Coursera', i:'es', d:'3 h', a:'pago', ac:'Coursera',
+  o:'ref', mc:['critico'],
+  n:'Trabaja la verificación de información en general. No incluye un ejercicio centrado en revisar las respuestas de un sistema de IA.'},
+
+ {t:'Introducción a la Ciberseguridad', u:'https://www.netacad.com/es/courses/introduction-to-cybersecurity',
+  p:'Cisco Networking Academy', i:'es', d:'—', a:'libre', ac:'Gratis',
+  o:'ref', mc:['respons'],
+  n:'Entra solo como apoyo de la parte de protección de datos y dispositivos. No cubre el resto del módulo.'},
+
+ {t:'Introducción a la inteligencia artificial', u:'https://evida.ugto.mx/learning/curso-en-linea-introduccion-a-la-inteligencia-artificial/',
+  p:'Universidad de Guanajuato · Nexus Learning', i:'es', d:'7 lecciones', a:'libre', ac:'Gratis',
+  o:'ref', mc:['fund','respons'],
+  n:'Curso mexicano, en español y de acceso gratuito. Recorre el origen de la IA, las cuestiones éticas que plantea, la equidad, la sostenibilidad y el uso de la IA para el bien social. Su lección 6 es de las pocas piezas en español sobre el costo ambiental de la IA.'},
+
+ {t:'Global MOOC on the Ethics of AI', u:'https://www.coursera.org/learn/global-mooc-on-the-ethics-of-ai',
+  p:'UNESCO · Coursera', i:'en', d:'—', a:'pago', ac:'Coursera',
+  o:'ref', mc:['respons'],
+  n:''},
+
+ {t:'Ethics of AI', u:'https://ethics-of-ai.mooc.fi/',
+  p:'Universidad de Helsinki', i:'en', d:'no declara horas; sus 2 ECTS sugieren ~50 h', a:'libre', ac:'Gratis',
+  o:'verif', mc:['respons','criterio'],
+  n:'No existe en español: el sitio ofrece inglés, finés y sueco. Sus créditos ECTS, a diferencia de los de Elements of AI, no exigen residencia ni autenticación nacional. No cubre privacidad a fondo ni bienestar digital.'},
+
+ {t:'Introducción a la inteligencia artificial contemporánea', u:'https://www.coursera.org/learn/introduccion-a-la-inteligencia-artificial-contemporanea/',
+  p:'Universidad de los Andes · Coursera', i:'es', d:'~20 h', a:'pago', ac:'Coursera',
+  o:'ref', mc:['datos'],
+  n:'Curso en español de unas 20 h. La parte de sistemas que perciben y actúan en el entorno físico queda cubierta solo en parte.'},
+
+ {t:'AI Capabilities and Limitations', u:'https://academy.claude.com/courses/ai-capabilities-and-limitations',
+  p:'Anthropic · Claude Academy', i:'en', d:'4 h', a:'libre', ac:'Gratis',
+  o:'ref', mc:['datos'],
+  n:'El curso está en Claude Academy, que sustituyó a la marca Anthropic Academy; la dirección anterior redirige a la nueva.'},
+
+ {t:'Combatiendo la desinformación en tiempos de IA', u:'https://journalismcourses.org/es/product/combatiendo-la-desinformacion-en-tiempos-de-ia-2/',
+  p:'Knight Center y Agência Lupa', i:'es', d:'—', a:'libre', ac:'Abierto',
+  o:'ref', mc:['datos'],
+  n:''},
+
+ {t:'IA fiable y democrática', u:'https://www.open.edu/openlearncreate/course/view.php?id=12055',
+  p:'OpenLearn Create · The Open University', i:'en', d:'15 h', a:'libre', ac:'Gratis',
+  o:'ref', mc:['datos'],
+  alerta:'Liga sin comprobar',
+  n:'Al revisar la liga el 30 de noviembre de 2026, el sitio rechazó la petición porque no venía de un navegador. El curso no necesariamente desapareció, pero conviene abrir la liga a mano antes de contar con él.'},
+
+ {t:'AI Fluency: Framework & Foundations', u:'https://www.coursera.org/learn/ai-fluency-framework-foundations',
+  p:'Anthropic · Coursera', i:'en', d:'4 h', a:'pago', ac:'Coursera; también gratis en Claude Academy',
+  o:'ambos', mc:['selec','datos'],
+  n:'De lo localizado, es lo que más se acerca a reconocer los sesgos de un modelo y decidir cuándo escalar una decisión a juicio humano.'},
+
+ {t:'OpenAI GPTs: Creating Your Own Custom AI Assistants', u:'https://www.coursera.org/learn/openai-custom-gpts',
+  p:'Vanderbilt University · Coursera', i:'en', d:'7 h', a:'pago', ac:'Coursera',
+  o:'ref', mc:['selec','auto'],
+  n:''},
+
+ {t:'Build Anything with AI', u:'https://www.coursera.org/learn/build-anything-with-ai',
+  p:'Vanderbilt University · Coursera', i:'en', d:'9 h', a:'pago', ac:'Coursera',
+  o:'ref', mc:['auto','proy'],
+  n:'Sirve en dos momentos de la ruta: para crear y automatizar en el nivel 2, y como apoyo del reto de rediseñar un proceso en el nivel 3.'},
+
+ {t:'Estrategia de agentes: descubrimiento, diseño y prototipos', u:'https://www.coursera.org/learn/estrategia-de-agentes-descubrimiento-diseo-y-prototipos-es',
+  p:'Google Cloud · Coursera', i:'es', d:'—', a:'pago', ac:'Coursera',
+  o:'ref', mc:['auto','proy'],
+  n:'De las pocas opciones en español para la parte de orquestar y automatizar sin programar.'},
+
+ {t:'AI Foundations', u:'https://academy.openai.com/public/courses/ai-foundations-dnq5w',
+  p:'OpenAI Academy', i:'en', d:'~70 min', a:'libre', ac:'Gratis, insignia vía Accredible',
+  o:'verif', mc:['fund','critico','respons'],
+  n:'Introducción breve que toca qué es la IA, cómo redactar instrucciones, cómo evaluar lo que responde y qué principios de uso seguir. Abarca mucho, pero de forma superficial por su duración.'},
+
+ {t:'Agents and Workflows', u:'https://academy.openai.com/public/courses/agents-and-workflows-y0qoc',
+  p:'OpenAI Academy', i:'en', d:'~90 min', a:'libre', ac:'Gratis, insignia vía Accredible',
+  o:'verif', mc:['auto','selec','proy'],
+  n:'Es de los pocos cursos localizados que llegan a descomponer un problema y delegar tareas a sistemas de IA sin exigir programación. OpenAI lo clasifica como intermedio y pide un archivo de proyecto de ejemplo para seguirlo.'},
+
+ {t:'IA: Ética en la Inteligencia Artificial Educativa', u:'https://www.coursera.org/learn/ia-etica',
+  p:'UNAM · Coursera', i:'es', d:'5 h', a:'pago', ac:'Coursera',
+  o:'ref', mc:['criterio'],
+  n:'Curso de la UNAM, en español. Está escrito para el ámbito educativo y no para cualquier disciplina.'},
+
+ {t:'Generative AI Essentials for the Workplace', u:'https://www.coursera.org/learn/generative-ai-essentials-for-the-workplace',
+  p:'The CareerTrek Company · Coursera', i:'en', d:'5 h', a:'pago', ac:'Coursera',
+  o:'ref', mc:['criterio'],
+  n:''},
+
+ {t:'AI & Student Well-Being', u:'https://www.commonsense.org/education/training/ai-student-well-being',
+  p:'Common Sense Education', i:'en', d:'—', a:'libre', ac:'Gratis',
+  o:'ref', mc:['criterio','gob'],
+  n:'Dirigido a docentes de educación básica y media. Cubre solo en parte el tema de bienestar digital.'},
+
+ {t:'Craft AI Acceptable Use Policy', u:'https://www.coursera.org/learn/craft-ai-acceptable-use-policy',
+  p:'Coursera Instructor Network', i:'en', d:'—', a:'pago', ac:'Coursera',
+  o:'ref', mc:['gob'],
+  n:'Es lo más directo que se localizó sobre redactar una política de uso de IA para un equipo.'},
+
+ {t:'Futures Thinking', u:'https://www.coursera.org/specializations/futures-thinking',
+  p:'Institute for the Future · Coursera', i:'en', d:'el primer curso, ~12 h', a:'pago', ac:'Coursera',
+  o:'ref', mc:['gob'],
+  n:'Enseña el método de pensamiento de futuros con el que se construye el escenario que pide el nivel 3; su contenido es de prospectiva.'},
+
+
+ {t:'AI Product Management', u:'https://www.coursera.org/specializations/ai-product-management-duke',
+  p:'Duke University · Coursera', i:'en', d:'51 h', a:'pago', ac:'Coursera',
+  o:'verif', mc:['proy'],
+  n:'Su página oficial declara que no requiere programación previa. Cubre cómo gestionar proyectos de aprendizaje automático sin construirlos, además de factores humanos y gobernanza.'},
+
+ {t:'Generative AI for Healthcare Students and Professionals', u:'https://www.coursera.org/learn/generative-ai-for-healthcare-students-and-professionals',
+  p:'University of Glasgow · Coursera', i:'en', d:'—', a:'pago', ac:'Coursera',
+  o:'ref', mc:['discip'], elect:'Salud',
+  n:'Incluye explícitamente a estudiantes, no solo a profesionales en ejercicio.'},
+
+ {t:'AI in Healthcare', u:'https://www.coursera.org/specializations/ai-healthcare',
+  p:'Stanford University · Coursera', i:'en', d:'60 h', a:'pago', ac:'Coursera',
+  o:'verif', mc:['discip'], elect:'Salud',
+  n:'Nivel principiante. El español es doblaje automático.'},
+
+ {t:'IA Aplicada al Derecho', u:'https://www.coursera.org/learn/inteligencia-artificial-aplicada-al-derecho',
+  p:'Universidad de Palermo · Coursera', i:'es', d:'—', a:'pago', ac:'Coursera',
+  o:'ref', mc:['discip'], elect:'Derecho', n:''},
+
+ {t:'Legaltech', u:'https://www.coursera.org/learn/legaltech',
+  p:'Universidad Austral · Coursera', i:'es', d:'—', a:'pago', ac:'Coursera',
+  o:'ref', mc:['discip'], elect:'Derecho', n:''},
+
+ {t:'IA generativa en el aula', u:'https://www.coursera.org/learn/iagenerativa',
+  p:'UNAM · Coursera', i:'es', d:'—', a:'pago', ac:'Coursera',
+  o:'ref', mc:['discip'], elect:'Educación',
+  n:'Coursera cambió la dirección de este curso durante 2026; la liga lleva a la dirección vigente.'},
+
+ {t:'IA aplicada al Marketing', u:'https://www.coursera.org/learn/inteligencia-artificial-aplicada-al-marketing',
+  p:'Universidad de Palermo · Coursera', i:'es', d:'—', a:'pago', ac:'Coursera',
+  o:'ref', mc:['discip'], elect:'Negocios',
+  n:'Sin requisito de programación.'},
+
+ {t:'Periodismo e Inteligencia Artificial', u:'https://www.coursera.org/learn/periodismo-e-inteligencia-artificial',
+  p:'Universidad de Palermo · Coursera', i:'es', d:'menos de 10 h', a:'pago', ac:'Coursera',
+  o:'ref', mc:['discip'], elect:'Comunicación', n:''},
+
+ {t:'Generative AI: The Future of UX UI Design', u:'https://www.coursera.org/learn/gen-ai-the-future-of-uxui-design',
+  p:'SkillUp EdTech · Coursera', i:'en', d:'—', a:'pago', ac:'Coursera',
+  o:'ref', mc:['discip'], elect:'Diseño y creativos', n:''},
+
+ {t:'IA aplicada a la Producción Musical', u:'https://www.coursera.org/learn/inteligencia-artificial-aplicada-a-la-produccion-musical',
+  p:'Universidad de Palermo · Coursera', i:'es', d:'—', a:'pago', ac:'Coursera',
+  o:'ref', mc:['discip'], elect:'Diseño y creativos', n:''},
+
+ {t:'IA en las ideas y proyectos de la construcción', u:'https://www.coursera.org/learn/ia-en-las-ideas-y-proyectos-de-la-construccion',
+  p:'Universidad de Palermo · Coursera', i:'es', d:'3 h', a:'pago', ac:'Coursera',
+  o:'ref', mc:['discip'], elect:'Ingenierías y arquitectura',
+  n:'Es la opción del campo que no exige programar; la alternativa localizada, de la Universidad de Michigan, sí la exige.'},
+
+ {t:'AI Applications in Accounting and Finance', u:'https://www.coursera.org/learn/ai-accounting-finance',
+  p:'University of Maryland · Coursera', i:'en', d:'—', a:'pago', ac:'Coursera',
+  o:'ref', mc:['discip'], elect:'Contaduría y finanzas', n:''},
+
+ {t:'Computational Social Science Capstone', u:'https://www.coursera.org/learn/css-capstone',
+  p:'University of California, Davis · Coursera', i:'en', d:'—', a:'pago', ac:'Coursera',
+  o:'ref', mc:['discip'], elect:'Ciencias sociales',
+  n:'Utiliza el entorno de IBM Watson; conviene confirmar que siga disponible antes de inscribirse.'},
+
+ {t:'AI & ML for Chemists', u:'https://www.grynova-ccc.org/ai--ml-for-chemists.html',
+  p:'Grupo Gryn’ova', i:'en', d:'—', a:'libre', ac:'Abierto',
+  o:'ref', mc:['tecnica'], elect:'Química y ciencias',
+  alerta:'Exige programar',
+  n:'Es la opción localizada para química, pero exige programar, así que aparece en la extensión técnica y no en la ruta general.'},
+
+ {t:'AI Agents Course', u:'https://huggingface.co/learn/agents-course',
+  p:'Hugging Face', i:'en', d:'—', a:'libre', ac:'Gratis, con certificados',
+  o:'ref', mc:['tecnica'],
+  alerta:'Exige programar',
+  n:'Requiere Python básico y nociones sobre modelos de lenguaje.'}
+];
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function tags(c){
+  let h = '';
+  h += `<span class="tag ${c.i}">${c.i === 'es' ? 'Español' : 'Inglés'}</span>`;
+  if (c.d && c.d !== '—') h += `<span class="tag">${esc(c.d)}</span>`;
+  h += `<span class="tag ${c.a}">${esc(c.ac)}</span>`;
+  if (c.alerta) h += `<span class="tag alerta">${esc(c.alerta)}</span>`;
+  return h;
+}
+
+function fichaCurso(c){
+  let h = '<div class="curso">';
+  h += `<a class="tit" href="${esc(c.u)}" target="_blank" rel="noopener">${esc(c.t)}<span class="fl">↗</span></a>`;
+  h += `<div class="prov">${esc(c.p)}${c.elect ? ' · electivo de ' + esc(c.elect) : ''}</div>`;
+  h += `<div class="meta">${tags(c)}</div>`;
+  if (c.n) h += `<div class="nota">${c.n}</div>`;
+  return h + '</div>';
+}
+
+function pasa(c, f){
+  if (f.idioma && c.i !== f.idioma) return false;
+  if (f.acceso && c.a !== f.acceso) return false;
+  if (f.q){
+    const comps = MC.filter(m => c.mc.indexOf(m.id) >= 0).map(m => m.nom + ' ' + m.comps.join(' ')).join(' ');
+    const heno = (c.t + ' ' + c.p + ' ' + (c.n || '') + ' ' + (c.elect || '') + ' ' + comps).toLowerCase();
+    if (heno.indexOf(f.q) < 0) return false;
+  }
+  return true;
+}
+
+const estado = {idioma:null, acceso:null, q:''};
+
+function pinta(){
+  const vis = C.filter(c => pasa(c, estado));
+  let h = '';
+  NIVELES.forEach(nv => {
+    const mods = MC.filter(m => m.nivel === nv.id);
+    const conAlgo = mods.filter(m => vis.some(c => c.mc.indexOf(m.id) >= 0) || SIN_OFERTA[m.id]);
+    if (!conAlgo.length) return;
+    h += `<div class="bloque-nivel" style="--na:${nv.color}">`;
+    h += `<div class="nivel-tit"><h3>${esc(nv.nom)}</h3><span>${esc(nv.desc)}</span></div>`;
+    conAlgo.forEach(m => {
+      const cur = vis.filter(c => c.mc.indexOf(m.id) >= 0);
+      h += '<div class="mc">';
+      const rotulo = cur.length ? `${cur.length} ${cur.length === 1 ? 'curso' : 'cursos'}`
+                                : (SIN_OFERTA[m.id] ? 'sin cursos externos' : 'sin coincidencias');
+      h += `<header><span class="cuenta">${rotulo}</span><h4>${esc(m.nom)}</h4>`;
+      h += `<div class="comps">${m.comps.map(x => `<span class="cod">${esc(x)}</span>`).join('')}</div></header>`;
+      if (SIN_OFERTA[m.id]) h += `<div class="sin-oferta"><b>Sobre esta microcredencial.</b> ${SIN_OFERTA[m.id]}</div>`;
+      if (cur.length) h += `<div class="cursos">${cur.map(fichaCurso).join('')}</div>`;
+      else h += `<div class="vacio">Ningún curso coincide con los filtros activos.</div>`;
+      h += '</div>';
+    });
+    h += '</div>';
+  });
+  document.getElementById('malla').innerHTML = h || '<div class="vacio">Ningún curso coincide con los filtros activos.</div>';
+  const n = vis.length;
+  document.getElementById('conteo').textContent = n === C.length ? `${C.length} cursos` : `${n} de ${C.length}`;
+}
+
+document.querySelectorAll('.pill').forEach(b => {
+  b.addEventListener('click', () => {
+    const f = b.dataset.f, v = b.dataset.v;
+    estado[f] = estado[f] === v ? null : v;
+    document.querySelectorAll(`.pill[data-f="${f}"]`).forEach(o => o.setAttribute('aria-pressed', String(estado[f] === o.dataset.v)));
+    pinta();
+  });
+});
+document.getElementById('q').addEventListener('input', e => {
+  estado.q = e.target.value.trim().toLowerCase();
+  pinta();
+});
+
+pinta();
+</script>
+</body>
+</html>

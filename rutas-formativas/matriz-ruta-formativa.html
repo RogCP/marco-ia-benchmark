@@ -287,6 +287,7 @@
     <div class="der">
       <a class="vinculo" href="indice-rutas-formativas.html">↑ Índice</a>
       <a class="vinculo" href="mapa-ruta-formativa.html">↔ La misma malla, como mapa de ruta</a>
+      <a class="vinculo" href="catalogo-oferta-formativa.html">→ Catálogo de oferta formativa</a>
       <button class="interruptor" id="sw-ext" aria-pressed="false">
         <span class="sw"></span>Ver la extensión técnica
       </button>
@@ -302,7 +303,7 @@
 
 <footer>
   <div class="in">
-    Malla: <b>Propuesta_Malla_v0.5</b> · Descriptores: <b>marco validado por el panel Delphi</b>, noviembre de 2026.<br>
+    Malla: <b>Propuesta_Malla_v0.6</b> · Descriptores: <b>marco validado por el panel Delphi</b>, noviembre de 2026.<br>
     Los <b>perfiles de ejemplo son ilustrativos</b>: están construidos para mostrar cómo se comporta la regla de prerrequisito, no son resultados de aplicaciones reales del instrumento.
   </div>
 </footer>
@@ -541,7 +542,7 @@ const MARCO = {
 const COLOR = Object.fromEntries(MARCO.areas.map(a => [a.codigo, a.color]));
 const ORDEN = ['C1-1','C1-2','C2-1','C2-2','C2-3','C2-4','C3-1','C3-2','C3-3','C4-1','C4-2','C5-1','E1-1','E1-2','E1-3','E2-1','E3-1'];
 
-// Nombres cortos, los mismos de la matriz de cobertura de la v0.5.
+// Nombres cortos, los mismos de la matriz de cobertura de la v0.6.
 const CORTO = {
   'C1-1':'Comprensión conceptual','C1-2':'Aprendizaje, percepción y acción','C2-1':'Interacción, selección, configuración',
   'C2-2':'Tecnologías adaptativas','C2-3':'Resolución de problemas','C2-4':'Costos de uso de IA',
@@ -551,7 +552,7 @@ const CORTO = {
   'E2-1':'Agencia y desarrollo continuo','E3-1':'Impacto social y equidad'
 };
 
-// La definición de nivel por complejidad de la tarea, de la v0.5:
+// La definición de nivel por complejidad de la tarea, de la v0.6:
 // N1 ejecuta · N2 decide y justifica · N3 rediseña o norma para otros.
 const NIVEL = [null,
   {k:'F', nom:'Fundamentos', sub:'ejecuta una tarea acotada que le dan'},
@@ -595,7 +596,7 @@ const MODS = [
 
   {id:'m7', niv:2, nom:'Criterio ante riesgos y efectos de la IA',
    comps:['E1-1','E1-2','E1-3','E2-1','E3-1'],
-   aprende:'Trabajar con IA cuidando lo que está en juego: gestionar riesgos según el impacto, respetar derechos de autor, responder por las decisiones asistidas, cuidar la privacidad propia y ajena, reconocer señales de dependencia, y detectar cuándo una herramienta trata distinto a unos que a otros.',
+   aprende:'Trabajar con IA cuidando lo que está en juego: gestionar riesgos según el impacto, respetar derechos de autor, responder por las decisiones asistidas, configurar la privacidad de las herramientas y proteger los datos propios y de terceros conforme a la normativa vigente, reconocer señales de dependencia, y detectar cuándo una herramienta trata distinto a unos que a otros.',
    insumos:null,
    aviso:'Por buscar: ningún curso verificado cubre esta combinación.'},
 
@@ -612,9 +613,9 @@ const MODS = [
 
   {id:'m10', niv:3, nom:'Gobernanza y responsabilidad en IA',
    comps:['E1-1','E1-2','E1-3','E2-1','E3-1'],
-   aprende:'Formular criterios propios de uso ético ante situaciones que ninguna norma cubre todavía, participar en el diseño de las políticas de uso de su organización, gestionar la propia identidad profesional en entornos con IA, promover prácticas sanas en su equipo, y anticipar los efectos sociales y ambientales de lo que se construye.',
+   aprende:'Formular criterios propios de uso ético ante situaciones que ninguna norma cubre todavía, participar en el diseño de las políticas de uso de su organización, responder por los datos que tiene a su cargo y por una identidad profesional que se construye en entornos con IA, promover prácticas sanas en su equipo, y anticipar los efectos sociales y ambientales de lo que se construye.',
    insumos:null,
-   aviso:'El hueco más probable de todos: casi con seguridad requiere desarrollo propio.'},
+   aviso:'Por buscar: probablemente requiera desarrollo propio.'},
 
   {id:'pi', niv:3, tipo:'pi', nom:'Proyecto de IA con impacto',
    comps:['C2-3','C3-1','C5-1','E1-1','E1-2','E1-3','E2-1','E3-1','C3-3'],
@@ -660,7 +661,7 @@ const PERFILES = [
    perfil: perfilBase()},
 
   {id:'pq', nom:'Química, sólida en el núcleo técnico',
-   desc:'N1 alcanzado en todo el núcleo y en C2-4. N2 ya alcanzado en C2-1, C2-2 y C4-1. Sin nivel en ninguna de las cinco envolventes ni en C3-3. Es el ejemplo trabajado en la Propuesta_Malla_v0.5.',
+   desc:'N1 alcanzado en todo el núcleo y en C2-4. N2 ya alcanzado en C2-1, C2-2 y C4-1. Sin nivel en ninguna de las cinco envolventes ni en C3-3. Es el ejemplo trabajado en la Propuesta_Malla_v0.6.',
    perfil: hacerPerfil({1:['C1-1','C1-2','C2-3','C3-1','C3-2','C4-2','C5-1','C2-4'], 2:['C2-1','C2-2','C4-1']})},
 
   {id:'pc', nom:'Comunicación: usa IA todos los días, sin base conceptual',
@@ -989,7 +990,7 @@ function panelInicio(){
     <h3>Qué no hace el diagnóstico</h3>
     <p>El diagnóstico no acredita en ningún momento, ni al inicio ni al cierre. Mide juicio situacional, es decir, qué sabe la persona que debe hacerse, y no su desempeño. La acreditación procede siempre de la evidencia evaluada contra la rúbrica, con independencia de si la preparación se obtuvo en un módulo propio, en un curso externo o en el ejercicio profesional.</p>
 
-    <div class="pie">Malla: Propuesta_Malla_v0.5 · Descriptores: marco validado por el panel Delphi, noviembre de 2026.</div>`;
+    <div class="pie">Malla: Propuesta_Malla_v0.6 · Descriptores: marco validado por el panel Delphi, noviembre de 2026.</div>`;
 }
 
 // ── Resultado de un perfil ────────────────────────────────────────
