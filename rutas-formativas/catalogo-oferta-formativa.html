@@ -141,9 +141,9 @@
     <h1>Catálogo de oferta formativa</h1>
     <p class="bajada">Cursos abiertos que pueden servir de preparación para cada microcredencial de la ruta formativa. Cada ficha indica quién lo imparte, en qué idioma está, cuánto dura y si tiene costo.</p>
     <div class="cifras">
-      <div class="cifra"><b>41</b><span>cursos</span></div>
-      <div class="cifra"><b>19</b><span>en español</span></div>
-      <div class="cifra"><b>13</b><span>sin costo</span></div>
+      <div class="cifra"><b>54</b><span>cursos</span></div>
+      <div class="cifra"><b>25</b><span>en español</span></div>
+      <div class="cifra"><b>17</b><span>sin costo</span></div>
       <div class="cifra"><b>11</b><span>microcredenciales, más la extensión técnica</span></div>
     </div>
     <a class="volver" href="indice-rutas-formativas.html">↑ Índice de rutas formativas</a>
@@ -184,8 +184,8 @@
         <span>La ruta general no requiere programación. Los cursos que la piden están al final, en la extensión técnica, que es opcional.</span>
       </div>
     </div>
-    <p class="cuerpo">El punto de partida de esta lista es la investigación de oferta formativa del <b>Dr. Carlos Andrés Valenzuela Palominos</b>, de noviembre de 2026, que recorrió la oferta abierta disponible para cada tramo de la ruta. A sus referencias se suman las de una verificación hecha contra las páginas oficiales de los proveedores, de donde salen los datos de costo, idioma y requisitos.</p>
-    <p class="cuerpo">Las ligas se revisaron el 30 de noviembre de 2026. Todas respondieron, salvo una que se señala en su propia ficha.</p>
+    <p class="cuerpo">El punto de partida de esta lista es la investigación de oferta formativa del <b>Dr. Carlos Andrés Valenzuela Palominos</b>, de noviembre de 2026, que recorrió la oferta abierta disponible para cada tramo de la ruta y revisó cerca de cien recursos. A sus referencias se suman las de una verificación hecha contra las páginas oficiales de los proveedores, de donde salen los datos de costo, idioma y requisitos.</p>
+    <p class="cuerpo">Las ligas se revisaron entre el 30 de noviembre y el 1 de diciembre de 2026. Todas respondieron, salvo una que se señala en su propia ficha.</p>
   </div>
 </section>
 
@@ -235,8 +235,8 @@
 
 <footer>
   <div class="in">
-    <b>De dónde salen estos datos.</b> De la investigación de oferta formativa del Dr. Carlos Andrés Valenzuela Palominos, de noviembre de 2026; de una verificación de cursos hecha contra las páginas oficiales de los proveedores, a partir de la propuesta de malla de la Dra. Verónica Itzel López Castro, también de noviembre de 2026; y de la propuesta de malla de microcredenciales del proyecto, de donde salen las microcredenciales y las competencias que acredita cada una.
-    <div class="equipo">Ligas revisadas el 30 de noviembre de 2026. Los datos de costo, idioma y duración son los que declaraban los proveedores en noviembre de 2026 y pueden haber cambiado desde entonces.<br>Marco Mexicano de Competencias en IA para la Educación Superior · Universidad Anáhuac México y UNAM, Facultad de Química · Beca FIMPES–Santander Universidades 2026.</div>
+    <b>De dónde salen estos datos.</b> De la investigación de oferta formativa del Dr. Carlos Andrés Valenzuela Palominos, de noviembre de 2026, y de su hoja de revisión de oferta por pieza formativa; de una verificación de cursos hecha contra las páginas oficiales de los proveedores, a partir de la propuesta de malla de la Dra. Verónica Itzel López Castro, también de noviembre de 2026; y de la propuesta de malla de microcredenciales del proyecto, de donde salen las microcredenciales y las competencias que acredita cada una.
+    <div class="equipo">Ligas revisadas el 30 de noviembre de 2026. Los datos de costo, idioma y duración son los que declaraban los proveedores entre noviembre y diciembre de 2026 y pueden haber cambiado desde entonces.<br>Marco Mexicano de Competencias en IA para la Educación Superior · Universidad Anáhuac México y UNAM, Facultad de Química · Beca FIMPES–Santander Universidades 2026.</div>
   </div>
 </footer>
 
@@ -475,7 +475,74 @@ const C = [
   p:'Hugging Face', i:'en', d:'—', a:'libre', ac:'Gratis, con certificados',
   o:'ref', mc:['tecnica'],
   alerta:'Exige programar',
-  n:'Requiere Python básico y nociones sobre modelos de lenguaje.'}
+  n:'Requiere Python básico y nociones sobre modelos de lenguaje.'},
+
+ {t:'Inteligencia Artificial centrada en el ser humano', u:'https://www.coursera.org/learn/inteligencia-artificial-centrada-en-el-ser-humano',
+  p:'Tecnológico de Monterrey · Coursera', i:'es', d:'~24 h', a:'pago', ac:'Coursera',
+  mc:['fund'],
+  n:'Curso mexicano de nivel inicial. Presenta los fundamentos conceptuales de la IA desde la pregunta de qué lugar ocupa la persona frente al sistema.'},
+
+ {t:'Generative AI for Everyone', u:'https://www.coursera.org/learn/generative-ai-for-everyone',
+  p:'DeepLearning.AI · Coursera', i:'en', d:'6 h', a:'pago', ac:'Coursera',
+  mc:['fund','datos'],
+  n:'Explica cómo funciona la IA generativa y qué puede y no puede hacer, sin exigir conocimientos técnicos.'},
+
+ {t:'Fundamentos del uso de IA generativa', u:'https://www.coursera.org/learn/fundamentos-del-uso-de-ia-generativa',
+  p:'Universidad de los Andes · Coursera', i:'es', d:'~9 h', a:'pago', ac:'Coursera',
+  mc:['critico'],
+  n:'Dirigido a estudiantes universitarios de cualquier carrera y a profesionales de distintos campos.'},
+
+ {t:'Inteligencia artificial generativa para alumnos', u:'https://www.coursera.org/learn/iag-para-alumnos',
+  p:'Universidades Anáhuac · Coursera', i:'es', d:'~15 h', a:'pago', ac:'Coursera',
+  mc:['critico'],
+  n:'Escrito para el estudiante, no para el docente: cómo usar la IA generativa en el trabajo académico propio.'},
+
+ {t:'Introducción a la ciberseguridad para usuarios', u:'https://www.coursera.org/learn/introduccin-a-la-ciberseguridad-para-usuarios',
+  p:'Universitat Politècnica de València · Coursera', i:'es', d:'6 h', a:'pago', ac:'Coursera',
+  mc:['respons'],
+  n:'Alternativa al curso de Cisco para la parte de proteger los propios dispositivos y datos. Está planteado desde el uso cotidiano.'},
+
+ {t:'La IA y el clima: concesiones y transformación', u:'https://aiforgood.itu.int/aifg-course/la-ia-y-el-clima-concesiones-y-transformacion/',
+  p:'Unión Internacional de Telecomunicaciones · AI for Good', i:'es', d:'curso breve', a:'libre', ac:'Gratis',
+  mc:['respons'],
+  n:'Curso corto en español sobre el papel de la IA frente al cambio climático. Dedica una parte al costo ambiental de los propios sistemas de IA, que es de lo más difícil de encontrar en español.'},
+
+ {t:'Build AI Agents Without Coding', u:'https://www.coursera.org/learn/build-ai-agents-without-coding',
+  p:'SkillUp · Coursera', i:'en', d:'7 h', a:'pago', ac:'Coursera',
+  mc:['auto'],
+  n:'Parte de la pregunta de qué tarea conviene delegar a un agente y enseña a construirlo sin escribir código.'},
+
+ {t:'Google AI Professional Certificate', u:'https://www.coursera.org/professional-certificates/google-ai',
+  p:'Google · Coursera', i:'en', d:'~8 h, ocho cursos', a:'pago', ac:'Coursera',
+  mc:['auto','selec'],
+  n:'Conjunto de ocho cursos cortos sobre uso y personalización de herramientas de IA. Es distinto de Google AI Essentials, que es la introducción.'},
+
+ {t:'Google AI for Healthcare Professionals Certificate', u:'https://www.coursera.org/professional-certificates/google-ai-for-healthcare-professionals',
+  p:'Google · Coursera', i:'en', d:'menos de 5 h', a:'pago', ac:'Coursera',
+  mc:['discip'], elect:'Salud',
+  n:'Más corto que el curso de Glasgow y centrado en el uso de herramientas en el trabajo clínico.'},
+
+ {t:'Inteligencia Artificial Generativa para Docentes', u:'https://www.coursera.org/learn/inteligencia-artificial-generativa-para-docentes',
+  p:'Universidades Anáhuac · Coursera', i:'es', d:'—', a:'pago', ac:'Coursera',
+  mc:['discip'], elect:'Educación',
+  n:'Dirigido a docentes y formadores que quieren integrar la IA generativa en su práctica.'},
+
+ {t:'AI Fluency for Creative Work', u:'https://www.coursera.org/learn/ai-fluency-for-creative-work',
+  p:'Anthropic · Coursera', i:'en', d:'—', a:'libre', ac:'Gratis en Coursera',
+  mc:['discip'], elect:'Diseño y creativos',
+  n:'Trabaja el uso de la IA en procesos creativos, con el mismo marco de los otros cursos de fluidez de Anthropic.'},
+
+ {t:'Claude Code 101', u:'https://www.coursera.org/learn/claude-code-101',
+  p:'Anthropic · Coursera', i:'en', d:'~2 h', a:'libre', ac:'Gratis en Coursera',
+  mc:['tecnica'],
+  alerta:'Exige programar',
+  n:'Enseña a programar con un asistente de código. Queda en la extensión técnica mientras el equipo decide si programar con asistentes cuenta como programar para la competencia que lo exige.'},
+
+ {t:'Practical Deep Learning for Coders', u:'https://course.fast.ai/',
+  p:'fast.ai', i:'en', d:'más de 20 h', a:'libre', ac:'Gratis',
+  mc:['tecnica'],
+  alerta:'Exige programar',
+  n:'Curso abierto de aprendizaje profundo con enfoque práctico. Requiere experiencia previa de programación.'}
 ];
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
