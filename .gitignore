@@ -39,3 +39,7 @@ borradores/
 notas_personales/
 # Excepción: el aviso de privacidad del instrumento sí se publica.
 !instrumento-breve-*/aviso-de-privacidad.pdf
+
+# Instrucciones internas para Claude Code: traen nombres y datos de contacto del
+# equipo. Se quedan en la copia local, nunca en el repo público.
+CLAUDE.md

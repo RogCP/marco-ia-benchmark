@@ -1,0 +1,6 @@
+# GitHub Pages (Jekyll): archivos del repo que NO se publican en el sitio.
+# Por si acaso: CLAUDE.md ya no está en el repo (ver .gitignore).
+exclude:
+  - CLAUDE.md
+  - README.md
+  - .gitignore
